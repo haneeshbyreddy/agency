@@ -15,7 +15,8 @@
   font-size: var(--display-word);
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
-  color: var(--line);
+  /* One step darker than a panel's line, so it still shows on the page colour. */
+  color: var(--control-line);
 }
 
 .long {
@@ -27,7 +28,7 @@
   width: min(720px, 90%);
   height: calc(var(--display-word) * 0.86);
   border-radius: var(--radius-panel);
-  background: var(--line-faint);
+  background: var(--line);
 }
 
 .titleBar.long {
@@ -39,12 +40,12 @@
   width: min(520px, 80%);
   height: 26px;
   border-radius: var(--radius-tag);
-  background: var(--line-faint);
+  background: var(--line);
 }
 
 .block {
   margin-top: 28px;
-  border: 1px solid var(--line-faint);
+  border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--paper);
 }

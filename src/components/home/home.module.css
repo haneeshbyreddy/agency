@@ -118,6 +118,7 @@
 
 .swHelp {
   border: 1.5px dashed var(--helper-dash);
+  background: var(--paper);
 }
 
 .swWait {

@@ -26,7 +26,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 
 **Colour**
 
-- ink `#141414` · paper `#FFFFFF` · grid line `#F6F7F9` (28px grid on the page background, kept faint so it never competes with the work; the design’s `#EEEFF2` was too busy)
+- ink `#141414` · paper `#FFFFFF` (panels, cards, the header bar, bubbles, buttons) · page `#F0EFEB` (the page itself, a step darker than paper so every panel stands off it) · grid line `#E9E8E3` (28px grid on the page, kept faint so it never competes with the work; the design’s white page with `#EEEFF2` lines was too busy and let panels merge into it)
 - text-soft `#57534E` · line `#E2E0DC` · line-faint `#EFEDE9` · control-line `#D6D3CE`
 - needs-you (highlighter) `#FFC2D6`, needs-you dot `#FF9DBE`. **Pink means “needs you” and nothing else.**
 - stages: Brief `#DCD3FF`, Making `#C9EBA6`, With client `#BDE4EE`, Done `#FFE7A3`, Parked `#F3F2EF`. One pastel per stage, used only for stages.
@@ -46,7 +46,8 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 
 - Layout: content at most 1280px wide with a 40px gutter, on the 28px grid.
 - Radius: panel 18px (also summary cards and the Parked drawer), card/chip 12px (also the peek card), tag 6-8px, (+) legend swatch 4px, button and pill 999px.
-- Panels: white, 1px line border, no shadow.
+- Panels: white on the page colour, 1px line border, no shadow. The step in tone separates them; a shadow would stop meaning “lifted”.
+- Anything white that sits straight on the page has its own edge (a line, a dashed line or a bubble outline), so no white box floats there without one.
 - Shadow only on something lifted or moving: a hovered chip `0 8px 18px rgba(20,20,20,.12)`, a peek card `0 18px 40px rgba(20,20,20,.16)`.
 
 **Motion** (see the Motion board)
@@ -67,7 +68,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 ## 4. Components (build these once, use them everywhere)
 
 - **AppHeader**: “agency.” wordmark (a stand-in), nav Home / Clients / Files / Office (Office only for owner), one search box (it searches Files; placeholder in text-soft), the user’s avatar. It is a full-width bar on paper with a line under it: the frame every page hangs from.
-- **Divider**: a line across the content (`--line`, 40px above and below) between a page’s parts, so they sit in rows instead of floating on the grid.
+- **Divider**: a line across the content (`--control-line`, a step darker than a panel’s line so it holds on the page colour; 40px above and below) between a page’s parts, so they sit in rows instead of floating on the grid.
 - **PageTitle**: display title + a tilted Bubble tag + one sentence under it. The tag is white for the date or a count; on a job’s own page it is the job’s current stage, in that stage’s pastel (Parked included). May hold at most one Highlight. The tag and any sticker are placed as a fraction of the title size, so they keep their place when the title steps down on a phone; a tag too long for its place hangs from the title’s right edge on a phone (`tagEndOnPhone`).
 - **Bubble / StagePill**: pastel speech-bubble tag for the current stage; flat pill for stages in lists.
 - **Highlight**: the pink swipe behind words that need the user, rendered as `<mark>`. The only way pink gets on screen, along with the DueDot.

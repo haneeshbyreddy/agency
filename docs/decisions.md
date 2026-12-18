@@ -134,3 +134,11 @@ An independent read-only pass over every screen, as owner and staff, at laptop a
 | Everything felt like it was floating | The header is a full-width white bar with a line under it, and a `Divider` separates each page's parts: under the title block and between sections | A fixed frame lowers the reading load: the eye knows where each part starts and ends. |
 | Space around a Divider | 40px above and below, the same on every page | Enough that stickers overhanging the next panel stay clear of the line. |
 | Numbers in the big serif text looked small, light and tilted | Digits and ₹ in the display face come from Public Sans, regular, via `unicode-range`; letters stay Bacasime | Bacasime has only old-style figures (no lining option). The UI face is the safest match: upright and full height, one rule for every number on every page. |
+
+## Page and panels (18 December 2026, your feedback)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The page, panels and header merged into one white | The page is a step darker (`--page` `#F0EFEB`, warm like the stone lines); panels, cards, the header bar, bubbles and buttons stay white; the grid moves to `#E9E8E3` | Tone separates layers with less ink than heavier lines. Thicker borders on every panel and row would add weight everywhere and make the plain areas louder, against "calm where people work". |
+| Add shadows to panels now that the page is tinted? | No: panels stay flat with their 1px line | A shadow means "lifted" (a hovered chip, the peek card, the day menu). Put on every panel, it would stop meaning that. |
+| Lines that were tuned for a white page | The Divider and the loading placeholders go one step darker (`--control-line`, `--line`); the "Helping" legend swatch gets a white fill like the chip it explains | On the darker page they read at half their old strength, or showed the page colour instead of the chip's white. |

@@ -11,8 +11,9 @@
 :root {
   /* ── Colour ─────────────────────────────────────────── */
   --ink: #141414;
-  --paper: #ffffff;
-  --grid-line: #f6f7f9; /* the page's grid paper, kept faint so it never competes with the work */
+  --paper: #ffffff; /* panels, cards, the header bar, bubbles, buttons: everything that sits on the page */
+  --page: #f0efeb; /* the page itself, a step darker than paper, so every panel stands off it */
+  --grid-line: #e9e8e3; /* the page's grid, kept faint so it never competes with the work */
   --text-soft: #57534e;
   --line: #e2e0dc;
   --line-faint: #efede9;
