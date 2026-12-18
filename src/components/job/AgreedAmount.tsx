@@ -5,6 +5,7 @@ import { changeAgreedAmount } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
 import { formatIndian } from "@/lib/money";
+import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
 
@@ -20,14 +21,17 @@ export function AgreedAmount({ jobId, agreed }: { jobId: string; agreed: number 
     requestAnimationFrame(() => opener.current?.focus());
   };
 
-  if (!open) {
-    return (
-      <LinkButton ref={opener} onClick={() => setOpen(true)} className={styles.after}>
-        {agreed ? "Change agreed amount" : "Set the agreed amount"}
-      </LinkButton>
-    );
-  }
-  return <AmountForm jobId={jobId} agreed={agreed} onClose={close} />;
+  return (
+    <HeightTween value={open ? "open" : "closed"}>
+      {open ? (
+        <AmountForm jobId={jobId} agreed={agreed} onClose={close} />
+      ) : (
+        <LinkButton ref={opener} onClick={() => setOpen(true)} className={styles.after}>
+          {agreed ? "Change agreed amount" : "Set the agreed amount"}
+        </LinkButton>
+      )}
+    </HeightTween>
+  );
 }
 
 function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number; onClose: () => void }) {
@@ -35,7 +39,12 @@ function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number;
   return (
     <form
       onSubmit={onSubmit}
-      onKeyDown={(e) => e.key === "Escape" && onClose()}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          onClose();
+        }
+      }}
       className={`${fieldStyles.reveal} ${styles.stack}`}
     >
       <input type="hidden" name="jobId" value={jobId} />

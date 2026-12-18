@@ -69,6 +69,27 @@
   color: var(--text-soft);
 }
 
+/* A field the form couldn't take: its edge goes to ink. No pink: pink only means "needs you". */
+.newJob [aria-invalid="true"] {
+  border-color: var(--ink);
+}
+
+/* What went wrong fades in under the buttons, quickly (Motion board: words fading). */
+.formError {
+  animation: wordsIn var(--dur-quick) var(--ease-settle);
+}
+
+/* Nothing wrong: no box, so the form keeps its height. */
+.formError:empty {
+  display: none;
+}
+
+@keyframes wordsIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -133,4 +154,19 @@
 .noteLink:hover {
   color: var(--ink);
   text-decoration: underline;
+}
+
+/* Pressed: the words go a step softer, at once. */
+.noteLink:active {
+  color: var(--text-soft);
+  text-decoration-color: var(--text-soft);
+}
+
+/* A note whose ask was answered: after the pink erases, its words fade to the new ones. */
+.noteWords {
+  transition: opacity var(--dur-quick) var(--ease-settle);
+}
+
+.noteFading {
+  opacity: 0;
 }

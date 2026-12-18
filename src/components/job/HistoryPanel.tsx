@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Flip } from "@/components/Flip";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { plural } from "@/lib/dates";
 import type { HistoryLine } from "@/lib/job";
@@ -11,13 +12,15 @@ const LATEST = 6;
 /**
  * Every stage move and every other change, oldest first. A stage move's dot is
  * its stage's pastel; any other change has a plain white dot (stage colours
- * are only for stages).
+ * are only for stages). A new line fades in at the bottom while the others
+ * move up to make room (Flip).
  */
 export function HistoryPanel({ history }: { history: HistoryLine[] }) {
   const earlier = history.slice(0, -LATEST);
   const latest = history.slice(-LATEST);
-  const line = (h: HistoryLine) => (
-    <li key={h.id}>
+  // Only the latest lines are measured: lines folded away aren't on screen, and lines never come back out of the fold.
+  const line = (h: HistoryLine, flip: boolean) => (
+    <li key={h.id} data-flip={flip ? h.id : undefined}>
       <span
         className={h.stage ? styles.dot : `${styles.dot} ${styles.editDot}`}
         style={h.stage ? ({ "--tone": STAGE_TONE_VAR[h.stage] } as CSSProperties) : undefined}
@@ -34,15 +37,15 @@ export function HistoryPanel({ history }: { history: HistoryLine[] }) {
       {history.length === 0 ? (
         <p className={styles.quiet}>It hasn&apos;t moved yet.</p>
       ) : (
-        <>
+        <Flip as="div">
           {earlier.length > 0 && (
             <details className={styles.earlier}>
               <summary className={styles.olderSummary}>Show {plural(earlier.length, "earlier change")}</summary>
-              <ol className={styles.history}>{earlier.map(line)}</ol>
+              <ol className={styles.history}>{earlier.map((h) => line(h, false))}</ol>
             </details>
           )}
-          <ol className={styles.history}>{latest.map(line)}</ol>
-        </>
+          <ol className={styles.history}>{latest.map((h) => line(h, true))}</ol>
+        </Flip>
       )}
     </Panel>
   );

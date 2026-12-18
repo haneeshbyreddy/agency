@@ -13,7 +13,7 @@ export function MakeFinal({ jobId, fileId, name }: { jobId: string; fileId: stri
     <form onSubmit={onSubmit} className={styles.rowAction}>
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="fileId" value={fileId} />
-      <LinkButton type="submit" disabled={pending} aria-busy={pending} aria-label={`Make ${name} the Final`}>
+      <LinkButton type="submit" disabled={pending} aria-busy={pending} aria-label={`Make ${name} the Final`} className={styles.busyLink}>
         Make Final
       </LinkButton>
       <FormError>{error}</FormError>

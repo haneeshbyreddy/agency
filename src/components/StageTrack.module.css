@@ -168,3 +168,8 @@
     text-align: left;
   }
 }
+
+/* The round number on its own, so it can pop when it goes up. */
+.round {
+  display: inline-block;
+}

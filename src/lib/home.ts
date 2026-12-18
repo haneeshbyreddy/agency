@@ -151,6 +151,7 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
   const workingChip = (j: J, variant: "lead" | "help"): JobChipData => ({
     jobId: j.id,
     variant,
+    leads: variant === "lead",
     title: j.title,
     tag: { label: STAGE_LABEL[j.stage], stage: j.stage },
     sub: variant === "lead" ? `${j.client.name} · ${due(j)}` : `Helping ${leadName(j)} · ${due(j)}`,
@@ -168,6 +169,8 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
     return {
       jobId: j.id,
       variant: "wait",
+      leads: j.leadId === personId,
+      round,
       title: j.title,
       tag: { label: days === 0 ? "Today" : plural(days, "day"), stage: "with_client" },
       sub: j.leadId === personId ? `Revision round ${round}` : `Helping ${leadName(j)} · round ${round}`,
@@ -207,6 +210,7 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
     .map((j) => ({
       jobId: j.id,
       variant: "parked",
+      leads: false,
       title: j.title,
       sub: `${j.client.name} · parked ${formatDayMonth(agencyDateOf(j.parkedAt!))}`,
     }));

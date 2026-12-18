@@ -8,6 +8,7 @@ import { Highlight } from "@/components/Highlight";
 import { PageTitle, titleOffset } from "@/components/PageTitle";
 import { Sticker } from "@/components/Sticker";
 import type { MyLeave, YouToday } from "@/lib/home";
+import { durationToken, prefersReducedMotion } from "@/lib/motion";
 import { AskLeaveForm } from "./AskLeave";
 import styles from "./TodayHero.module.css";
 
@@ -26,15 +27,7 @@ type Props = {
  */
 type Phase = "ask" | "erasing" | "fading" | "done";
 
-/** A duration token in ms. The CSS minifier may rewrite "240ms" as ".24s", so read both units. */
-function tokenMs(name: string): number {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const value = parseFloat(raw);
-  if (Number.isNaN(value)) return 0;
-  return raw.endsWith("ms") ? value : raw.endsWith("s") ? value * 1000 : value;
-}
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   const [phase, setPhase] = useState<Phase>(you.status === "not_marked" ? "ask" : "done");
@@ -44,6 +37,7 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   const [asking, setAsking] = useState(false);
   const leaveOpener = useRef<HTMLButtonElement>(null);
   const leaveFormId = useId();
+  const [linesAtLoad] = useState(() => new Set(leave.lines.map((line) => `${line.id}:${line.status}`)));
   const closeLeave = () => {
     setAsking(false);
     requestAnimationFrame(() => leaveOpener.current?.focus());
@@ -63,11 +57,12 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
     setError(null);
     const request: Promise<MarkInResult> = markIn().catch(() => ({ ok: false, reason: "Couldn't mark you in. Try again." }));
 
-    if (!reducedMotion()) {
+    // With Reduce Motion nothing waits for an animation: the new state is simply there.
+    if (!prefersReducedMotion()) {
       setPhase("erasing");
-      await wait(tokenMs("--dur-base"));
+      await wait(durationToken("--dur-base"));
       setPhase("fading");
-      await wait(tokenMs("--dur-quick"));
+      await wait(durationToken("--dur-quick"));
     }
     const result = await request;
     if (result.ok) {
@@ -129,10 +124,16 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
           )}
           <span className={styles.meta}>{meta}</span>
           {leave.lines.length > 0 && (
-            <ul className={styles.leaveLines} aria-label="Your leave">
-              {leave.lines.map((line) => (
-                <li key={line.id}>{line.words}</li>
-              ))}
+            <ul className={styles.leaveLines} aria-label="Your leave" aria-live="polite">
+              {leave.lines.map((line) => {
+                const key = `${line.id}:${line.status}`;
+                // A request you just sent, or an answer that came while Home was open, fades in. Never on load.
+                return (
+                  <li key={key} className={linesAtLoad.has(key) ? undefined : styles.lineIn}>
+                    {line.words}
+                  </li>
+                );
+              })}
             </ul>
           )}
           {leave.canAsk && (

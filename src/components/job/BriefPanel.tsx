@@ -5,6 +5,7 @@ import { saveBrief } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { FormError, fieldStyles } from "@/components/Field";
 import { Panel, PanelLabel } from "@/components/Panel";
+import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
 
@@ -28,39 +29,59 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
   return (
     <Panel as="section" padded aria-labelledby="brief-title">
       <PanelLabel id="brief-title">Brief</PanelLabel>
-      {editing ? (
-        <form onSubmit={onSubmit} className={`${fieldStyles.reveal} ${styles.stack}`}>
-          <input type="hidden" name="jobId" value={jobId} />
-          <label htmlFor="brief-text" className="visually-hidden">
-            Brief
-          </label>
-          <textarea
-            id="brief-text"
-            name="brief"
-            defaultValue={brief}
-            rows={6}
-            maxLength={4000}
-            ref={caretAtEnd}
-            className={fieldStyles.textarea}
-          />
-          <div className={fieldStyles.actions}>
-            <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-              Save brief
-            </Button>
-            <Button variant="ghost" onClick={close}>
-              Cancel
-            </Button>
-          </div>
-          <FormError>{error}</FormError>
-        </form>
-      ) : (
-        <>
-          <p className={brief ? styles.briefText : styles.quiet}>{brief || "No brief yet."}</p>
-          <LinkButton ref={editButton} onClick={() => setEditing(true)} className={styles.after}>
-            {brief ? "Edit brief" : "Write the brief"}
-          </LinkButton>
-        </>
-      )}
+      <HeightTween value={editing ? "editing" : "reading"}>
+        {editing ? (
+          <form
+            onSubmit={onSubmit}
+            onKeyDown={(e) => {
+              // Enter writes a new line in a brief; Escape cancels, and Ctrl or ⌘ with Enter saves.
+              if (e.key === "Escape") {
+                e.preventDefault();
+                close();
+              } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                e.currentTarget.requestSubmit();
+              }
+            }}
+            className={`${fieldStyles.reveal} ${styles.stack}`}
+          >
+            <input type="hidden" name="jobId" value={jobId} />
+            <label htmlFor="brief-text" className="visually-hidden">
+              Brief
+            </label>
+            <textarea
+              id="brief-text"
+              name="brief"
+              defaultValue={brief}
+              rows={6}
+              maxLength={4000}
+              placeholder="What the client asked for, in a few lines"
+              ref={caretAtEnd}
+              className={fieldStyles.textarea}
+            />
+            <div className={fieldStyles.actions}>
+              <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+                Save brief
+              </Button>
+              <Button variant="ghost" onClick={close}>
+                Cancel
+              </Button>
+            </div>
+            <FormError>{error}</FormError>
+          </form>
+        ) : (
+          <>
+            {brief ? (
+              <p className={styles.briefText}>{brief}</p>
+            ) : (
+              <p className={styles.quiet}>No brief yet. A few lines on what the client asked for is enough.</p>
+            )}
+            <LinkButton ref={editButton} onClick={() => setEditing(true)} className={styles.after}>
+              {brief ? "Edit brief" : "Write the brief"}
+            </LinkButton>
+          </>
+        )}
+      </HeightTween>
     </Panel>
   );
 }

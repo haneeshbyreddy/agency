@@ -23,13 +23,6 @@
   z-index: 30;
 }
 
-/* Reduce Motion keeps the shadow and the peek, without the lift. */
-@media (prefers-reduced-motion: reduce) {
-  .chip:hover,
-  .chip:focus-visible {
-    transform: none;
-  }
-}
 
 /* You lead it: solid black. */
 .lead,
@@ -62,6 +55,46 @@
   border: 1px solid var(--line);
 }
 
+/*
+ * Pressed: the chip settles a pixel back towards the paper and its colour
+ * goes a step darker, at once (Motion board: colour on press is instant).
+ * Only the press fades its colour: a stage change crossfades from JobChip.tsx.
+ */
+.chip:active {
+  transform: translateY(-1px);
+  transition:
+    transform var(--dur-instant) var(--ease-settle),
+    box-shadow var(--dur-quick) var(--ease-settle),
+    background-color var(--dur-instant) var(--ease-settle),
+    border-color var(--dur-instant) var(--ease-settle);
+}
+
+.lead:active {
+  background: var(--text-soft);
+  border-color: var(--text-soft);
+}
+
+.help:active {
+  background: var(--line-faint);
+}
+
+.wait:active {
+  background: var(--stage-with-client);
+}
+
+.parked:active {
+  background: var(--line);
+}
+
+/* Reduce Motion keeps the shadow, the peek and the press colour, without the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .chip:hover,
+  .chip:focus-visible,
+  .chip:active {
+    transform: none;
+  }
+}
+
 .top {
   display: flex;
   justify-content: space-between;
@@ -90,7 +123,15 @@
   color: var(--stage-with-client-ink);
 }
 
-/* Peek card: answers "what is this" without leaving the page. */
+/* The revision round's number, which pops when it goes up. */
+.round {
+  display: inline-block;
+}
+
+/*
+ * Peek card: answers "what is this" without leaving the page. It waits until
+ * the chip has lifted (the board's 80 ms snaps to instant), then fades up 6 px.
+ */
 .peek {
   position: absolute;
   left: 0;

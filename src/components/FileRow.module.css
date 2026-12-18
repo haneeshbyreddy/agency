@@ -28,6 +28,7 @@
   font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
   text-decoration: none;
+  transition: color var(--dur-instant) var(--ease-settle);
 }
 
 a.name:hover {
@@ -35,6 +36,11 @@ a.name:hover {
   text-decoration: underline;
   text-decoration-color: var(--control-line);
   text-underline-offset: 3px;
+}
+
+a.name:active {
+  color: var(--text-soft);
+  text-decoration-color: currentColor;
 }
 
 .opens {

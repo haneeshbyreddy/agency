@@ -65,9 +65,25 @@
   text-align: right;
 }
 
+/* A line that wasn't there when Home loaded: the words fade in (Motion board: quick). */
+.lineIn {
+  animation: lineIn var(--dur-quick) var(--ease-settle);
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The Ask for leave form, opened in place under the title. */
 .leaveForm {
   margin-top: 28px;
+}
+
+/* A date the form couldn't take: its edge goes to ink. */
+.leaveForm [aria-invalid="true"] {
+  border-color: var(--ink);
 }
 
 .leaveFields {

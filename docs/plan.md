@@ -65,7 +65,7 @@ each, side by side with `design/source`, fix drift, fold decisions into
 
 | Owner | Scope |
 | --- | --- |
-| Home craft agent | `src/components/home/**`, `PersonRow.*`, `JobChip.*`, `ParkedDrawer.*`, `src/app/(app)/page.tsx` |
+| Home craft agent | `src/components/home/**`, `PersonRow.*`, `JobChip.*`, `ParkedDrawer.*`, `src/app/(app)/(home)/page.tsx` |
 | Job craft agent | `src/components/job/**`, `StageTrack.*`, `FileRow.*`, `MoneyFigure.*`, `src/app/(app)/jobs/**` |
 | Laws auditor (read-only) | Every screen against the eight laws in §8; returns findings, the lead fixes them |
 

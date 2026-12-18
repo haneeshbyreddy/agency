@@ -4,6 +4,7 @@ import { Sticker } from "@/components/Sticker";
 import { plural } from "@/lib/dates";
 import type { JobData, JobFile } from "@/lib/job";
 import { AddFileLink } from "./AddFileLink";
+import { FileFlip } from "./FileFlip";
 import { MakeFinal } from "./MakeFinal";
 import styles from "./job.module.css";
 
@@ -19,10 +20,7 @@ export function FilesPanel({ job }: { job: JobData }) {
   const rest = job.files.filter((f) => !f.isFinal);
   const latest = rest.slice(0, LATEST);
   const older = rest.slice(LATEST);
-  const count =
-    job.files.length === 0
-      ? "Nothing here yet"
-      : `${plural(job.files.length, "file")} · ${final ? "one is Final" : "no Final yet"}`;
+  const shown = final ? [final, ...latest] : latest;
 
   const row = (f: JobFile) => (
     <FileRow key={f.id} {...f} action={<MakeFinal jobId={job.id} fileId={f.id} name={f.name} />} />
@@ -33,22 +31,28 @@ export function FilesPanel({ job }: { job: JobData }) {
       <Sticker name="folder" tilt={9} className={styles.corner} style={{ right: -16, top: -34 }} />
       <div className={styles.panelHead}>
         <PanelLabel id="files-title">Files</PanelLabel>
-        <span className={styles.count}>{count}</span>
+        {job.files.length > 0 && (
+          <span className={styles.count}>
+            {plural(job.files.length, "file")} · {final ? "one is Final" : "no Final yet"}
+          </span>
+        )}
       </div>
 
-      {job.files.length > 0 && (
-        <ul className={styles.fileList}>
-          {final && row(final)}
-          {latest.map(row)}
-        </ul>
-      )}
+      {/* Always there, so the first file in fades in like any other. */}
+      <FileFlip order={[...shown, ...older].map((f) => f.id)} finalId={final?.id ?? null}>
+        {job.files.length === 0 ? (
+          <p className={styles.quiet}>No files yet. Links you paste below land here, newest first.</p>
+        ) : (
+          <ul className={styles.fileList}>{shown.map(row)}</ul>
+        )}
 
-      {older.length > 0 && (
-        <details className={styles.older}>
-          <summary className={styles.olderSummary}>Show {plural(older.length, "older file")}</summary>
-          <ul className={styles.fileList}>{older.map(row)}</ul>
-        </details>
-      )}
+        {older.length > 0 && (
+          <details className={styles.older}>
+            <summary className={styles.olderSummary}>Show {plural(older.length, "older file")}</summary>
+            <ul className={styles.fileList}>{older.map(row)}</ul>
+          </details>
+        )}
+      </FileFlip>
 
       <AddFileLink jobId={job.id} />
     </Panel>

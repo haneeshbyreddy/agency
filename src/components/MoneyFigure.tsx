@@ -8,8 +8,8 @@ type MoneyFigureProps = {
   caption: string;
   /** How much of the agreed amount is in, 0–100. */
   percent: number;
-  /** Under the bar, left and right: "₹75,000 received", "83%". */
-  foot: [string, string];
+  /** Under the bar, left and right: "₹75,000 received", "83%". With no agreed amount there is nothing to fill, so no bar. */
+  foot?: [string, string];
 };
 
 /**
@@ -24,13 +24,17 @@ export function MoneyFigure({ figure, caption, percent, foot }: MoneyFigureProps
         <ChangingFigure value={figure} />
       </div>
       <div className={styles.caption}>{caption}</div>
-      <div className={styles.bar} aria-hidden="true">
-        <div className={styles.fill} style={{ width: `${percent}%` }} />
-      </div>
-      <div className={styles.foot}>
-        <span>{foot[0]}</span>
-        <span>{foot[1]}</span>
-      </div>
+      {foot && (
+        <>
+          <div className={styles.bar} aria-hidden="true">
+            <div className={styles.fill} style={{ width: `${percent}%` }} />
+          </div>
+          <div className={styles.foot}>
+            <span>{foot[0]}</span>
+            <span>{foot[1]}</span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

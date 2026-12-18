@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { changeDeadline, renameJob } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
@@ -9,6 +9,8 @@ import { Highlight } from "@/components/Highlight";
 import { PageTitle, titleFieldClass } from "@/components/PageTitle";
 import type { JobData } from "@/lib/job";
 import { TITLE_MAX } from "@/lib/jobFields";
+import { durationToken, prefersReducedMotion } from "@/lib/motion";
+import { FadeOnChange } from "./Changing";
 import { ParkForm } from "./ParkForm";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
@@ -54,6 +56,9 @@ function openName(el: HTMLTextAreaElement | null) {
  */
 export function EditableHero({ jobId, title, deadline, clientHref, clientName, tag, when, canPark, canChangeDeadline }: Props) {
   const [mode, setMode] = useState<Mode>("view");
+  // Once the name has been in a field, it stays put when the field goes: it was typed in place, so it doesn't rise again.
+  const [edited, setEdited] = useState(false);
+  if (mode !== "view" && !edited) setEdited(true);
   const renameLink = useRef<HTMLButtonElement>(null);
   const deadlineLink = useRef<HTMLButtonElement>(null);
   const renameForm = useId();
@@ -74,7 +79,9 @@ export function EditableHero({ jobId, title, deadline, clientHref, clientName, t
         tag={tag.label}
         tagStage={tag.stage}
         tagAt={0.06}
-        className={styles.heroTitle}
+        // The due words change in place after an edit or a move: say so to a screen reader.
+        live
+        className={[styles.heroTitle, edited && styles.settled].filter(Boolean).join(" ")}
         heading={
           mode === "rename" ? (
             <textarea
@@ -104,7 +111,7 @@ export function EditableHero({ jobId, title, deadline, clientHref, clientName, t
         <Link href={clientHref} className={styles.clientLink}>
           {clientName}
         </Link>
-        , {when.needsYou ? <Highlight>{when.words}</Highlight> : when.words}.
+        , <DueWords {...when} />.
       </PageTitle>
 
       <div className={styles.heroSide}>
@@ -129,6 +136,49 @@ export function EditableHero({ jobId, title, deadline, clientHref, clientName, t
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * "due Tue 22", "was due Wed 16", "done 6 Dec". When it needs you, the pink
+ * draws once the title has landed. When it stops needing you (sent to the
+ * client, the deadline moved), the pink erases right to left first (base,
+ * move), then the new words fade in (quick): the Motion board's "the ask goes
+ * away". With Reduce Motion the new words are simply there.
+ */
+function DueWords({ words, needsYou }: JobData["when"]) {
+  const [shown, setShown] = useState({ words, needsYou });
+  const [erasing, setErasing] = useState(false);
+  const latest = useRef({ words, needsYou });
+  useLayoutEffect(() => {
+    latest.current = { words, needsYou };
+  });
+
+  // Adjusted while rendering, so new words never show a frame late.
+  if (!erasing && (shown.words !== words || shown.needsYou !== needsYou)) {
+    if (shown.needsYou && !needsYou && !prefersReducedMotion()) setErasing(true);
+    else setShown({ words, needsYou });
+  }
+
+  useEffect(() => {
+    if (!erasing) return;
+    const erased = setTimeout(() => {
+      setShown(latest.current);
+      setErasing(false);
+    }, durationToken("--dur-base"));
+    return () => clearTimeout(erased);
+  }, [erasing]);
+
+  return (
+    <FadeOnChange as="span" value={shown.words}>
+      {shown.needsYou ? (
+        <Highlight draw erased={erasing}>
+          {shown.words}
+        </Highlight>
+      ) : (
+        shown.words
+      )}
+    </FadeOnChange>
   );
 }
 

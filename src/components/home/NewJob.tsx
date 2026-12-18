@@ -7,8 +7,9 @@ import { Field, FormError, fieldStyles } from "@/components/Field";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { useJobForm } from "@/components/job/useJobForm";
 import type { NewJobChoices } from "@/lib/home";
-import { CLIENT_MAX, sameClient, tidy, TITLE_MAX } from "@/lib/jobFields";
+import { CLIENT_MAX, parseClientName, parseTitle, sameClient, tidy, TITLE_MAX } from "@/lib/jobFields";
 import styles from "./home.module.css";
+import { useFieldProblem } from "./useFieldProblem";
 
 type Props = {
   /** The section's title and legend, which the New job button sits beside. */
@@ -53,15 +54,18 @@ type NewJobFormProps = {
   choices: NewJobChoices;
   isOwner: boolean;
   onClose: () => void;
-  /** On a client's own page the client is already known: the form doesn't ask. */
-  fixedClient?: string;
+  /** On a client's own page the client is already known: the form doesn't ask, and sends its id. */
+  fixedClient?: { id: string; name: string };
 };
 
 /** The quick form itself. Home opens it under "Who's doing what"; a client's page opens it under its title. */
 export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJobFormProps) {
-  const { onSubmit, pending, error } = useJobForm(createJob);
-  const [client, setClient] = useState(fixedClient ?? "");
+  const { onSubmit, pending, error: refused } = useJobForm(createJob);
+  const [client, setClient] = useState("");
   const clientList = useId();
+  const errorId = useId();
+  const { problem, onInvalidCapture, onInput, fieldProps } = useFieldProblem(newJobProblem);
+  const error = problem?.reason ?? refused;
   const isNewClient = !fixedClient && tidy(client) !== "" && !choices.clients.some((name) => sameClient(name, client));
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
@@ -72,8 +76,8 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
 
   return (
     <Panel as="section" padded id={id} aria-labelledby={`${id}-title`} className={`${fieldStyles.reveal} ${styles.newJob}`}>
-      <PanelLabel id={`${id}-title`}>{fixedClient ? `New job for ${fixedClient}` : "New job"}</PanelLabel>
-      <form onSubmit={onSubmit} onKeyDown={onKeyDown} className={styles.newJobForm}>
+      <PanelLabel id={`${id}-title`}>{fixedClient ? `New job for ${fixedClient.name}` : "New job"}</PanelLabel>
+      <form onSubmit={onSubmit} onKeyDown={onKeyDown} onInvalidCapture={onInvalidCapture} onInput={onInput} className={styles.newJobForm}>
         <div className={fieldStyles.row}>
           <Field label="Job" grow>
             <input
@@ -84,10 +88,11 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
               autoFocus
               placeholder="What the team will call it"
               className={fieldStyles.input}
+              {...fieldProps("title", errorId)}
             />
           </Field>
           {fixedClient ? (
-            <input type="hidden" name="client" value={fixedClient} />
+            <input type="hidden" name="clientId" value={fixedClient.id} />
           ) : (
             <>
               <Field label="Client" grow>
@@ -101,6 +106,7 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
                   value={client}
                   onChange={(e) => setClient(e.target.value)}
                   className={fieldStyles.input}
+                  {...fieldProps("client", errorId)}
                 />
               </Field>
               <datalist id={clientList}>
@@ -120,17 +126,19 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
             </select>
           </Field>
           <Field label="Deadline, if there is one">
-            <input type="date" name="deadline" min={choices.today} className={fieldStyles.input} />
+            <input type="date" name="deadline" min={choices.today} className={fieldStyles.input} {...fieldProps("deadline", errorId)} />
           </Field>
         </div>
 
-        <p className={styles.newClient} aria-live="polite">
-          {isNewClient && (
-            <>
-              <b>{tidy(client)}</b> is a new client. It will be added with the job.
-            </>
-          )}
-        </p>
+        {!fixedClient && (
+          <p className={styles.newClient} aria-live="polite">
+            {isNewClient && (
+              <>
+                <b>{tidy(client)}</b> is a new client. It will be added with the job.
+              </>
+            )}
+          </p>
+        )}
 
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
@@ -143,8 +151,21 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
             It starts in Brief. The brief, helpers{isOwner ? ", files and the amount" : " and files"} go on its page.
           </span>
         </div>
-        <FormError>{error}</FormError>
+        {/* Keyed by the words, so each new message fades in (Motion board: words fading). */}
+        <div key={error} id={errorId} className={styles.formError}>
+          <FormError>{error}</FormError>
+        </div>
       </form>
     </Panel>
   );
 }
+
+/** What a field the browser refused needs, in the words the server would use. */
+function newJobProblem(input: HTMLInputElement): string {
+  if (input.name === "title") return parsedReason(parseTitle(input.value)) ?? "Give the job a name.";
+  if (input.name === "client") return parsedReason(parseClientName(input.value)) ?? "Pick a client, or type a new one.";
+  if (input.validity.rangeUnderflow) return "The deadline is today or later.";
+  return "Pick the deadline from the calendar.";
+}
+
+const parsedReason = (parsed: { ok: true } | { ok: false; reason: string }) => (parsed.ok ? null : parsed.reason);

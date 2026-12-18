@@ -1,20 +1,19 @@
-import Link from "next/link";
+import { Crumbs } from "@/components/Crumbs";
 import type { JobData } from "@/lib/job";
 import { EditableHero } from "./EditableHero";
-import styles from "./job.module.css";
 
 /** Where you are, the job's name, its stage and when it's due. The name and deadline are edited in place. */
 export function JobHero({ job }: { job: JobData }) {
   const clientHref = `/clients/${job.clientId}`;
   return (
     <>
-      <nav aria-label="Where you are" className={styles.crumbs}>
-        <Link href="/">Home</Link>
-        <span aria-hidden="true">/</span>
-        <Link href={clientHref}>{job.clientName}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{job.title}</span>
-      </nav>
+      <Crumbs
+        trail={[
+          { href: "/", label: "Home" },
+          { href: clientHref, label: job.clientName },
+        ]}
+        here={job.title}
+      />
 
       <EditableHero
         jobId={job.id}

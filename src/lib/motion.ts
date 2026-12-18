@@ -44,10 +44,7 @@ export function useFlip<T extends HTMLElement>(enabled = true) {
     const origin = container.getBoundingClientRect();
     const boxes = new Map<string, Box>();
     const items = container.querySelectorAll<HTMLElement>("[data-flip]");
-    for (const el of items) {
-      const r = el.getBoundingClientRect();
-      boxes.set(el.dataset.flip!, { x: r.left - origin.left, y: r.top - origin.top });
-    }
+    for (const el of items) boxes.set(el.dataset.flip!, placeOf(el, container, origin));
 
     const before = last.current;
     // Layout width, not the box on screen: a tilted parent's box changes as things inside it move.
@@ -74,4 +71,22 @@ export function useFlip<T extends HTMLElement>(enabled = true) {
   });
 
   return ref;
+}
+
+/**
+ * Where an item sits in its list. An item still rising into place, or inside
+ * a row that is (a CSS animation, RiseOnce), is measured where it will land,
+ * not 10px low: otherwise the first change after a visit would slide
+ * everything by that much.
+ */
+function placeOf(el: HTMLElement, container: HTMLElement, origin: DOMRect): Box {
+  const r = el.getBoundingClientRect();
+  const box = { x: r.left - origin.left, y: r.top - origin.top };
+  for (let node: HTMLElement | null = el; node && node !== container; node = node.parentElement) {
+    if (!node.getAnimations().some((a) => a instanceof CSSAnimation)) continue;
+    const m = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+    box.x -= m.m41;
+    box.y -= m.m42;
+  }
+  return box;
 }

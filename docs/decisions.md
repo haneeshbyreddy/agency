@@ -88,3 +88,28 @@ Folded into `CLAUDE.md` with the screens they belong to. The plan for this run i
 | The month tag on a phone | `PageTitle tagEndOnPhone` hangs it from the title's right edge | "December 2026 · only you see this" is too long to sit at its laptop place. |
 | Table weight | `tableStyles.strong` now outweighs the row rule | It never applied before. |
 | FLIP inside a tilted panel | `useFlip` compares layout width, not the box on screen | A tilted parent's box changes as items move, which made FLIP skip every move. |
+
+## Wave 2: the craft pass (18 December 2026)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| A panel that grows or shrinks (a form opens, a stage move changes the buttons) | Its height eases to the new size (base, settle); new words fade in (quick) | The Motion board's "drawer opens" row. A jump in height loses the eye. |
+| A stage move | The track's colours crossfade, the new current bubble pops from 85%, the loop-back line fades in, and the title's tag crossfades to the new pastel (Bubble now transitions its background) | Each part shows what changed; no part moves for show. |
+| Focus after a stage move | The panel's form, not the new button | A second Enter mustn't approve the job by accident. |
+| Making a file the Final | It slides to the top (FLIP), the old Final slides into date order, the pill pops, and focus goes to the new Final's link | "Where is that file" must follow the file. |
+| A new history line, helper or payment | Fades in at its place; the rest slide to make room | Same FLIP rule everywhere. |
+| Due words turning pink or plain | Pink draws in when the job starts to need you; it erases (base, move) before the new words fade in | The highlighter is the one loud thing; its arrival and its leaving both mean something. |
+| Keys on Job | Escape closes Brief, People and Record payment and returns focus; Escape clears the link box; Ctrl/⌘+Enter saves the brief | Every in-place form can be left without the mouse. |
+| Parking and unparking | Focus follows to the opposite button ("Take it off hold" / "Park this job") | The pressed button goes away with its form. |
+| Money with no agreed amount | The received figure alone, no bar and no repeated "₹0 received" | A bar of nothing is noise. |
+| Press states | File names, crumbs and fold links darken while pressed | Everything pressable shows hover and press. |
+| Empty Job panels | No files, no brief, no helpers, no payments each say so in a sentence | Designed empty states. |
+| Home going stale while left open in a tab | It refreshes when the tab comes back into view, at most every 30 seconds; chips slide to their new places | People leave Home open all day; a refresh that slides shows what changed instead of hiding it. |
+| A job with a new lead on Home | The lead's chip is keyed by the job alone, so it slides from one row to the other; a helper's chip is keyed by job and person | "Chip moves" on the Motion board. |
+| Chip press | Settles to 1px with a darker step at once; Reduce Motion keeps the shadow, peek and press colour, not the lift | Press must show, even with motion off. |
+| Parked drawer | Its height grows, then the chips fade in; closing folds it straight away | "Drawer opens". Closing needs no ceremony. |
+| Answered on the owner strip while Home is open | The pink erases right to left, then the words fade to the new ones | The same rule as Mark in. |
+| Form problems (New job, Ask for leave) | Plain words, the field focused and marked invalid, cleared as you type | The browser's own bubbles speak another voice and vanish. |
+| Home's loading state | In its own route group, `(app)/(home)`, so it wraps Home alone | At the top of `(app)` it showed "Today." while any page loaded. |
+| New job from a client's page | Sends the client's id, not its name, and asks nothing about a new client | A rename a moment earlier could otherwise create a second client under the old name. |
+| FLIP while rows are still rising | `useFlip` measures an item, or a row it sits in, where it will land | Otherwise the first change after arriving slides everything by the 10px rise. |

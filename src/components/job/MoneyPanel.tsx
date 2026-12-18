@@ -1,5 +1,6 @@
 import "server-only";
 import { Bubble } from "@/components/Bubble";
+import { Flip } from "@/components/Flip";
 import { DueDot } from "@/components/Highlight";
 import { MoneyFigure } from "@/components/MoneyFigure";
 import { Panel, PanelLabel } from "@/components/Panel";
@@ -8,6 +9,7 @@ import { agencyToday, plural } from "@/lib/dates";
 import type { JobMoney } from "@/lib/job";
 import { formatRupees } from "@/lib/money";
 import { AgreedAmount } from "./AgreedAmount";
+import { GoesAway } from "./Changing";
 import { RecordPayment } from "./RecordPayment";
 import styles from "./job.module.css";
 
@@ -30,30 +32,38 @@ export function MoneyPanel({ jobId, money }: { jobId: string; money: JobMoney })
       <PanelLabel id="money-title">Money</PanelLabel>
 
       <div className={styles.moneyBody}>
-        <MoneyFigure {...figure} percent={percent} foot={[`${formatRupees(received)} received`, `${percent}%`]} />
+        <MoneyFigure {...figure} percent={percent} foot={agreed === 0 ? undefined : [`${formatRupees(received)} received`, `${percent}%`]} />
       </div>
       <AgreedAmount jobId={jobId} agreed={agreed} />
 
-      {overdueDays !== null && (
-        <p className={styles.overdue}>
-          <DueDot />
-          Overdue: marked Done {plural(overdueDays, "day")} ago
-        </p>
-      )}
+      {/* Paid off: the pink line fades and closes up, and there is no pink left. */}
+      <GoesAway className={styles.overdue}>
+        {overdueDays !== null && (
+          <p className={styles.overdueLine}>
+            <DueDot />
+            Overdue: marked Done {plural(overdueDays, "day")} ago
+          </p>
+        )}
+      </GoesAway>
 
-      {payments.length > 0 && (
-        <ul className={styles.payments} aria-label="Payments">
-          {payments.map((p) => (
-            <li key={p.id}>
-              <span>
-                {p.on} · {p.method}
-                {p.note && <span className={styles.paymentNote}> · {p.note}</span>}
-              </span>
-              <span className={styles.num}>{formatRupees(p.amount)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* A new payment fades in at its place by date; the others make room. */}
+      <Flip as="div" className={styles.paymentsBlock}>
+        {payments.length === 0 ? (
+          <p className={styles.noPayments}>No payments yet.</p>
+        ) : (
+          <ul className={styles.payments} aria-label="Payments">
+            {payments.map((p) => (
+              <li key={p.id} data-flip={p.id}>
+                <span>
+                  {p.on} · {p.method}
+                  {p.note && <span className={styles.paymentNote}> · {p.note}</span>}
+                </span>
+                <span className={styles.num}>{formatRupees(p.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Flip>
 
       <RecordPayment jobId={jobId} today={agencyToday().toISOString().slice(0, 10)} />
     </Panel>

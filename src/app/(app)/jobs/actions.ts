@@ -21,14 +21,17 @@ async function clientNamed(tx: Prisma.TransactionClient, name: string): Promise<
 }
 
 /**
- * The New job form on Home. Only a name, a client and a lead are needed; it
- * starts in Brief. The brief, helpers, files and money are added on the job's
- * own page, which is where this goes next.
+ * The New job form, on Home and on a client's page. Only a name, a client and
+ * a lead are needed; it starts in Brief. The brief, helpers, files and money
+ * are added on the job's own page, which is where this goes next. On a
+ * client's page the client comes by id, so a rename a moment earlier can't
+ * make a second client under the old name.
  */
 export async function createJob(_: ActionResult, form: FormData): Promise<ActionResult> {
   const viewer = await getViewer();
   const title = parseTitle(field(form, "title"));
-  const client = parseClientName(field(form, "client"));
+  const fixedClientId = field(form, "clientId");
+  const client = fixedClientId ? ({ ok: true, value: "" } as const) : parseClientName(field(form, "client"));
   const leadId = field(form, "leadId");
   const deadline = parseDeadline(field(form, "deadline"));
 
@@ -37,10 +40,13 @@ export async function createJob(_: ActionResult, form: FormData): Promise<Action
   if (!deadline.ok) return fail(deadline.reason);
   const lead = await db.person.findFirst({ where: { id: leadId, active: true }, select: { id: true } });
   if (!lead) return fail("Pick someone to lead it.");
+  if (fixedClientId && !(await db.client.findUnique({ where: { id: fixedClientId }, select: { id: true } }))) {
+    return fail("That client isn't here any more. Go back to Clients.");
+  }
 
   const create = () =>
     db.$transaction(async (tx) => {
-      const clientId = await clientNamed(tx, client.value);
+      const clientId = fixedClientId || (await clientNamed(tx, client.value));
       const job = await tx.job.create({
         data: {
           title: title.value,

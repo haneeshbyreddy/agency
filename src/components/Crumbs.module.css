@@ -21,3 +21,7 @@
 .crumbs a:hover {
   text-decoration-color: currentColor;
 }
+
+.crumbs a:active {
+  color: var(--ink);
+}

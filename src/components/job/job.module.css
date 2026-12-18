@@ -1,14 +1,5 @@
 /* ── Where you are, and the title ─────────────────────── */
 
-.crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 20px;
-  font-size: var(--text-small);
-  color: var(--text-soft);
-}
-
 .hero {
   display: flex;
   flex-wrap: wrap;
@@ -20,6 +11,11 @@
 
 .heroTitle {
   flex: 1 1 640px;
+}
+
+/* After an edit in place the name is already where it belongs: it doesn't rise in again. */
+.settled > h1 {
+  animation: none;
 }
 
 /* The hero's quiet actions: rename, change the deadline, park. Its edit forms open here too. */
@@ -41,6 +37,7 @@
 .clientLink {
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
+  transition: color var(--dur-instant) var(--ease-settle);
 }
 
 /* ── Two columns: the work, then who and money ────────── */
@@ -86,9 +83,11 @@
   color: var(--text-soft);
 }
 
+/* An empty state inside a panel: one plain sentence, in the soft ink. */
 .quiet {
   margin: 14px 0 0;
   font-size: var(--text-body);
+  line-height: 1.55;
   color: var(--text-soft);
 }
 
@@ -101,6 +100,22 @@
   flex-direction: column;
   gap: 12px;
   margin-top: 14px;
+}
+
+/* A block that eases to its new height (HeightTween): it holds its children's margins, so wrapping changes nothing at rest. */
+.tween {
+  display: flow-root;
+}
+
+/* Only while the height moves: what is outside the moving edge is hidden. */
+.tweening {
+  overflow: clip;
+}
+
+/* A quiet text action waiting on the server. */
+.busyLink:disabled {
+  color: var(--text-soft);
+  cursor: progress;
 }
 
 .inlineForm {
@@ -124,6 +139,10 @@
 .count {
   font-size: var(--text-small);
   color: var(--text-soft);
+}
+
+.fileBlock {
+  min-width: 0;
 }
 
 .fileList {
@@ -153,6 +172,18 @@
   text-underline-offset: 3px;
   list-style: none;
   cursor: pointer;
+  transition:
+    text-decoration-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle);
+}
+
+/* Like a link button: the underline darkens on hover, the words soften on press. */
+.olderSummary:hover {
+  text-decoration-color: var(--ink);
+}
+
+.olderSummary:active {
+  color: var(--text-soft);
 }
 
 .olderSummary::-webkit-details-marker {
@@ -173,6 +204,11 @@
   transition: border-color var(--dur-instant) var(--ease-settle);
 }
 
+/* Pointing at it darkens the edge a little; typing in it, all the way. */
+.addFile:hover {
+  border-color: var(--text-soft);
+}
+
 .addFile:focus-within {
   border-color: var(--ink);
 }
@@ -181,6 +217,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  cursor: text;
 }
 
 .addFileLine svg {
@@ -250,6 +287,11 @@
   flex-basis: 100%;
 }
 
+/* After a move, focus waits here (not on a new button) until the next Tab. */
+.moves:focus-visible {
+  outline: none;
+}
+
 /* ── Brief and history ────────────────────────────────── */
 
 .briefText {
@@ -305,6 +347,17 @@
   display: none;
 }
 
+/* Opening the fold: the earlier lines fade in where the link was (drawer, quick). Files do the same through FileFlip. */
+.earlier[open] > .history {
+  animation: foldIn var(--dur-quick) var(--ease-settle);
+}
+
+@keyframes foldIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .earlier + .history {
   margin-top: 11px;
 }
@@ -344,6 +397,13 @@
 }
 
 .personRole {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* No helpers: said once, quietly, under the lead. */
+.nobody {
+  margin: 12px 0 0;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
@@ -406,20 +466,35 @@
 }
 
 .overdue {
-  margin: 14px 0 0;
+  margin-top: 14px;
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
+}
+
+.overdueLine {
+  margin: 0;
+}
+
+.paymentsBlock {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-faint);
 }
 
 .payments {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 18px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--line-faint);
+  margin: 0;
+  padding: 0;
   list-style: none;
   font-size: var(--text-small);
+}
+
+.noPayments {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--text-soft);
 }
 
 .payments li {

@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useLayoutEffect, useRef } from "react";
+import { curveToken, durationToken, prefersReducedMotion } from "@/lib/motion";
 import type { StageTone } from "@/lib/stages";
 import { STAGE_LABEL } from "@/lib/stages";
 import { Bubble, StagePill } from "./Bubble";
@@ -16,6 +20,10 @@ export type JobChipData = {
   jobId: string;
   /** lead = solid black, help = dashed, wait = with the client, parked = in the drawer. */
   variant: "lead" | "help" | "wait" | "parked";
+  /** The chip in the lead's own row (black, or blue once it's with the client); false in a helper's row. */
+  leads: boolean;
+  /** With the client: the revision round, which `sub` ends with. */
+  round?: number;
   title: string;
   /** The small pill: the stage, or for a waiting job, how long it has waited. */
   tag?: { label: string; stage: StageTone };
@@ -23,18 +31,83 @@ export type JobChipData = {
   peek?: PeekData;
 };
 
-export function JobChip({ jobId, variant, title, tag, sub, peek }: JobChipData) {
+export function JobChip({ jobId, variant, round: roundNumber, title, tag, sub, peek }: JobChipData) {
   const label = [title, tag?.label, sub].filter(Boolean).join(", ");
+  const stage: StageTone | undefined = variant === "parked" ? "parked" : tag?.stage;
+  // "Revision round 2", "Helping Karthik · round 2": the number is drawn apart, so it can pop when it goes up.
+  const number = roundNumber === undefined ? "" : String(roundNumber);
+  const round = number && sub.endsWith(` ${number}`) ? { before: sub.slice(0, -number.length), number } : null;
+  const refs = useStageChange(stage, roundNumber ?? null);
+
   return (
-    <Link href={`/jobs/${jobId}`} className={`${styles.chip} ${styles[variant]}`} aria-label={label}>
-      <span className={styles.top}>
+    <Link ref={refs.chip} href={`/jobs/${jobId}`} className={`${styles.chip} ${styles[variant]}`} aria-label={label}>
+      <span ref={refs.top} className={styles.top}>
         <span className={styles.title}>{title}</span>
         {tag && <StagePill stage={tag.stage}>{tag.label}</StagePill>}
       </span>
-      <span className={styles.sub}>{sub}</span>
+      <span ref={refs.sub} className={styles.sub}>
+        {round ? (
+          <>
+            {round.before}
+            <span ref={refs.round} className={styles.round}>
+              {round.number}
+            </span>
+          </>
+        ) : (
+          sub
+        )}
+      </span>
       {peek && <PeekCard {...peek} />}
     </Link>
   );
+}
+
+type Paint = { backgroundColor: string; borderColor: string; color: string };
+
+const paintOf = (el: HTMLElement): Paint => {
+  const style = getComputedStyle(el);
+  return { backgroundColor: style.backgroundColor, borderColor: style.borderTopColor, color: style.color };
+};
+
+/**
+ * A job changes stage while Home is open (Motion board, card 4): the chip
+ * crossfades to its new colours and its pill pops from 85%; the round number
+ * pops too when it goes up. Only on a change, never on load, and not at all
+ * with Reduce Motion (the new colours and words are simply there).
+ *
+ * Web Animations, not CSS transitions: a chip that changes stage also changes
+ * place in its row, and a moved element starts its styles afresh, so a CSS
+ * transition would never run. The colours are read from the page, never written here.
+ */
+function useStageChange(stage: StageTone | undefined, round: number | null) {
+  const chip = useRef<HTMLAnchorElement>(null);
+  const top = useRef<HTMLSpanElement>(null);
+  const sub = useRef<HTMLSpanElement>(null);
+  const roundEl = useRef<HTMLSpanElement>(null);
+  const seen = useRef<{ stage: StageTone | undefined; chip: Paint; sub: string; round: number | null } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = chip.current;
+    if (!el || !sub.current) return;
+    const before = seen.current;
+    const now = { stage, chip: paintOf(el), sub: getComputedStyle(sub.current).color };
+    // The last round this chip showed, kept while it is back in Making.
+    seen.current = { ...now, round: round ?? before?.round ?? null };
+    if (!before || prefersReducedMotion()) return;
+
+    const timing = { duration: durationToken("--dur-base"), easing: curveToken("--ease-settle") };
+    const pop = (target: Element | null | undefined) =>
+      target?.animate([{ transform: "scale(0.85)" }, { transform: "none" }], timing);
+
+    if (before.stage !== stage) {
+      el.animate([before.chip, now.chip], timing);
+      sub.current.animate([{ color: before.sub }, { color: now.sub }], timing);
+      pop(top.current?.children[1]);
+    }
+    if (round !== null && before.round !== null && round > before.round) pop(roundEl.current);
+  }, [stage, round]);
+
+  return { chip, top, sub, round: roundEl };
 }
 
 /** Shown under a chip on hover or keyboard focus. Visual only: the chip's label carries the facts. */

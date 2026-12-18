@@ -54,7 +54,7 @@ export function ClientHero({ client, newJob, isOwner }: Props) {
 
       {forms.open === "newJob" && (
         <div className={styles.formSlot}>
-          <NewJobForm id={FORM_ID.newJob} choices={newJob} isOwner={isOwner} onClose={forms.close} fixedClient={client.name} />
+          <NewJobForm id={FORM_ID.newJob} choices={newJob} isOwner={isOwner} onClose={forms.close} fixedClient={{ id: client.id, name: client.name }} />
         </div>
       )}
       {editing && <DetailsForm client={client} onClose={forms.close} />}
