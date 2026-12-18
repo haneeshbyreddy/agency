@@ -16,6 +16,7 @@ type Props = { searchParams: Promise<{ month?: string | string[] }> };
 function payNote({ month, pay }: OfficeData): string {
   if (pay.step === "paid") return `Paid ${pay.paidOn}. ${month.name}'s attendance is locked.`;
   if (pay.step === "pay") return `Confirmed. ${month.name}'s attendance is locked.`;
+  if (pay.step === "review") return `Confirm it from ${pay.opensOn}; that locks ${month.name}'s attendance.`;
   return `Confirming it locks ${month.name}'s attendance.`;
 }
 

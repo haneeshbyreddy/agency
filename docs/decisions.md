@@ -113,3 +113,15 @@ Folded into `CLAUDE.md` with the screens they belong to. The plan for this run i
 | Home's loading state | In its own route group, `(app)/(home)`, so it wraps Home alone | At the top of `(app)` it showed "Today." while any page loaded. |
 | New job from a client's page | Sends the client's id, not its name, and asks nothing about a new client | A rename a moment earlier could otherwise create a second client under the old name. |
 | FLIP while rows are still rising | `useFlip` measures an item, or a row it sits in, where it will land | Otherwise the first change after arriving slides everything by the 10px rise. |
+
+## The laws audit (18 December 2026)
+
+An independent read-only pass over every screen, as owner and staff, at laptop and phone widths. Laws 1–7 passed. What it found, and what changed:
+
+| Finding | Decision | Why |
+| --- | --- | --- |
+| A rename, deadline, amount or brief saved over someone else's change made while the form was open | Every edit form sends the value it opened with (`was`); the server refuses if the field has changed since, and the page shows theirs. Saving again starts from theirs | §6: never write over someone else's change without them seeing it. |
+| "Confirm December pay" was offered and accepted mid-December | No button while the month runs, only "December can be confirmed from 1 Jan."; the server refuses too | Confirming locks the month; locking days still to come would freeze them unmarked. |
+| With Reduce Motion, a changing figure left the old value drawn over the new one | The reduced-motion rule now beats the figure's own rule | Law 8: every state still changes, cleanly. |
+| Stickers other than the star landed on every page load | Kept: the Motion board's "Sticker lands" is on page open, once. CLAUDE.md §3 now says so | The board is the motion source; the rules line was wrong, not the code. |
+| Home's strip linked to `/office#money` and `#leave`, which didn't exist | The two Office sections carry those ids | Links land where they say. |

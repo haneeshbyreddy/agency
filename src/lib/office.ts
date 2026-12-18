@@ -79,6 +79,8 @@ export type PayView = {
   paidOn: string | null;
   /** Past weekdays with no mark, for the people on the run. They count as paid. */
   unmarked: number;
+  /** "1 Jan": the first day the month can be confirmed, once it is over. */
+  opensOn: string;
 };
 
 export type OfficeData = {
@@ -293,6 +295,7 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       confirmedOn: run?.confirmedAt ? dayMonthYear(agencyDateOf(run.confirmedAt), today) : null,
       paidOn: run?.paidAt ? dayMonthYear(agencyDateOf(run.paidAt), today) : null,
       unmarked,
+      opensOn: formatDayMonth(addDays(lastDay, 1)),
     },
   };
 }

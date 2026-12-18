@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { saveBrief } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { FormError, fieldStyles } from "@/components/Field";
@@ -19,12 +19,18 @@ function caretAtEnd(el: HTMLTextAreaElement | null) {
 /** What the client asked for, in a few lines. Edited in place. */
 export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
   const [editing, setEditing] = useState(false);
+  // What it said when editing started: someone else's change since then is refused, not written over.
+  const [was, setWas] = useState(brief);
   const editButton = useRef<HTMLButtonElement>(null);
   const close = () => {
     setEditing(false);
     requestAnimationFrame(() => editButton.current?.focus());
   };
   const { onSubmit, pending, error } = useJobForm(saveBrief, close);
+  // After a refusal the page shows theirs, and saving again starts from it.
+  useEffect(() => {
+    if (error) setWas(brief);
+  }, [error, brief]);
 
   return (
     <Panel as="section" padded aria-labelledby="brief-title">
@@ -46,10 +52,12 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
             className={`${fieldStyles.reveal} ${styles.stack}`}
           >
             <input type="hidden" name="jobId" value={jobId} />
+            <input type="hidden" name="was" value={was} />
             <label htmlFor="brief-text" className="visually-hidden">
               Brief
             </label>
             <textarea
+              key={brief}
               id="brief-text"
               name="brief"
               defaultValue={brief}
@@ -76,7 +84,10 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
             ) : (
               <p className={styles.quiet}>No brief yet. A few lines on what the client asked for is enough.</p>
             )}
-            <LinkButton ref={editButton} onClick={() => setEditing(true)} className={styles.after}>
+            <LinkButton ref={editButton} onClick={() => {
+                setWas(brief);
+                setEditing(true);
+              }} className={styles.after}>
               {brief ? "Edit brief" : "Write the brief"}
             </LinkButton>
           </>

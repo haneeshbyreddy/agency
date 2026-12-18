@@ -98,7 +98,7 @@ export function PayRunSection({ month, pay }: { month: OfficeData["month"]; pay:
               </span>
             </span>
             <p className={styles.payExplain}>{explain(month, pay)}</p>
-            <PayAction monthKey={month.key} monthName={month.name} step={pay.step} paidOn={pay.paidOn} />
+            <PayAction monthKey={month.key} monthName={month.name} step={pay.step} paidOn={pay.paidOn} opensOn={pay.opensOn} />
           </div>
         </div>
       )}

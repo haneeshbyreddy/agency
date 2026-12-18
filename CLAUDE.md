@@ -59,7 +59,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
   - A stage change crossfades the colours (base) and pops the new pill or bubble from 85%; a revision round that goes up pops its number.
   - Pink draws in when something starts to need you; when it stops, the highlight erases right to left first, then the new words fade in.
   - A figure that changes slides the old value out and the new one in (ChangingFigure); a bar catches up.
-  - Hover and press: a chip lifts 2px with its shadow and settles to 1px with a darker step on press; buttons press 1px down; links darken while pressed. Nothing animates on page load except the title arriving, the first rise of rows and the star.
+  - Hover and press: a chip lifts 2px with its shadow and settles to 1px with a darker step on press; buttons press 1px down; links darken while pressed. On page load only the opening moves: the title rises with its tag, the page’s stickers land once (900ms, the Motion board’s “Sticker lands”), the highlighter draws last, and rows rise on the first visit in a tab.
   - Pages fade in over quick on the move curve. A loading state shows only after slow, and never moves.
 - Reduce Motion is one global rule: no animation or transition anywhere, and every state change still happens, instantly.
 
@@ -112,7 +112,7 @@ On every screen:
   - **Leave requests**, oldest first, each with one line that helps decide: their jobs due during the leave or up to three days before it, who else is off then, and leave days taken this year. Approve or Decline; an answered request fades out and the rest slide up. Below, the approved leave coming up.
   - **Money due from clients**, most overdue first: due, overdue, how old the oldest overdue job is, last paid.
   - **Who came in**: the month’s AttendanceGrid, a count per person (in · leave · unpaid). Click a day to correct it (In, Half day, Paid leave, Absent unpaid, Clear). Earlier months open with `?month=2026-11`, back to the first month with data.
-  - **The pay run**: PayRunTable with a total. Its step is derived from the date: Review while the month runs, Confirm once it has ended, then Mark paid. Confirming stores the PayLines and locks that month’s attendance; a confirmed month can’t be unlocked. Office’s one large button is “Open December pay”, which goes to it.
+  - **The pay run**: PayRunTable with a total. Its step is derived from the date: Review while the month runs (nothing to press, only when it can be confirmed; the server refuses it too), Confirm once it has ended, then Mark paid. Confirming stores the PayLines and locks that month’s attendance; a confirmed month can’t be unlocked. Office’s one large button is “Open December pay”, which goes to it.
 
 ## 6. Data model
 
@@ -128,7 +128,7 @@ On every screen:
 - LeaveRequest (person, from, to, reason, status pending|approved|declined)
 - PayRun (month, confirmedAt, paidAt) and PayLine (payRun, person, salary, unpaidDays, lop, toPay): confirming locks the amounts and that month’s attendance
 
-**Never change a job without writing its history**: a StageEvent for a stage move, a JobChange for anything else, in the same transaction as the change. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief a moment earlier, the edit is refused and the page shows theirs, instead of writing over it.
+**Never change a job without writing its history**: a StageEvent for a stage move, a JobChange for anything else, in the same transaction as the change. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief since the form was opened, the edit is refused and the page shows theirs, instead of writing over it: every edit form sends the value it opened with (`was`), and saving again after a refusal starts from theirs. A client’s details work the same way.
 
 The two database rules Prisma’s schema can’t say (one Final per job, client names unique ignoring case) are hand-written indexes in the migrations, `File_one_final_per_job` and `Client_name_lower_key`. `npm test` fails if a migration drops either or the database lacks it.
 

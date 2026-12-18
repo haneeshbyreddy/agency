@@ -13,7 +13,7 @@ import { durationToken, prefersReducedMotion } from "@/lib/motion";
 import { FadeOnChange } from "./Changing";
 import { ParkForm } from "./ParkForm";
 import styles from "./job.module.css";
-import { useJobForm } from "./useJobForm";
+import { useJobForm, useOpenedWith } from "./useJobForm";
 
 type Props = Pick<JobData, "title" | "deadline" | "clientName" | "tag" | "when"> & {
   jobId: string;
@@ -85,6 +85,8 @@ export function EditableHero({ jobId, title, deadline, clientHref, clientName, t
         heading={
           mode === "rename" ? (
             <textarea
+              // Someone else's rename arrives as a new name: show theirs.
+              key={title}
               form={renameForm}
               name="title"
               aria-label="The job's name"
@@ -116,7 +118,7 @@ export function EditableHero({ jobId, title, deadline, clientHref, clientName, t
 
       <div className={styles.heroSide}>
         {mode === "rename" ? (
-          <RenameForm id={renameForm} jobId={jobId} onClose={closeRename} />
+          <RenameForm id={renameForm} jobId={jobId} title={title} onClose={closeRename} />
         ) : mode === "deadline" ? (
           <DeadlineForm jobId={jobId} deadline={deadline} onClose={closeDeadline} />
         ) : (
@@ -183,11 +185,13 @@ function DueWords({ words, needsYou }: JobData["when"]) {
 }
 
 /** Save and Cancel for the name, which is typed into the title itself (joined to this form by its id). */
-function RenameForm({ id, jobId, onClose }: { id: string; jobId: string; onClose: () => void }) {
+function RenameForm({ id, jobId, title, onClose }: { id: string; jobId: string; title: string; onClose: () => void }) {
   const { onSubmit, pending, error } = useJobForm(renameJob, onClose);
+  const was = useOpenedWith(title, error);
   return (
     <form id={id} onSubmit={onSubmit} onKeyDown={escapeTo(onClose)} className={`${fieldStyles.reveal} ${styles.heroForm}`}>
       <input type="hidden" name="jobId" value={jobId} />
+      <input type="hidden" name="was" value={was} />
       <div className={fieldStyles.actions}>
         <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
           Save name
@@ -203,11 +207,13 @@ function RenameForm({ id, jobId, onClose }: { id: string; jobId: string; onClose
 
 function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: string | null; onClose: () => void }) {
   const { onSubmit, pending, error } = useJobForm(changeDeadline, onClose);
+  const was = useOpenedWith(deadline ?? "", error);
   return (
     <form onSubmit={onSubmit} onKeyDown={escapeTo(onClose)} className={`${fieldStyles.reveal} ${styles.heroForm}`}>
       <input type="hidden" name="jobId" value={jobId} />
+      <input type="hidden" name="was" value={was} />
       <Field label="Deadline">
-        <input type="date" name="deadline" defaultValue={deadline ?? ""} required autoFocus className={fieldStyles.input} />
+        <input key={deadline} type="date" name="deadline" defaultValue={deadline ?? ""} required autoFocus className={fieldStyles.input} />
       </Field>
       <div className={fieldStyles.actions}>
         <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>

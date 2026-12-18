@@ -63,7 +63,7 @@ export function LeavePanel({ requests, comingUp }: { requests: LeaveAsk[]; comin
   }, [count]);
 
   return (
-    <section ref={panel} tabIndex={-1} aria-labelledby="leave-title" className={`${panelClass} ${styles.padded} ${styles.leavePanel}`}>
+    <section id="leave" ref={panel} tabIndex={-1} aria-labelledby="leave-title" className={`${panelClass} ${styles.padded} ${styles.leavePanel}`}>
       {count > 0 && <Sticker name="envelope" tilt={-9} className={styles.corner} style={{ right: -12, top: -22 }} />}
       <PanelLabel id="leave-title">{count === 1 ? "Leave request" : "Leave requests"}</PanelLabel>
 

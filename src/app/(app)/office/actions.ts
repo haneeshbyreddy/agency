@@ -99,6 +99,10 @@ export async function advancePayRun(_: ActionResult, form: FormData): Promise<Ac
   if (!month) return fail("That month isn't one Office knows.");
   if (month > monthStart(agencyToday())) return fail("That month hasn't started yet.");
   const name = monthName(month);
+  // Confirming locks the month, so it waits until the month is over: days still to come would be locked unmarked.
+  if (step === "confirm" && month.getTime() === monthStart(agencyToday()).getTime()) {
+    return fail(`${name} isn't over yet. Its pay can be confirmed once it has ended.`);
+  }
 
   if (step === "confirm") {
     const lines = await draftPayLines(month);

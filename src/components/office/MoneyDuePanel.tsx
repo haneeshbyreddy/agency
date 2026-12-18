@@ -22,7 +22,7 @@ const soft = `${tableStyles.num} ${tableStyles.soft}`;
 export function MoneyDuePanel({ money }: { money: OfficeData["money"] }) {
   const { due, overdue, rows } = money;
   return (
-    <section aria-labelledby="money-title" className={`${panelClass} ${styles.padded}`}>
+    <section id="money" aria-labelledby="money-title" className={`${panelClass} ${styles.padded}`}>
       <Sticker name="money" tilt={8} className={styles.corner} style={{ right: -14, top: -26 }} />
       <PanelLabel id="money-title">Money due from clients</PanelLabel>
 

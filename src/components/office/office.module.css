@@ -553,6 +553,15 @@
   transform: rotate(-3deg);
 }
 
+/* While the month runs there is nothing to press: a quiet line says when there will be. */
+.payOpens {
+  margin: 0;
+  max-width: 220px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+  text-align: right;
+}
+
 /* ── A phone ──────────────────────────────────────────── */
 
 @media (max-width: 640px) {

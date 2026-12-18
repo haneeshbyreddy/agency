@@ -8,13 +8,14 @@ import { useJobForm } from "@/components/job/useJobForm";
 import type { PayStep } from "@/lib/payrun";
 import styles from "./office.module.css";
 
-type Props = { monthKey: string; monthName: string; step: PayStep; paidOn: string | null };
+type Props = { monthKey: string; monthName: string; step: PayStep; paidOn: string | null; opensOn: string };
 
 /**
- * The one button for where the pay run is: Confirm, then Mark paid, then a
- * quiet "Paid 1 Jan". The same button changes its words, so the keyboard stays on it.
+ * The one button for where the pay run is: nothing to press while the month
+ * runs, then Confirm, then Mark paid, then a quiet "Paid 1 Jan". The same
+ * button changes its words, so the keyboard stays on it.
  */
-export function PayAction({ monthKey, monthName, step, paidOn }: Props) {
+export function PayAction({ monthKey, monthName, step, paidOn, opensOn }: Props) {
   const { onSubmit, pending, error } = useJobForm(advancePayRun);
 
   return (
@@ -23,6 +24,11 @@ export function PayAction({ monthKey, monthName, step, paidOn }: Props) {
         <Bubble size="small" className={styles.paidTag}>
           Paid {paidOn}
         </Bubble>
+      ) : step === "review" ? (
+        <p className={styles.payOpens}>
+          {/* The date stays on one line. */}
+          {monthName} can be confirmed from {opensOn.replace(" ", "\u00a0")}.
+        </p>
       ) : (
         <form onSubmit={onSubmit} aria-busy={pending}>
           <input type="hidden" name="month" value={monthKey} />

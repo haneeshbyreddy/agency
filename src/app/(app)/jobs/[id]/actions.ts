@@ -67,11 +67,23 @@ const AS_TEXT: { [K in keyof Editable]: { field: JobField; text: (value: Editabl
 };
 
 /**
- * Change one of a job's own fields and write its history entry. Compare and
- * set: if someone changed the same field a moment ago, say so instead of
- * writing over it.
+ * What the form showed when it opened, as the history writes it ("" for
+ * none). Every edit form sends it as `was`.
  */
-async function editJob<K extends keyof Editable>(jobId: string, byId: string, key: K, next: Editable[K]): Promise<ActionResult> {
+const wasIn = (form: FormData) => (form.has("was") ? field(form, "was") : undefined);
+
+/**
+ * Change one of a job's own fields and write its history entry. If someone
+ * changed the field since the form opened (`was`), or a moment ago, say so
+ * and show theirs instead of writing over it.
+ */
+async function editJob<K extends keyof Editable>(
+  jobId: string,
+  byId: string,
+  key: K,
+  next: Editable[K],
+  was: string | undefined,
+): Promise<ActionResult> {
   const { field: historyField, text } = AS_TEXT[key];
   const outcome = await db.$transaction(async (tx): Promise<Outcome> => {
     const job = await tx.job.findUnique({ where: { id: jobId }, select: { [key]: true } as Record<K, true> });
@@ -80,6 +92,7 @@ async function editJob<K extends keyof Editable>(jobId: string, byId: string, ke
     const before = text(current);
     const after = text(next);
     if (before === after) return "same";
+    if (was !== undefined && (before ?? "").trim() !== was) return "raced";
     const { count } = await tx.job.updateMany({
       where: { id: jobId, [key]: current } as Prisma.JobWhereInput,
       data: { [key]: next } as Prisma.JobUpdateManyMutationInput,
@@ -121,7 +134,7 @@ export async function renameJob(_: ActionResult, form: FormData): Promise<Action
   const viewer = await getViewer();
   const title = parseTitle(field(form, "title"));
   if (!title.ok) return fail(title.reason);
-  return editJob(field(form, "jobId"), viewer.id, "title", title.value);
+  return editJob(field(form, "jobId"), viewer.id, "title", title.value, wasIn(form));
 }
 
 /** A new date, or none ("No deadline"). */
@@ -129,7 +142,7 @@ export async function changeDeadline(_: ActionResult, form: FormData): Promise<A
   const viewer = await getViewer();
   const deadline = field(form, "clear") === "1" ? ({ ok: true, value: null } as const) : parseDeadline(field(form, "deadline"));
   if (!deadline.ok) return fail(deadline.reason);
-  return editJob(field(form, "jobId"), viewer.id, "deadline", deadline.value);
+  return editJob(field(form, "jobId"), viewer.id, "deadline", deadline.value, wasIn(form));
 }
 
 /** Owner only, checked here and not just hidden. */
@@ -138,14 +151,14 @@ export async function changeAgreedAmount(_: ActionResult, form: FormData): Promi
   if (viewer.role !== "owner") return fail("Only the owner changes the agreed amount.");
   const amount = parseRupees(field(form, "amount"));
   if (!amount.ok) return fail(amount.reason);
-  return editJob(field(form, "jobId"), viewer.id, "agreedAmount", amount.value);
+  return editJob(field(form, "jobId"), viewer.id, "agreedAmount", amount.value, wasIn(form));
 }
 
 export async function saveBrief(_: ActionResult, form: FormData): Promise<ActionResult> {
   const viewer = await getViewer();
   const brief = field(form, "brief");
   if (brief.length > 4000) return fail("Keep the brief under 4,000 characters. Long documents go in Files.");
-  return editJob(field(form, "jobId"), viewer.id, "brief", brief);
+  return editJob(field(form, "jobId"), viewer.id, "brief", brief, wasIn(form));
 }
 
 /** Only one Final per job: the database refuses a second, so swap in one transaction. */

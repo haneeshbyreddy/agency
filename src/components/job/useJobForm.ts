@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useEffectEvent, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useEffectEvent, useState, type FormEvent } from "react";
 import type { ActionResult } from "@/app/(app)/jobs/[id]/actions";
 
 type Action = (previous: ActionResult, form: FormData) => Promise<ActionResult>;
@@ -27,4 +27,17 @@ export function useJobForm(action: Action, onSuccess?: () => void) {
   }
 
   return { onSubmit, pending, error: state && !state.ok ? state.reason : null };
+}
+
+/**
+ * The value an edit form opened with, sent as a hidden `was`, so a change
+ * someone else made in the meantime is refused instead of written over (§6).
+ * After a refusal the page shows theirs, and the form starts again from it.
+ */
+export function useOpenedWith(value: string, refused: string | null) {
+  const [was, setWas] = useState(value);
+  useEffect(() => {
+    if (refused) setWas(value);
+  }, [refused, value]);
+  return was;
 }

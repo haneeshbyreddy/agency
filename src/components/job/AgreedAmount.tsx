@@ -7,7 +7,7 @@ import { Field, FormError, fieldStyles } from "@/components/Field";
 import { formatIndian } from "@/lib/money";
 import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
-import { useJobForm } from "./useJobForm";
+import { useJobForm, useOpenedWith } from "./useJobForm";
 
 /**
  * The agreed amount, changed in place under the money figure. Owner only:
@@ -36,6 +36,7 @@ export function AgreedAmount({ jobId, agreed }: { jobId: string; agreed: number 
 
 function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number; onClose: () => void }) {
   const { onSubmit, pending, error } = useJobForm(changeAgreedAmount, onClose);
+  const was = useOpenedWith(String(agreed), error);
   return (
     <form
       onSubmit={onSubmit}
@@ -48,8 +49,10 @@ function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number;
       className={`${fieldStyles.reveal} ${styles.stack}`}
     >
       <input type="hidden" name="jobId" value={jobId} />
+      <input type="hidden" name="was" value={was} />
       <Field label="Agreed, in rupees">
         <input
+          key={agreed}
           name="amount"
           inputMode="numeric"
           autoComplete="off"
