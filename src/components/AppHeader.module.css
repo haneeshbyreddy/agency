@@ -1,0 +1,66 @@
+.header {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 22px var(--page-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* A stand-in wordmark. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-wordmark);
+  line-height: 1;
+  letter-spacing: var(--tracking-wordmark);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.navLink {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle);
+}
+
+.navLink[aria-current="page"],
+.navLink[aria-current="page"]:hover {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: var(--weight-semibold);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 380px;
+  margin: 0 0 0 auto;
+}
+
+.searchInput {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+
+.searchInput::placeholder {
+  color: var(--text-soft);
+}

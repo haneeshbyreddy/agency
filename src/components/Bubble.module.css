@@ -1,0 +1,62 @@
+/* Speech-bubble tag: "this is what people are saying about it". */
+.bubble {
+  position: relative;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  border: 1px solid var(--bubble-edge);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-tag);
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* The tail is 8px plus its 1px edge, as in the design. */
+.bubble::after {
+  box-sizing: content-box;
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-right: 1px solid var(--bubble-edge);
+  border-bottom: 1px solid var(--bubble-edge);
+  transform: rotate(45deg);
+}
+
+.small {
+  font-size: var(--text-small);
+}
+
+/* Inside a chip the bubble drops its tail and shrinks to a pill. */
+.pill {
+  flex: none;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-tag-small);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* Stage pastels: only ever on stages. */
+.brief {
+  background: var(--stage-brief);
+}
+.making {
+  background: var(--stage-making);
+}
+.with_client {
+  background: var(--stage-with-client);
+}
+.done {
+  background: var(--stage-done);
+}
+.parked {
+  background: var(--stage-parked);
+}

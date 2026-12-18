@@ -1,0 +1,62 @@
+.drawer {
+  margin-top: 20px;
+  padding: 14px 20px;
+  background: var(--paper);
+  border: 1.5px dashed var(--parked-dash);
+  border-radius: var(--radius-panel);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.hint {
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+}
+
+/* Drawer opens: height grows, then the content fades in. */
+.drawer::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--dur-base) var(--ease-settle),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.drawer[open]::details-content {
+  block-size: auto;
+  overflow: visible;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-settle) var(--dur-base);
+}
+
+.drawer[open] .chips {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chips {
+    opacity: 1;
+  }
+}

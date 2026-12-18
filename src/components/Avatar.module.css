@@ -1,0 +1,30 @@
+/* The border sits outside the size, as in the design: a 40px avatar is 43px across. */
+.avatar {
+  box-sizing: content-box;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+}
+
+.lg {
+  width: 44px;
+  height: 44px;
+}
+
+/* "You" is the one solid black avatar. */
+.you {
+  background: var(--ink);
+  color: var(--paper);
+}

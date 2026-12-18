@@ -1,0 +1,118 @@
+/*
+ * Design tokens. The only colours, sizes, radii, shadows and durations the app
+ * may use (CLAUDE.md §3). Nothing outside this file writes a raw hex, px font
+ * size or duration.
+ *
+ * Values marked "+" are not in CLAUDE.md §3. The design files use them, and
+ * they were kept on purpose (see docs/decisions.md). Values the design used
+ * that were within half a pixel of a §3 token were snapped to it instead.
+ */
+
+:root {
+  /* ── Colour ─────────────────────────────────────────── */
+  --ink: #141414;
+  --paper: #ffffff;
+  --grid-line: #eeeff2;
+  --text-soft: #57534e;
+  --line: #e2e0dc;
+  --line-faint: #efede9;
+  --control-line: #d6d3ce;
+
+  /* Pink means "needs you" and nothing else. Use only via Highlight / DueDot. */
+  --needs-you: #ffc2d6;
+  --needs-you-dot: #ff9dbe;
+
+  /* Stages. One pastel per stage, used only for stages. */
+  --stage-brief: #dcd3ff;
+  --stage-making: #c9eba6;
+  --stage-with-client: #bde4ee;
+  --stage-done: #ffe7a3;
+  --stage-parked: #f3f2ef;
+
+  /* + A job waiting on its client is the one stage that colours a whole chip. */
+  --stage-with-client-wash: #eaf6fa;
+  --stage-with-client-ink: #3f5b63;
+
+  /* + Dashed edges: a job you help on, and the quieter Parked drawer. */
+  --helper-dash: #8a847d;
+  --parked-dash: #a8a29e;
+
+  /* + Speech-bubble outline, and how far someone on leave fades back. */
+  --bubble-edge: rgba(20, 20, 20, 0.18);
+  --fade-away: 0.7;
+
+  /* ── Type ───────────────────────────────────────────── */
+  --font-display: var(--font-bacasime), Georgia, serif;
+  --font-ui: var(--font-public-sans), system-ui, sans-serif;
+
+  /* Display (Bacasime). The scale jumps, it doesn't step: 150 → 52 → 42 → 32 → 26. */
+  --display-word: 150px; /* one-word page titles: "Today." */
+  --display-name: 104px; /* long names on their own page */
+  --display-section: 52px; /* + a section title: "Who's doing what" */
+  --display-figure: 42px; /* + big summary figures: "₹3,10,000", "4 jobs" */
+  --display-wordmark: 38px; /* + "agency." (a stand-in) */
+  --display-sentence: 32px; /* the sentence under a title */
+  --display-peek: 26px; /* + a job's name on its peek card, a preview of its own page */
+  --display-leading: 0.86;
+  --display-tracking: -0.03em;
+  --tracking-section: -0.02em; /* + */
+  --tracking-wordmark: -0.01em; /* + */
+  --leading-sentence: 1.15; /* + */
+
+  /* UI (Public Sans). */
+  --text-button-large: 16px; /* + the one big button on a page: "Mark in" */
+  --text-name: 15px; /* + a person's name in a row */
+  --text-body: 14px;
+  --text-small: 13px;
+  --text-tag: 12px; /* + bubble text, a chip's second line */
+  --text-label: 11.5px; /* labels; also the stage pill inside a chip */
+  --label-tracking: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ── Shape ──────────────────────────────────────────── */
+  --radius-panel: 18px; /* panels, summary cards, the Parked drawer */
+  --radius-card: 12px; /* chips and the peek card hanging off them */
+  --radius-tag: 8px;
+  --radius-tag-small: 6px;
+  --radius-swatch: 4px; /* + legend swatches: a chip drawn 12px tall */
+  --radius-pill: 999px;
+
+  /* Shadows only on something lifted or moving. */
+  --shadow-lifted: 0 8px 18px rgba(20, 20, 20, 0.12);
+  --shadow-peek: 0 18px 40px rgba(20, 20, 20, 0.16);
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --dur-instant: 100ms;
+  --dur-quick: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-sticker: 900ms;
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1); /* things arriving */
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1); /* things going somewhere */
+  --stagger-row: 45ms; /* + rows arrive 45ms apart (Motion board) */
+
+  /* ── Layout ─────────────────────────────────────────── */
+  --page-width: 1280px;
+  --page-gutter: 40px;
+  --grid-size: 28px;
+}
+
+/*
+ * Laptop first. On a phone (someone opening a link from WhatsApp) the display
+ * sizes step down so a title still fits on one line. Same jumps, smaller.
+ */
+@media (max-width: 640px) {
+  :root {
+    --display-word: 96px;
+    --display-name: 64px;
+    --display-section: 40px;
+    --display-figure: 36px;
+    --display-wordmark: 32px;
+    --display-sentence: 26px;
+    --page-gutter: 20px;
+  }
+}

@@ -1,0 +1,78 @@
+.ownerStrip {
+  margin-top: 48px;
+}
+
+.cards {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.who {
+  margin-top: 56px;
+}
+
+.whoHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
+}
+
+.whoTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-section);
+  line-height: 1;
+  letter-spacing: var(--tracking-section);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 18px;
+  height: 12px;
+  border-radius: var(--radius-swatch);
+}
+
+/* Each swatch is a tiny copy of the chip it explains. */
+.swLead {
+  background: var(--ink);
+}
+
+.swHelp {
+  border: 1.5px dashed var(--helper-dash);
+}
+
+.swWait {
+  background: var(--stage-with-client-wash);
+  border: 1px solid var(--stage-with-client);
+}
+
+.stages {
+  display: flex;
+  gap: 6px;
+  padding-left: 8px;
+}
+
+.rows {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}

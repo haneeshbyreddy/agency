@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#FFFFFF;background-image:linear-gradient(#EEEFF2 1px,transparent 1px),linear-gradient(90deg,#EEEFF2 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .36s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:13px 12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q tfoot td{padding:14px 12px 0;border-top:1px solid #E2E0DC;font-weight:700}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+.chip{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:6px;width:214px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.3;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.chip:hover,.chip:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,20,20,.12);z-index:30}
+.chip:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.peek{position:absolute;left:0;top:calc(100% + 10px);width:250px;box-sizing:border-box;padding:14px;border-radius:14px;background:#FFFFFF;border:1px solid #E2E0DC;box-shadow:0 18px 40px rgba(20,20,20,.16);color:#141414;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.chip:hover .peek,.chip:focus-visible .peek{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.chip,.peek{transition:none}.chip:hover,.chip:focus-visible{transform:none}*{transition:none !important}}</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header style="max-width:1280px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<a href="Main.dc.html" class="serif" style="font-size:38px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Main.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Home</a>
+<a href="Clients.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Clients</a>
+<a href="Files.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Files</a>
+<a href="Office.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Office</a>
+</nav>
+<label style="flex:1 1 220px;max-width:380px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:44px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label>
+<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">RV</div>
+</header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:40px">
+<div style="position:relative;padding-top:24px">
+<span class="bubble tag-in" style="position:absolute;left:330px;top:0;background:#FFFFFF;transform:rotate(-4deg);font-size:13px">Rules for the build · v1</span>
+<h1 class="serif title-in" style="margin:0;font-size:150px;line-height:.86;letter-spacing:-0.03em">Motion.</h1>
+<p class="serif" style="margin:22px 0 0;font-size:32px;line-height:1.15;max-width:760px">Motion explains a change. It never decorates a row.</p>
+</div>
+<p style="margin:0;max-width:340px;font-size:14px;line-height:1.55;color:#57534E;padding-bottom:6px">Every move here answers one of three questions: what just changed, where did it go, or what can I open. If a move answers none, cut it. Press Play again on any card to watch it twice.</p>
+</section>
+
+<section aria-label="Timing" class="panel" style="margin-top:44px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">Timing tokens</h2><button type="button" class="btn" style="height:36px;padding:0 14px;font-size:13px" onClick="{{runDots}}">Play again</button></div>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{durs}}" as="d" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="flex:0 0 190px;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">{{d.name}} · {{d.ms}} ms</span><span style="font-size:12px;color:#57534E">{{d.use}}</span></span>
+<span style="flex:1 1 300px;position:relative;height:16px;border-radius:999px;background:#F3F2EF"><span style="position:absolute;top:1px;width:14px;height:14px;border-radius:50%;background:#141414;left:{{d.left}};transition:{{d.tr}}"></span></span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid #EFEDE9;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;font-size:13.5px;line-height:1.5">
+<span><b>Settle</b> · cubic-bezier(.2,.7,.2,1). Things arriving: fast start, soft landing.</span>
+<span><b>Move</b> · cubic-bezier(.4,0,.2,1). Things going from one place to another.</span>
+<span><b>No springs, no bounce.</b> Overshoot reads as play; this is a work tool.</span>
+</div>
+</section>
+
+<div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:24px">
+
+<section class="panel" aria-label="Page title entry">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">1 · A page arrives</h2><button type="button" class="btn" style="height:36px;padding:0 14px;font-size:13px" onClick="{{replayA}}">Play again</button></div>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;padding:20px 24px;box-sizing:border-box;position:relative;overflow:hidden">
+<sc-if value="{{showA}}" hint-placeholder-val="{{true}}">
+<div style="position:relative;padding-top:24px">
+<span class="bubble tag-in" style="position:absolute;left:150px;top:0;background:#FFFFFF;transform:rotate(-4deg)">Friday, 18 December</span>
+<svg class="sticker" aria-hidden="true" width="40" height="40" viewBox="0 0 58 58" style="position:absolute;left:300px;top:34px"><defs><radialGradient id="mStar" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFD43B"/><stop offset="1" stop-color="#E8A100"/></radialGradient></defs><path d="M29 3 C31 20 38 27 55 29 C38 31 31 38 29 55 C27 38 20 31 3 29 C20 27 27 20 29 3Z" fill="url(#mStar)" stroke="#B37B00"/></svg>
+<div class="serif title-in" style="font-size:88px;line-height:.86;letter-spacing:-0.03em">Today.</div>
+<p class="serif" style="margin:16px 0 0;font-size:24px">You haven't <span class="hl draw">marked in</span> yet.</p>
+</div>
+</sc-if>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">Title rises 12 px (420 ms, settle). The date tag drops in 120 ms later. The sticker settles into its tilt (900 ms, once). The highlighter draws last, at 350 ms, so the eye lands on the title first and the ask second.</p>
+</section>
+
+<section class="panel" aria-label="Rows arrive">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">2 · Rows arrive</h2><button type="button" class="btn" style="height:36px;padding:0 14px;font-size:13px" onClick="{{replayB}}">Play again</button></div>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;overflow:hidden">
+<sc-if value="{{showB}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{miniRows}}" as="r" hint-placeholder-count="5">
+<div class="rise" style="display:flex;align-items:center;gap:12px;padding:7px 16px;border-top:{{r.line}};animation-delay:{{r.delay}}">
+<span style="flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #141414;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">{{r.ini}}</span>
+<span style="flex:0 0 70px;font-size:13px;font-weight:600">{{r.name}}</span>
+<span style="height:22px;width:{{r.w1}};border-radius:7px;background:#141414"></span>
+<span style="height:22px;width:{{r.w2}};border-radius:7px;border:1.5px dashed #8A847D;box-sizing:border-box"></span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">Each row rises 10 px, 45 ms after the one above (500 ms, settle). Only the first 10 rows stagger, so the list is whole in under a second. Plays once per visit; coming back to Home shows the rows already in place.</p>
+</section>
+
+<section class="panel" aria-label="Hover a chip">
+<h2 class="k">3 · Something you can open</h2>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;padding:22px 24px;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start">
+<button type="button" class="chip" style="background:#141414;color:#FFFFFF;border:1px solid #141414">
+<span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600">Annual day reel</span><span class="pill" style="background:#C9EBA6;font-size:11px">Making</span></span>
+<span style="font-size:12px;color:#D6D3CE">Little Oaks · due Sun 20</span>
+<span class="peek"><span class="bubble" style="background:#C9EBA6">Making</span><span class="serif" style="display:block;margin-top:12px;font-size:24px;line-height:1.05">Annual day reel</span><span style="display:block;margin-top:8px;font-size:13px;color:#57534E">Led by Karthik · due Sun 20</span></span>
+</button>
+<button type="button" class="chip" style="background:#FFFFFF;color:#141414;border:1.5px dashed #8A847D">
+<span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:500">Showroom hoarding</span><span class="pill" style="background:#DCD3FF;font-size:11px">Brief</span></span>
+<span style="font-size:12px;color:#57534E">Helping Ravi · due Mon 21</span>
+<span class="peek"><span class="bubble" style="background:#DCD3FF">Brief</span><span class="serif" style="display:block;margin-top:12px;font-size:24px;line-height:1.05">Showroom hoarding</span><span style="display:block;margin-top:8px;font-size:13px;color:#57534E">Led by Ravi, with Sneha and Suresh</span></span>
+</button>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">Point at a chip, or Tab to it. It lifts 2 px and gains the only shadow on the page (180 ms). The peek card fades up 6 px (160 ms). Lift plus shadow says "this sits above the paper, you can pick it up".</p>
+</section>
+
+<section class="panel" aria-label="Stage change">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">4 · A job changes stage</h2><button type="button" class="link" onClick="{{resetD}}">Start over</button></div>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;padding:22px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="display:flex;flex-direction:column;gap:6px;width:230px;padding:10px 12px;border-radius:12px;box-sizing:border-box;font-size:13px;background:{{chipBg}};color:{{chipFg}};border:{{chipBd}};opacity:{{chipOp}};transition:background-color .24s cubic-bezier(.2,.7,.2,1),color .24s,border-color .24s,opacity .24s">
+<span style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600">Store launch video</span><span class="pill" style="font-size:11px;background:{{pillBg}};transform:scale({{pop}});transition:{{popTr}}">{{pillText}}</span></span>
+<span style="font-size:12px;opacity:.8">{{chipSub}}</span>
+</span>
+<span style="font-size:13px;color:#57534E">Round <b style="display:inline-block;color:#141414;transform:scale({{pop}});transition:{{popTr}}">{{round}}</b></span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" class="btn" style="height:38px;padding:0 14px;font-size:13px" onClick="{{toClient}}">Send to client</button>
+<button type="button" class="btn" style="height:38px;padding:0 14px;font-size:13px" onClick="{{toChanges}}">Client asked for changes</button>
+<button type="button" class="btn" style="height:38px;padding:0 14px;font-size:13px" onClick="{{toDone}}">Client approved</button>
+</div>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">The chip crossfades to its new stage colour (240 ms). The new tag pops from 85% to full size (200 ms) and so does the round number when it goes up. On Home, the chip then slides to its new place in the row (320 ms, move) while the others close the gap, so your eye never loses the job.</p>
+</section>
+
+<section class="panel" aria-label="Mark in">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">5 · The ask goes away</h2><button type="button" class="link" onClick="{{resetE}}">Start over</button></div>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;padding:22px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:22px">
+<p class="serif" style="margin:0;font-size:30px;line-height:1.15;opacity:{{lineOp}};transition:opacity .16s">{{lineA}}<span class="hl" style="background-size:{{hlSize}};transition:background-size .24s cubic-bezier(.4,0,.2,1)">{{lineB}}</span>{{lineC}}</p>
+<sc-if value="{{notMarked}}" hint-placeholder-val="{{true}}"><button type="button" class="btn primary" style="align-self:flex-start;height:48px;padding:0 26px" onClick="{{markIn}}">Mark in</button></sc-if>
+<sc-if value="{{marked}}" hint-placeholder-val="{{false}}"><span class="bubble tag-in" style="align-self:flex-start;background:#FFFFFF;font-size:13px">In at 9:42</span></sc-if>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">When you do the thing, the pink erases right to left (240 ms, move) and the sentence fades to its new words (160 ms). No confetti, no toast. The page simply has no pink left, and that is the good news.</p>
+</section>
+
+<section class="panel" aria-label="Money changes">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="k">6 · A number changes</h2><button type="button" class="link" onClick="{{resetF}}">Start over</button></div>
+<div style="margin-top:18px;height:210px;border-radius:14px;border:1px solid #EFEDE9;padding:22px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+<div style="height:46px;overflow:hidden"><div style="display:flex;flex-direction:column;transform:translateY({{numY}});transition:transform .26s cubic-bezier(.2,.7,.2,1)"><span class="serif" style="height:46px;font-size:42px;line-height:46px">₹45,000</span><span class="serif" style="height:46px;font-size:42px;line-height:46px">₹25,000</span></div></div>
+<span style="font-size:13px;color:#57534E">still due of ₹85,000 agreed</span>
+<span aria-hidden="true" style="display:block;height:8px;border-radius:999px;background:#F3F2EF;overflow:hidden"><span style="display:block;height:100%;border-radius:999px;background:#141414;width:{{barW}};transition:width .42s cubic-bezier(.2,.7,.2,1)"></span></span>
+<button type="button" class="btn primary" style="align-self:flex-start;height:40px;padding:0 18px;font-size:13px" onClick="{{pay}}">Record ₹20,000 UPI</button>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:#57534E">The old amount slides up and out as the new one slides in (260 ms), then the bar catches up (420 ms). You see that it changed and which way. Never a count-up on page load: that is decoration.</p>
+</section>
+</div>
+
+<section aria-label="All moves" style="margin-top:56px">
+<h2 class="serif" style="margin:0;font-size:52px;line-height:1;letter-spacing:-0.02em">Every move, in one table</h2>
+<div style="margin-top:18px;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:18px 12px;overflow-x:auto">
+<table class="q" style="min-width:980px">
+<thead><tr><th scope="col">Move</th><th scope="col">When</th><th scope="col">What moves</th><th scope="col">Time</th><th scope="col">Curve</th><th scope="col">Why it exists</th></tr></thead>
+<tbody>
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="11">
+<tr><th scope="row" style="font-weight:600;white-space:nowrap">{{m.a}}</th><td>{{m.b}}</td><td>{{m.c}}</td><td style="white-space:nowrap">{{m.d}}</td><td>{{m.e}}</td><td style="color:#57534E">{{m.f}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+<section class="panel" aria-label="Never">
+<h2 class="k">Never</h2>
+<ul style="margin:14px 0 0;padding-left:18px;font-size:14px;line-height:1.7">
+<li>Anything that loops or pulses, stickers included.</li>
+<li>Bounce, springs or overshoot.</li>
+<li>Motion on scroll, parallax, or a page that slides in.</li>
+<li>Count-ups and animated charts on load.</li>
+<li>Movement inside a row the team is reading.</li>
+<li>Toasts, confetti or a sound when something is saved.</li>
+</ul>
+</section>
+<section class="panel" aria-label="Reduce Motion">
+<h2 class="k">When Reduce Motion is on</h2>
+<ul style="margin:14px 0 0;padding-left:18px;font-size:14px;line-height:1.7">
+<li>Every rise, drop, slide, pop and swipe is off. Things are simply in their final place.</li>
+<li>State changes still happen, instantly: the colour, the number, the words.</li>
+<li>Hover keeps the shadow and the peek card, without the lift.</li>
+<li>Checked with the operating system setting, live, not only at load.</li>
+</ul>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { a: true, b: true, run: false, stage: 'Making', round: 2, pop: false, marked: false, wiping: false, paid: false };
+  }
+  componentDidMount() { setTimeout(() => this.setState({ run: true }), 400); }
+  replay(key) { this.setState({ [key]: false }); setTimeout(() => this.setState({ [key]: true }), 40); }
+  pop() { this.setState({ pop: true }); setTimeout(() => this.setState({ pop: false }), 30); }
+  renderVals() {
+    const S = this.state;
+    const DUR = [
+      ['Instant', 100, 'Colour on press, focus ring'],
+      ['Quick', 160, 'Peek card, words fading'],
+      ['Base', 240, 'Stage colour, highlighter erase'],
+      ['Slow', 420, 'Page title, a bar growing'],
+      ['Sticker', 900, 'A sticker landing, once']
+    ];
+    const durs = DUR.map(([name, ms, use]) => ({ name, ms, use, left: S.run ? 'calc(100% - 15px)' : '1px', tr: S.run ? 'left ' + ms + 'ms cubic-bezier(.2,.7,.2,1)' : 'none' }));
+    const STG = {
+      Making: { bg: '#141414', fg: '#FFFFFF', bd: '1px solid #141414', pill: '#C9EBA6', sub: 'Sri Lakshmi · due Tue 22', op: 1 },
+      'With client': { bg: '#EAF6FA', fg: '#141414', bd: '1px solid #BDE4EE', pill: '#BDE4EE', sub: 'Sent today · waiting on client', op: 1 },
+      Done: { bg: '#FFFFFF', fg: '#141414', bd: '1px solid #E2E0DC', pill: '#FFE7A3', sub: 'Approved today', op: 0.7 }
+    };
+    const st = STG[S.stage];
+    const go = (stage, bump) => () => { this.setState({ stage, round: S.round + (bump ? 1 : 0) }); this.pop(); };
+    const miniRows = [['AN', 'Anjali', '90px', '70px'], ['KA', 'Karthik', '110px', '0px'], ['SN', 'Sneha', '0px', '150px'], ['IM', 'Imran', '80px', '60px'], ['DV', 'Divya', '130px', '0px']]
+      .map(([ini, name, w1, w2], i) => ({ ini, name, w1, w2, delay: (i * 45) + 'ms', line: i === 0 ? '0' : '1px solid #EFEDE9' }));
+    const moves = [
+      { a: 'Page title', b: 'A page opens', c: 'Title rises 12 px; its tag drops in 120 ms later', d: '420 ms', e: 'Settle', f: 'Says where you are before anything else' },
+      { a: 'Highlighter draws', b: 'Page opens and something needs you', c: 'Pink swipe draws left to right, starting at 350 ms', d: '360 ms', e: 'Settle', f: 'Moves the eye from the title to the one ask' },
+      { a: 'Highlighter erases', b: 'The ask is done', c: 'Pink erases right to left; words fade to the new sentence', d: '240 + 160 ms', e: 'Move', f: 'No pink left is the good news' },
+      { a: 'Sticker lands', b: 'Page opens', c: 'Drops 8 px and turns into its tilt, once', d: '900 ms', e: 'Ease out', f: 'A moment of play at the edge, never in a row' },
+      { a: 'Rows rise', b: 'First visit to a list in a session', c: 'Each row rises 10 px, 45 ms apart, first 10 only', d: '500 ms', e: 'Settle', f: 'Shows the list is fresh; skipped on return' },
+      { a: 'Chip lifts', b: 'Pointer over or keyboard focus', c: 'Chip rises 2 px and gains a shadow', d: '180 ms', e: 'Ease', f: 'Says you can open it' },
+      { a: 'Peek card', b: 'Chip lifted for 80 ms', c: 'Card fades up 6 px under the chip', d: '160 ms', e: 'Ease', f: 'Answers "what is this" without leaving Home' },
+      { a: 'Stage change', b: 'A stage button is pressed', c: 'Chip colour crossfades; new tag and round number pop from 85%', d: '240 / 200 ms', e: 'Settle', f: 'Shows what changed' },
+      { a: 'Chip moves', b: 'Stage, lead or deadline changes its place', c: 'Chip slides to its new spot; neighbours close the gap', d: '320 ms', e: 'Move', f: 'Your eye follows the same job' },
+      { a: 'Number changes', b: 'Payment recorded, pay confirmed', c: 'Old number slides out, new slides in; bar grows after', d: '260 / 420 ms', e: 'Settle', f: 'Shows the direction of the change' },
+      { a: 'Drawer opens', b: 'Parked, a panel, a form', c: 'Height grows; content fades in after', d: '240 ms', e: 'Settle', f: 'Keeps you in place on the page' },
+      { a: 'Page to page', b: 'Any navigation', c: 'Content crossfades; then the page title enters', d: '150 ms', e: 'Linear', f: 'Pages are places, not cards to swipe' }
+    ];
+    return {
+      durs,
+      runDots: () => { this.setState({ run: false }); setTimeout(() => this.setState({ run: true }), 60); },
+      showA: S.a, replayA: () => this.replay('a'),
+      showB: S.b, replayB: () => this.replay('b'), miniRows,
+      chipBg: st.bg, chipFg: st.fg, chipBd: st.bd, chipOp: st.op, pillBg: st.pill, pillText: S.stage, chipSub: st.sub, round: S.round,
+      pop: S.pop ? 0.85 : 1, popTr: S.pop ? 'none' : 'transform .2s cubic-bezier(.2,.7,.2,1)',
+      toClient: go('With client', false), toChanges: go('Making', true), toDone: go('Done', false),
+      resetD: () => this.setState({ stage: 'Making', round: 2 }),
+      lineA: S.marked ? 'You marked in at 9:42.' : "You haven't ", lineB: S.marked ? '' : 'marked in', lineC: S.marked ? '' : ' yet.',
+      hlSize: S.wiping || S.marked ? '0% 100%' : '100% 100%', lineOp: S.fading ? 0 : 1,
+      notMarked: !S.marked, marked: S.marked,
+      markIn: () => {
+        this.setState({ wiping: true });
+        setTimeout(() => this.setState({ fading: true }), 240);
+        setTimeout(() => this.setState({ marked: true, fading: false }), 400);
+      },
+      resetE: () => this.setState({ marked: false, wiping: false, fading: false }),
+      numY: S.paid ? '-46px' : '0px', barW: S.paid ? '71%' : '47%',
+      pay: () => this.setState({ paid: true }), resetF: () => this.setState({ paid: false }),
+      moves
+    };
+  }
+}
+</script>
+</body>
+</html>

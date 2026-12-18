@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home: who's doing what</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#FFFFFF;background-image:linear-gradient(#EEEFF2 1px,transparent 1px),linear-gradient(90deg,#EEEFF2 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.hl{background:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.chip{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:6px;width:214px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.3;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.chip:hover,.chip:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,20,20,.12);z-index:30}
+.chip:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.peek{position:absolute;left:0;top:calc(100% + 10px);width:290px;box-sizing:border-box;padding:16px;border-radius:14px;background:#FFFFFF;border:1px solid #E2E0DC;box-shadow:0 18px 40px rgba(20,20,20,.16);color:#141414;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease;cursor:default}
+.chip:hover .peek,.chip:focus-visible .peek{opacity:1;transform:none}
+.row{position:relative;animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+.row:hover{z-index:5}
+.row+.row{border-top:1px solid #EFEDE9}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes bob{from{transform:translateY(-6px) rotate(-14deg)}}
+@media (prefers-reduced-motion: reduce){.row,.sticker{animation:none}.chip,.peek{transition:none}}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header style="max-width:1280px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div class="serif" style="font-size:38px;line-height:1;letter-spacing:-0.01em">agency.</div>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Main.dc.html" style="padding:9px 16px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none">Home</a>
+<a href="Clients.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Clients</a>
+<a href="Files.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Files</a>
+<a href="Office.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Office</a>
+</nav>
+<label style="flex:1 1 220px;max-width:380px;margin-left:auto"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:44px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label>
+<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">RV</div>
+</header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:40px">
+<div style="position:relative;padding-top:24px">
+<span class="bubble" style="position:absolute;left:250px;top:0;background:#FFFFFF;transform:rotate(-4deg);font-size:13px">Friday, 18 December</span>
+<svg class="sticker" aria-hidden="true" width="58" height="58" viewBox="0 0 58 58" style="position:absolute;left:232px;top:64px;animation:bob .9s ease-out backwards"><defs><radialGradient id="stG" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFD43B"/><stop offset="1" stop-color="#E8A100"/></radialGradient></defs><path d="M29 3 C31 20 38 27 55 29 C38 31 31 38 29 55 C27 38 20 31 3 29 C20 27 27 20 29 3Z" fill="url(#stG)" stroke="#B37B00" stroke-width="1"/><ellipse cx="23" cy="20" rx="4" ry="2.4" fill="#FFFFFF" opacity=".75" transform="rotate(-35 23 20)"/></svg>
+<h1 class="serif" style="margin:0;font-size:150px;line-height:.86;letter-spacing:-0.03em">Today.</h1>
+<p class="serif" style="margin:22px 0 0;font-size:32px;line-height:1.15">You haven't <span class="hl dot">marked in</span> yet.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:4px">
+<button type="button" style="height:56px;padding:0 30px;border-radius:999px;border:0;background:#141414;color:#FFFFFF;font:600 16px 'Public Sans',system-ui,sans-serif;cursor:pointer">Mark in</button>
+<span style="font-size:13px;color:#57534E">10 people · 13 jobs moving</span>
+</div>
+</section>
+<section aria-label="Only you see this" style="margin-top:48px">
+<span class="bubble" style="background:#FFFFFF">Only you see this</span>
+<div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<div style="position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:16px;padding:20px 22px;transform:rotate(-0.8deg)">
+<svg aria-hidden="true" width="74" height="56" viewBox="0 0 74 56" style="position:absolute;right:-14px;top:-24px"><defs><linearGradient id="mnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7E4A0"/><stop offset="1" stop-color="#6DBE5A"/></linearGradient><radialGradient id="cnG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".6" stop-color="#F7C431"/><stop offset="1" stop-color="#C98E00"/></radialGradient></defs><rect x="6" y="16" width="52" height="30" rx="4" fill="#4F9B44" transform="rotate(-8 32 31)"/><rect x="8" y="12" width="52" height="30" rx="4" fill="url(#mnG)" stroke="#3E7E35" stroke-width="1" transform="rotate(-8 34 27)"/><circle cx="34" cy="27" r="7" fill="none" stroke="#3E7E35" stroke-width="1.5" transform="rotate(-8 34 27)"/><circle cx="56" cy="40" r="13" fill="url(#cnG)" stroke="#A87400" stroke-width="1"/><text x="56" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#8A5E00">₹</text></svg>
+<div class="serif" style="font-size:42px;line-height:1">₹3,10,000</div>
+<div style="margin-top:6px;font-size:14px;color:#57534E">due from clients</div>
+<div style="margin-top:12px;font-size:14px;font-weight:600"><span class="hl">₹95,000 overdue</span></div>
+</div>
+<div style="position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:16px;padding:20px 22px;transform:rotate(0.5deg)">
+<svg aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" style="position:absolute;right:-8px;top:-26px;transform:rotate(12deg)"><defs><linearGradient id="hgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F6FA"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFDDE7"/></linearGradient></defs><rect x="4" y="2" width="36" height="7" rx="3" fill="#C98A55" stroke="#8C5A2B"/><rect x="4" y="51" width="36" height="7" rx="3" fill="#C98A55" stroke="#8C5A2B"/><path d="M9 9 H35 C35 22 25 26 22 30 C25 34 35 38 35 51 H9 C9 38 19 34 22 30 C19 26 9 22 9 9Z" fill="url(#hgG)" stroke="#7FAEBC"/><path d="M14 16 H30 C29 22 24 25 22 27 C20 25 15 22 14 16Z" fill="#F2B84B"/><path d="M12 49 C14 42 19 40 22 39 C25 40 30 42 32 49Z" fill="#F2B84B"/></svg>
+<div class="serif" style="font-size:42px;line-height:1">4 jobs</div>
+<div style="margin-top:6px;font-size:14px;color:#57534E">waiting on clients</div>
+<div style="margin-top:12px;font-size:14px;font-weight:600">Longest wait: <span class="hl">9 days</span></div>
+</div>
+<div style="position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:16px;padding:20px 22px;transform:rotate(-0.4deg)">
+<svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48" style="position:absolute;right:-12px;top:-22px;transform:rotate(-9deg)"><rect x="3" y="6" width="58" height="38" rx="5" fill="#FFFFFF" stroke="#141414" stroke-width="1.5"/><path d="M4 9 L32 29 L60 9" fill="#F6F3EE" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="29" r="8" fill="#FF8FB4" stroke="#D45C86"/><path d="M29 28 c0-2 3-2 3 0 c0-2 3-2 3 0 c0 2-3 4-3 4 c0 0-3-2-3-4z" fill="#FFFFFF"/></svg>
+<div class="serif" style="font-size:42px;line-height:1">1 request</div>
+<div style="margin-top:6px;font-size:14px;color:#57534E">for leave</div>
+<div style="margin-top:12px;font-size:14px;font-weight:600"><span class="hl">Waiting for your answer</span></div>
+</div>
+</div>
+</section>
+<section style="margin-top:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px">
+<h2 class="serif" style="margin:0;font-size:52px;line-height:1;letter-spacing:-0.02em">Who's doing what</h2>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:12.5px;color:#57534E">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:12px;border-radius:4px;background:#141414"></span>Leads it</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:12px;border-radius:4px;border:1.5px dashed #57534E;box-sizing:border-box"></span>Helping</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:18px;height:12px;border-radius:4px;background:#BDE4EE"></span>With client</span>
+<span style="display:flex;gap:6px;padding-left:8px"><span class="bubble" style="background:#DCD3FF">Brief</span><span class="bubble" style="background:#C9EBA6">Making</span><span class="bubble" style="background:#BDE4EE">With client</span><span class="bubble" style="background:#FFE7A3">Done</span></span>
+</div>
+</div>
+<div style="margin-top:18px;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="10">
+<div class="row" style="display:flex;flex-wrap:wrap;gap:12px 20px;padding:16px 20px;align-items:flex-start;animation-delay:{{p.delay}};border-radius:{{p.radius}}">
+<div style="flex:0 0 210px;display:flex;gap:12px;align-items:center;min-height:56px">
+<div style="flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #141414;background:{{p.tint}};color:{{p.ink}};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{p.ini}}</div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<div style="font-size:15px;font-weight:600">{{p.name}}</div>
+<div style="font-size:12.5px;color:#57534E">{{p.role}}</div>
+</div>
+<sc-if value="{{p.leave}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="flex:none;margin-left:-4px"><path d="M14 6 c-2 3 2 4 0 7 M20 5 c-2 3 2 4 0 7" fill="none" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round"/><path d="M8 15 H28 V30 C28 34 25 36 21 36 H15 C11 36 8 34 8 30Z" fill="#F1D3BC" stroke="#141414" stroke-width="1.5"/><path d="M28 19 C34 19 34 28 28 28" fill="none" stroke="#141414" stroke-width="1.5"/><path d="M11 18 V29" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg></sc-if>
+</div>
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;opacity:{{p.fade}}">
+<sc-if value="{{p.leave}}" hint-placeholder-val="{{false}}"><span class="bubble" style="background:#FFFFFF;margin-right:4px">On leave today</span></sc-if>
+<sc-for list="{{p.jobs}}" as="j" hint-placeholder-count="3">
+<button type="button" class="chip" style="background:{{j.bg}};color:{{j.fg}};border:{{j.border}}">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span style="font-weight:{{j.weight}}">{{j.t}}</span><span style="flex:none;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:600;color:#141414;background:{{j.tagBg}}">{{j.tag}}</span></span>
+<span style="font-size:12px;color:{{j.subFg}}">{{j.sub}}</span>
+<span class="peek">
+<span class="bubble" style="background:{{j.tagBg}}">{{j.stage}}</span>
+<span class="serif" style="display:block;margin-top:14px;font-size:26px;line-height:1.05">{{j.t}}</span>
+<span style="display:block;margin-top:6px;font-size:13px;color:#57534E">{{j.client}}</span>
+<span style="display:block;margin-top:14px;padding-top:12px;border-top:1px solid #EFEDE9;font-size:13px;line-height:1.5">{{j.when}}<br>{{j.team}}</span>
+<span style="display:block;margin-top:12px;font-size:13px;font-weight:600">Click to open the job</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<details style="margin-top:20px;background:#FFFFFF;border:1.5px dashed #A8A29E;border-radius:16px;padding:14px 20px">
+<summary style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#57534E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.6 19.9a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>Parked (2)<span style="font-weight:400;color:#57534E">on hold, out of everyone's rows</span></summary>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+<button type="button" class="chip" style="background:#F3F2EF;border:1px solid #E2E0DC"><span style="font-weight:500">Website revamp</span><span style="font-size:12px;color:#57534E">Apex Motors · parked 3 Nov</span></button>
+<button type="button" class="chip" style="background:#F3F2EF;border:1px solid #E2E0DC"><span style="font-weight:500">2027 wall calendar</span><span style="font-size:12px;color:#57534E">Little Oaks School · parked 28 Nov</span></button>
+</div>
+</details>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const STAGE = { Brief: '#DCD3FF', Making: '#C9EBA6', 'With client': '#BDE4EE' };
+    const L = (t, c, d, s) => ({ t, c, d, s, kind: 'lead' });
+    const H = (t, by, d) => ({ t, by, d, kind: 'help' });
+    const W = (t, d, s) => ({ t, d, s, kind: 'wait' });
+    const people = [
+      { ini: 'RV', name: 'Ravi (you)', role: 'Owner', tint: '#141414', ink: '#FFFFFF', jobs: [L('Showroom hoarding', 'Apex Motors', 'Mon 21', 'Brief'), W('Brochure reprint', '9 days', 'round 1')] },
+      { ini: 'AN', name: 'Anjali', role: 'Designer', jobs: [L('Admissions brochure', 'Little Oaks', 'Sat 19', 'Making'), L('Menu redesign', 'Spice Route', 'Wed 23', 'Making'), H('Sankranti social posts', 'Divya', 'Tue 22'), W('Logo refresh', '5 days', 'round 3')] },
+      { ini: 'KA', name: 'Karthik', role: 'Video editor', jobs: [L('Annual day reel', 'Little Oaks', 'Sun 20', 'Making'), W('Store launch video', '3 days', 'round 2')] },
+      { ini: 'SN', name: 'Sneha', role: 'Copywriter', jobs: [H('Admissions brochure', 'Anjali', 'Sat 19'), H('Showroom hoarding', 'Ravi', 'Mon 21'), H('Sankranti social posts', 'Divya', 'Tue 22')] },
+      { ini: 'IM', name: 'Imran', role: 'Motion designer', jobs: [L('Pongal offer reel', 'Kalanjali Silks', 'Thu 24', 'Making'), W('Store launch video', '3 days', 'helping')] },
+      { ini: 'DV', name: 'Divya', role: 'Social media', jobs: [L('Sankranti social posts', 'Sri Lakshmi Jewellers', 'Tue 22', 'Making'), L('January Instagram grid', 'GreenLeaf Organics', 'Sat 26', 'Brief')] },
+      { ini: 'AR', name: 'Arjun', role: 'Photographer', jobs: [L('Product shoot', 'GreenLeaf Organics', 'Sun 20', 'Making'), W('Store launch video', '3 days', 'helping')] },
+      { ini: 'ME', name: 'Meera', role: 'Designer', jobs: [L('Pongal offer posters', 'Kalanjali Silks', 'Mon 21', 'Making'), W('Admit card design', '2 days', 'round 1')] },
+      { ini: 'SU', name: 'Suresh', role: 'Client servicing', jobs: [H('Showroom hoarding', 'Ravi', 'Mon 21'), H('January Instagram grid', 'Divya', 'Sat 26')] },
+      { ini: 'PO', name: 'Pooja', role: 'Design intern', leave: true, jobs: [H('Product shoot', 'Arjun', 'Sun 20'), H('Pongal offer posters', 'Meera', 'Mon 21')] }
+    ];
+    const leads = {}, helpers = {}, clients = {}, stages = {};
+    people.forEach((p) => p.jobs.forEach((j) => {
+      const first = p.name.replace(' (you)', '');
+      if (j.kind === 'lead') { leads[j.t] = first; clients[j.t] = j.c; stages[j.t] = j.s; }
+      if (j.kind === 'help') { (helpers[j.t] = helpers[j.t] || []).push(first); }
+    }));
+    const last = people.length - 1;
+    people.forEach((p, i) => {
+      p.tint = p.tint || '#FFFFFF';
+      p.ink = p.ink || '#141414';
+      p.leave = !!p.leave;
+      p.fade = p.leave ? 0.7 : 1;
+      p.delay = (i * 45) + 'ms';
+      p.radius = i === 0 ? '18px 18px 0 0' : (i === last ? '0 0 18px 18px' : '0');
+      p.jobs = p.jobs.map((j) => {
+        const lead = leads[j.t];
+        const help = (helpers[j.t] || []).join(', ');
+        const team = lead ? ('Led by ' + lead + (help ? ', with ' + help : '')) : 'Shared job';
+        if (j.kind === 'lead') return { ...j, bg: '#141414', fg: '#FFFFFF', border: '1px solid #141414', weight: 600, subFg: '#D6D3CE', tag: j.s, tagBg: STAGE[j.s], stage: j.s, sub: j.c + ' · due ' + j.d, client: j.c, when: 'Due ' + j.d, team };
+        if (j.kind === 'help') return { ...j, bg: '#FFFFFF', fg: '#141414', border: '1.5px dashed #8A847D', weight: 500, subFg: '#57534E', tag: stages[j.t] || 'Making', tagBg: STAGE[stages[j.t] || 'Making'], stage: stages[j.t] || 'Making', sub: 'Helping ' + j.by + ' · due ' + j.d, client: clients[j.t] || '', when: 'Due ' + j.d, team };
+        return { ...j, bg: '#EAF6FA', fg: '#141414', border: '1px solid #BDE4EE', weight: 500, subFg: '#3F5B63', tag: j.d, tagBg: STAGE['With client'], stage: 'With client', sub: j.s === 'helping' ? 'Helping · waiting on client' : 'Revision ' + j.s, client: 'Waiting on the client', when: 'Sent ' + j.d + ' ago', team: j.s === 'helping' ? 'You help on this job' : 'Revision ' + j.s };
+      });
+    });
+    return { people };
+  }
+}
+</script>
+</body>
+</html>

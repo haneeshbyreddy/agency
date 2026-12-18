@@ -1,0 +1,209 @@
+// Data model from CLAUDE.md §6. Derived values (balance, overdue, days with
+// client, revision round, loss of pay) are computed in src/lib/derive.ts and
+// never stored.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  owner
+  staff
+}
+
+enum Stage {
+  brief
+  making
+  with_client
+  done
+}
+
+enum AttendanceStatus {
+  in
+  leave
+  half
+  absent
+}
+
+enum LeaveStatus {
+  pending
+  approved
+  declined
+}
+
+enum FileKind {
+  video
+  photo
+  design
+  print
+  copy
+  other
+}
+
+enum PaymentMethod {
+  upi
+  bank
+  cheque
+  cash
+}
+
+model Person {
+  id            String   @id @default(cuid())
+  name          String
+  initials      String
+  /// What they do, shown under their name ("Designer"). Not in CLAUDE.md §6;
+  /// the Home design needs it.
+  title         String   @default("")
+  role          Role     @default(staff)
+  monthlySalary Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  leads       Job[]          @relation("JobLead")
+  helping     JobHelper[]
+  stageEvents StageEvent[]
+  files       File[]
+  attendance  Attendance[]
+  leave       LeaveRequest[]
+  payLines    PayLine[]
+}
+
+model Client {
+  id       String    @id @default(cuid())
+  name     String
+  since    DateTime  @db.Date
+  jobs     Job[]
+  payments Payment[]
+}
+
+model Job {
+  id           String    @id @default(cuid())
+  title        String
+  clientId     String
+  leadId       String
+  deadline     DateTime? @db.Date
+  stage        Stage     @default(brief)
+  agreedAmount Int       @default(0)
+  brief        String    @default("")
+  /// The "parked" flag. Kept as a date because Home shows "parked 3 Nov".
+  parkedAt     DateTime?
+  createdAt    DateTime  @default(now())
+
+  client      Client       @relation(fields: [clientId], references: [id])
+  lead        Person       @relation("JobLead", fields: [leadId], references: [id])
+  helpers     JobHelper[]
+  stageEvents StageEvent[]
+  files       File[]
+  payments    Payment[]
+
+  @@index([leadId])
+  @@index([clientId])
+}
+
+model JobHelper {
+  jobId    String
+  personId String
+  job      Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  person   Person @relation(fields: [personId], references: [id])
+
+  @@id([jobId, personId])
+  @@index([personId])
+}
+
+/// The history. Never change Job.stage without writing one of these.
+model StageEvent {
+  id    String   @id @default(cuid())
+  jobId String
+  from  Stage?
+  to    Stage
+  at    DateTime @default(now())
+  byId  String
+  job   Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  by    Person   @relation(fields: [byId], references: [id])
+
+  @@index([jobId, at])
+}
+
+/// Only one Final per job: enforced by a partial unique index in the migration.
+model File {
+  id         String   @id @default(cuid())
+  jobId      String
+  name       String
+  kind       FileKind
+  url        String?
+  storageKey String?
+  isFinal    Boolean  @default(false)
+  addedById  String
+  at         DateTime @default(now())
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  addedBy    Person   @relation(fields: [addedById], references: [id])
+
+  @@index([jobId])
+}
+
+model Payment {
+  id       String        @id @default(cuid())
+  jobId    String
+  clientId String
+  amount   Int
+  method   PaymentMethod
+  date     DateTime      @db.Date
+  note     String        @default("")
+  job      Job           @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  client   Client        @relation(fields: [clientId], references: [id])
+
+  @@index([jobId])
+  @@index([clientId])
+}
+
+model Attendance {
+  id       String           @id @default(cuid())
+  personId String
+  date     DateTime         @db.Date
+  status   AttendanceStatus
+  markedAt DateTime?
+  person   Person           @relation(fields: [personId], references: [id])
+
+  @@unique([personId, date])
+  @@index([date])
+}
+
+model LeaveRequest {
+  id        String      @id @default(cuid())
+  personId  String
+  from      DateTime    @db.Date
+  to        DateTime    @db.Date
+  reason    String      @default("")
+  status    LeaveStatus @default(pending)
+  createdAt DateTime    @default(now())
+  person    Person      @relation(fields: [personId], references: [id])
+
+  @@index([status])
+}
+
+model PayRun {
+  id          String    @id @default(cuid())
+  /// First day of the month this run pays for.
+  month       DateTime  @unique @db.Date
+  confirmedAt DateTime?
+  lines       PayLine[]
+}
+
+model PayLine {
+  id         String  @id @default(cuid())
+  payRunId   String
+  personId   String
+  salary     Int
+  unpaidDays Decimal @db.Decimal(4, 1)
+  lop        Int
+  toPay      Int
+  payRun     PayRun  @relation(fields: [payRunId], references: [id], onDelete: Cascade)
+  person     Person  @relation(fields: [personId], references: [id])
+
+  @@unique([payRunId, personId])
+}

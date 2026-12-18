@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job: Store launch video</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#FFFFFF;background-image:linear-gradient(#EEEFF2 1px,transparent 1px),linear-gradient(90deg,#EEEFF2 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .36s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:13px 12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q tfoot td{padding:14px 12px 0;border-top:1px solid #E2E0DC;font-weight:700}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header style="max-width:1280px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<a href="Main.dc.html" class="serif" style="font-size:38px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Main.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Home</a>
+<a href="Clients.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Clients</a>
+<a href="Files.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Files</a>
+<a href="Office.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Office</a>
+</nav>
+<label style="flex:1 1 220px;max-width:380px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:44px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label>
+<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">RV</div>
+</header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<nav aria-label="Where you are" style="padding-top:20px;font-size:13px;color:#57534E;display:flex;flex-wrap:wrap;gap:8px"><a href="Main.dc.html">Home</a><span aria-hidden="true">/</span><a href="Client.dc.html">Sri Lakshmi Jewellers</a><span aria-hidden="true">/</span><span>Store launch video</span></nav>
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:28px">
+<div style="position:relative;padding-top:34px;flex:1 1 640px;min-width:0">
+<span class="bubble tag-in" style="position:absolute;left:6px;top:0;background:#BDE4EE;transform:rotate(-4deg);font-size:13px">With client · day 3</span>
+<h1 class="serif title-in" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-0.03em">Store launch video.</h1>
+<p class="serif" style="margin:20px 0 0;font-size:30px;line-height:1.15">For <a href="Client.dc.html" style="text-decoration-thickness:1px;text-underline-offset:5px">Sri Lakshmi Jewellers</a>, due Tuesday 22 December.</p>
+</div>
+<div style="display:flex;gap:10px;padding-bottom:4px">
+<button type="button" class="btn ghost">Park this job</button>
+</div>
+</section>
+
+<div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<div style="flex:999 1 620px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section class="panel" aria-label="Stage">
+<svg class="sticker" aria-hidden="true" width="44" height="60" viewBox="0 0 44 60" style="position:absolute;right:-10px;top:-28px;transform:rotate(12deg)"><defs><linearGradient id="hgJ" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F6FA"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFDDE7"/></linearGradient></defs><rect x="4" y="2" width="36" height="7" rx="3" fill="#C98A55" stroke="#8C5A2B"/><rect x="4" y="51" width="36" height="7" rx="3" fill="#C98A55" stroke="#8C5A2B"/><path d="M9 9 H35 C35 22 25 26 22 30 C25 34 35 38 35 51 H9 C9 38 19 34 22 30 C19 26 9 22 9 9Z" fill="url(#hgJ)" stroke="#7FAEBC"/><path d="M14 16 H30 C29 22 24 25 22 27 C20 25 15 22 14 16Z" fill="#F2B84B"/><path d="M12 49 C14 42 19 40 22 39 C25 40 30 42 32 49Z" fill="#F2B84B"/></svg>
+<h2 class="k">Stage</h2>
+<div style="position:relative;margin-top:26px">
+<div aria-hidden="true" style="position:absolute;left:12.5%;right:12.5%;top:22px;height:0;border-top:1.5px solid #D6D3CE"></div>
+<ol style="list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;text-align:center">
+<li style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px"><span class="pill" style="background:#DCD3FF;font-size:13px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.6 3.4"/></svg>Brief</span><span style="font-size:12px;color:#57534E">2 Dec</span></li>
+<li style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px"><span class="pill" style="background:#C9EBA6;font-size:13px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3 5 8.6 9.6 3.4"/></svg>Making</span><span style="font-size:12px;color:#57534E">4 Dec</span></li>
+<li style="display:flex;flex-direction:column;align-items:center;gap:10px"><span class="bubble" style="background:#BDE4EE;font-size:16px;padding:9px 16px;border-color:#141414">With client</span><span style="font-size:12px;font-weight:600">Now · round 2</span></li>
+<li style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:10px"><span class="pill" style="background:#FFFFFF;border:1.5px dashed #A8A29E;font-size:13px;padding:3px 10px;color:#57534E">Done</span><span style="font-size:12px;color:#57534E">Not yet</span></li>
+</ol>
+<svg aria-hidden="true" viewBox="0 0 800 56" preserveAspectRatio="none" style="display:block;width:100%;height:56px;margin-top:6px"><path d="M512 6 C500 46 330 52 300 12" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/><path d="M291 22 L300 10 L310 20" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<p style="margin:-6px 0 0;text-align:center;font-size:12.5px;color:#57534E">Changes asked on 13 Dec sent it back once</p>
+</div>
+<div style="margin-top:22px;padding-top:20px;border-top:1px solid #EFEDE9;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px">
+<p style="margin:0;flex:1 1 260px;font-size:15px;line-height:1.5">Sent to Venkatesh on 15 Dec. Waiting <b>3 days</b>, revision round 2.</p>
+<button type="button" class="btn primary">Client approved</button>
+<button type="button" class="btn">Client asked for changes</button>
+</div>
+<p style="margin:10px 0 0;font-size:12.5px;color:#57534E">Asked for changes moves it back to Making and starts round 3.</p>
+</section>
+
+<section class="panel" aria-label="Files">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><h2 class="k">Files</h2><span style="font-size:12.5px;color:#57534E">4 files · one is Final</span></div>
+<ul style="list-style:none;margin:14px 0 0;padding:0">
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EFEDE9"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="28" height="20" rx="4"/><path d="M14 12.5v9l7-4.5z" fill="#141414"/></svg><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:600">Launch_film_v3.mp4</span><span style="font-size:12.5px;color:#57534E">Drive link · 15 Dec · Karthik</span></span><span class="pill" style="background:#141414;color:#FFFFFF;display:inline-flex;align-items:center;gap:5px;padding:4px 10px"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="#FFFFFF"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z"/></svg>Final</span></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EFEDE9"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#57534E" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="28" height="20" rx="4"/><path d="M14 12.5v9l7-4.5z" fill="#57534E"/></svg><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:500">Insta_cut_15s.mp4</span><span style="font-size:12.5px;color:#57534E">Drive link · 15 Dec · Imran</span></span><button type="button" class="link">Make Final</button></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EFEDE9"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#57534E" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="28" height="20" rx="4"/><path d="M14 12.5v9l7-4.5z" fill="#57534E"/></svg><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:500">Launch_film_v2.mp4</span><span style="font-size:12.5px;color:#57534E">Drive link · 13 Dec · Karthik</span></span><button type="button" class="link">Make Final</button></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#57534E" stroke-width="1.5" stroke-linejoin="round"><path d="M9 3h11l7 7v21H9z"/><path d="M20 3v7h7"/><path d="M13 18h10M13 23h7"/></svg><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:14.5px;font-weight:500">Storyboard.pdf</span><span style="font-size:12.5px;color:#57534E">Uploaded · 4 Dec · Karthik</span></span><button type="button" class="link">Make Final</button></li>
+</ul>
+<div style="margin-top:14px;border:1.5px dashed #A8A29E;border-radius:14px;padding:18px;text-align:center;font-size:14px;color:#57534E">Drop a file here, or paste a Drive or Figma link</div>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<section class="panel" aria-label="Brief">
+<h2 class="k">Brief</h2>
+<p style="margin:14px 0 0;font-size:15px;line-height:1.6">60-second film for the new Kukatpally store, opening 26 Dec. Shot on 8 Dec. The client also wants a 15-second cut for Instagram.</p>
+<button type="button" class="link" style="margin-top:12px">Edit brief</button>
+</section>
+<section class="panel" aria-label="Stage history">
+<h2 class="k">How it moved</h2>
+<ol style="list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:11px;font-size:13.5px">
+<li style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#DCD3FF;border:1px solid rgba(20,20,20,.25)"></span><span style="flex:none;width:52px;color:#57534E">2 Dec</span>Brief came in</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#C9EBA6;border:1px solid rgba(20,20,20,.25)"></span><span style="flex:none;width:52px;color:#57534E">4 Dec</span>Making started</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#BDE4EE;border:1px solid rgba(20,20,20,.25)"></span><span style="flex:none;width:52px;color:#57534E">12 Dec</span>Sent to client, round 1</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#C9EBA6;border:1px solid rgba(20,20,20,.25)"></span><span style="flex:none;width:52px;color:#57534E">13 Dec</span>Changes asked, back to Making</li>
+<li style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:10px;height:10px;border-radius:50%;background:#BDE4EE;border:1px solid rgba(20,20,20,.25)"></span><span style="flex:none;width:52px;color:#57534E">15 Dec</span>Sent to client, round 2</li>
+</ol>
+</section>
+</div>
+</div>
+
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<section class="panel" aria-label="People">
+<h2 class="k">People</h2>
+<ul style="list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px">
+<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">KA</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Karthik</span><span style="font-size:12.5px;color:#57534E">Leads it · Video editor</span></span></li>
+<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;border:1.5px dashed #8A847D;box-sizing:border-box;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">IM</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Imran</span><span style="font-size:12.5px;color:#57534E">Helping · Motion designer</span></span></li>
+<li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:40px;height:40px;border-radius:50%;border:1.5px dashed #8A847D;box-sizing:border-box;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">AR</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Arjun</span><span style="font-size:12.5px;color:#57534E">Helping · Photographer</span></span></li>
+</ul>
+<div style="margin-top:18px;display:flex;gap:18px"><button type="button" class="link">Change lead</button><button type="button" class="link">Add helper</button></div>
+</section>
+
+<section class="panel" aria-label="Money, only you see this" style="margin-top:12px">
+<span class="bubble" style="position:absolute;left:20px;top:-14px;background:#FFFFFF">Only you see this</span>
+<svg class="sticker" aria-hidden="true" width="74" height="56" viewBox="0 0 74 56" style="position:absolute;right:-14px;top:-26px"><defs><linearGradient id="mnJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7E4A0"/><stop offset="1" stop-color="#6DBE5A"/></linearGradient><radialGradient id="cnJ" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".6" stop-color="#F7C431"/><stop offset="1" stop-color="#C98E00"/></radialGradient></defs><rect x="6" y="16" width="52" height="30" rx="4" fill="#4F9B44" transform="rotate(-8 32 31)"/><rect x="8" y="12" width="52" height="30" rx="4" fill="url(#mnJ)" stroke="#3E7E35" stroke-width="1" transform="rotate(-8 34 27)"/><circle cx="34" cy="27" r="7" fill="none" stroke="#3E7E35" stroke-width="1.5" transform="rotate(-8 34 27)"/><circle cx="56" cy="40" r="13" fill="url(#cnJ)" stroke="#A87400" stroke-width="1"/><text x="56" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#8A5E00">₹</text></svg>
+<h2 class="k" style="margin-top:8px">Money</h2>
+<div class="serif" style="margin-top:14px;font-size:42px;line-height:1">₹45,000</div>
+<div style="margin-top:6px;font-size:14px;color:#57534E">still due of ₹85,000 agreed</div>
+<div aria-hidden="true" style="margin-top:16px;height:8px;border-radius:999px;background:#F3F2EF;overflow:hidden"><div style="width:47%;height:100%;border-radius:999px;background:#141414"></div></div>
+<div style="margin-top:8px;display:flex;justify-content:space-between;font-size:12.5px;color:#57534E"><span>₹40,000 received</span><span>47%</span></div>
+<ul style="list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid #EFEDE9;font-size:13.5px">
+<li style="display:flex;justify-content:space-between;gap:12px"><span>12 Dec · UPI</span><span style="font-variant-numeric:tabular-nums">₹40,000</span></li>
+</ul>
+<button type="button" class="btn primary" style="margin-top:18px;width:100%">Record payment</button>
+<p style="margin:10px 0 0;font-size:12.5px;color:#57534E">Amount, date and mode. No invoice, no GST.</p>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

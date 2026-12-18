@@ -1,0 +1,67 @@
+/* The pink swipe. Covers the middle of the line, like a real marker. */
+.hl {
+  position: relative;
+  color: inherit;
+  background-color: transparent;
+  padding: 0 0.12em;
+  background-image: linear-gradient(transparent 14%, var(--needs-you) 14%, var(--needs-you) 90%, transparent 90%);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  /* Erasing runs right to left: the right edge retreats. */
+  transition: background-size var(--dur-base) var(--ease-move);
+}
+
+/* Draws left to right once the title has landed. */
+.draw {
+  animation: swipe var(--dur-slow) var(--ease-settle) var(--dur-slow) backwards;
+}
+
+@keyframes swipe {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+.erased {
+  animation: none;
+  background-size: 0% 100%;
+}
+
+/* A dot on the swipe: "this one is waiting on you". */
+.dot::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--needs-you-dot);
+  transition: opacity var(--dur-base) var(--ease-move);
+}
+
+.draw.dot::before {
+  animation: dotIn var(--dur-quick) var(--ease-settle) var(--dur-slow) backwards;
+}
+
+@keyframes dotIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.erased.dot::before {
+  animation: none;
+  opacity: 0;
+}
+
+.dueDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--needs-you-dot);
+  vertical-align: 1px;
+}

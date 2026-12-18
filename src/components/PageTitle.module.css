@@ -1,0 +1,51 @@
+.wrap {
+  --title-size: var(--display-word);
+  --title-top: 24px;
+  position: relative;
+  padding-top: var(--title-top);
+  min-width: 0;
+}
+
+.long {
+  --title-size: var(--display-name);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--title-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  animation: titleIn var(--dur-slow) var(--ease-settle) backwards;
+}
+
+/* The tilted white bubble: the date, or a count. */
+.tag {
+  position: absolute;
+  top: 0;
+  transform: rotate(-4deg);
+  animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
+}
+
+.sentence {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-sentence);
+  line-height: var(--leading-sentence);
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes tagIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-12deg);
+  }
+}

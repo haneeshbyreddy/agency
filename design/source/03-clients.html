@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#FFFFFF;background-image:linear-gradient(#EEEFF2 1px,transparent 1px),linear-gradient(90deg,#EEEFF2 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .36s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:13px 12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q tfoot td{padding:14px 12px 0;border-top:1px solid #E2E0DC;font-weight:700}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header style="max-width:1280px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<a href="Main.dc.html" class="serif" style="font-size:38px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Main.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Home</a>
+<a href="Clients.dc.html" aria-current="page" style="padding:9px 16px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none">Clients</a>
+<a href="Files.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Files</a>
+<a href="Office.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Office</a>
+</nav>
+<label style="flex:1 1 220px;max-width:380px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:44px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label>
+<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">RV</div>
+</header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:40px">
+<div style="position:relative;padding-top:24px">
+<span class="bubble tag-in" style="position:absolute;left:300px;top:0;background:#FFFFFF;transform:rotate(-4deg);font-size:13px">8 clients · 6 with work on</span>
+<h1 class="serif title-in" style="margin:0;font-size:150px;line-height:.86;letter-spacing:-0.03em">Clients.</h1>
+<p class="serif" style="margin:22px 0 0;font-size:32px;line-height:1.15">₹3,10,000 due, <span class="hl dot draw">₹95,000 of it overdue</span>.</p>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-bottom:4px">
+<button type="button" class="btn primary" style="height:56px;padding:0 30px;font-size:16px">New client</button>
+<span style="font-size:13px;color:#57534E">Money lines show only for you</span>
+</div>
+</section>
+
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<span style="font-size:13px;color:#57534E;margin-right:6px">Sort</span>
+<button type="button" class="btn" style="height:36px;padding:0 14px;font-size:13px;background:#141414;color:#FFFFFF">Needs you first</button>
+<button type="button" class="btn ghost" style="height:36px;padding:0 14px;font-size:13px">A to Z</button>
+<button type="button" class="btn ghost" style="height:36px;padding:0 14px;font-size:13px">Most work on</button>
+</div>
+
+<div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px">
+<sc-for list="{{clients}}" as="c" hint-placeholder-count="8">
+<a href="Client.dc.html" class="rise" style="display:flex;flex-direction:column;gap:14px;text-decoration:none;color:#141414;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;animation-delay:{{c.delay}}">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span class="serif" style="font-size:30px;line-height:1.05">{{c.name}}</span><span style="font-size:13px;color:#57534E">{{c.kind}} · {{c.contact}}</span></span>
+<span style="flex:none;display:flex">
+<sc-for list="{{c.leads}}" as="l" hint-placeholder-count="2"><span style="width:32px;height:32px;margin-left:-8px;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{l}}</span></sc-for>
+</span>
+</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px;min-height:24px">
+<sc-for list="{{c.stages}}" as="s" hint-placeholder-count="2"><span class="pill" style="background:{{s.bg}};font-size:12px">{{s.label}}</span></sc-for>
+<sc-if value="{{c.quiet}}" hint-placeholder-val="{{false}}"><span style="font-size:12.5px;color:#57534E">No work on right now</span></sc-if>
+</span>
+<span style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:12px;border-top:1px solid #EFEDE9;font-size:13.5px">
+<span><span style="color:#57534E">Balance </span><b style="font-variant-numeric:tabular-nums">{{c.balance}}</b></span>
+<sc-if value="{{c.overdue}}" hint-placeholder-val="{{false}}"><span style="font-weight:600"><span class="due-dot"></span>{{c.overdueText}}</span></sc-if>
+<sc-if value="{{c.clear}}" hint-placeholder-val="{{true}}"><span style="color:#57534E">{{c.lastPaid}}</span></sc-if>
+</span>
+</a>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ST = { Brief: '#DCD3FF', Making: '#C9EBA6', 'With client': '#BDE4EE' };
+    const raw = [
+      { name: 'Little Oaks School', kind: 'School', contact: 'Mrs Rao, principal', leads: ['AN', 'KA'], st: [['Making', 2], ['With client', 1]], balance: '₹60,000', overdue: '₹35,000 overdue', lastPaid: '' },
+      { name: 'Apex Motors', kind: 'Car showroom', contact: 'Nikhil, marketing', leads: ['RV'], st: [['Brief', 1], ['With client', 1]], balance: '₹70,000', overdue: '₹30,000 overdue', lastPaid: '' },
+      { name: 'Spice Route', kind: 'Restaurant', contact: 'Farah, owner', leads: ['AN'], st: [['Making', 1]], balance: '₹25,000', overdue: '₹25,000 overdue', lastPaid: '' },
+      { name: 'Sri Lakshmi Jewellers', kind: 'Jewellery shop', contact: 'Venkatesh, owner', leads: ['KA', 'DV'], st: [['Making', 1], ['With client', 1]], balance: '₹85,000', overdue: '₹5,000 overdue', lastPaid: '' },
+      { name: 'GreenLeaf Organics', kind: 'Organic store', contact: 'Priya, founder', leads: ['AR', 'DV'], st: [['Brief', 1], ['Making', 1]], balance: '₹45,000', overdue: '', lastPaid: 'Paid 9 Dec' },
+      { name: 'Kalanjali Silks', kind: 'Saree store', contact: 'Ramesh, manager', leads: ['IM', 'ME'], st: [['Making', 2]], balance: '₹25,000', overdue: '', lastPaid: 'Paid 1 Dec' },
+      { name: 'Hotel Annapurna', kind: 'Hotel', contact: 'Suman, GM', leads: [], st: [], balance: '₹0', overdue: '', lastPaid: 'Paid 20 Nov' },
+      { name: 'Vivek Dental', kind: 'Clinic', contact: 'Dr Vivek', leads: [], st: [], balance: '₹0', overdue: '', lastPaid: 'Paid 2 Oct' }
+    ];
+    const clients = raw.map((c, i) => ({
+      ...c,
+      delay: (i * 45) + 'ms',
+      stages: c.st.map(([s, n]) => ({ label: n > 1 ? s + ' · ' + n : s, bg: ST[s] })),
+      quiet: c.st.length === 0,
+      overdueText: c.overdue,
+      overdue: !!c.overdue,
+      clear: !c.overdue
+    }));
+    return { clients };
+  }
+}
+</script>
+</body>
+</html>

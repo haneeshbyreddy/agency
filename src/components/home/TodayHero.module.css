@@ -1,0 +1,52 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.star {
+  position: absolute;
+  width: calc(var(--title-size) * 0.387);
+  height: auto;
+}
+
+/* The sentence fades to its new words. */
+.sentence {
+  transition: opacity var(--dur-quick) var(--ease-settle);
+}
+
+.fading {
+  opacity: 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.meta {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.status {
+  animation: statusIn var(--dur-base) var(--ease-settle) backwards;
+}
+
+@keyframes statusIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-12deg);
+  }
+}
+
+.error {
+  font-size: var(--text-small);
+  color: var(--ink);
+}

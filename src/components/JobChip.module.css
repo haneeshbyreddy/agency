@@ -1,0 +1,157 @@
+/* A job you can pick up. Lifts and gains the only shadow on the page. */
+.chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 214px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  font-size: var(--text-small);
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur-quick) var(--ease-settle),
+    box-shadow var(--dur-quick) var(--ease-settle);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lifted);
+  z-index: 30;
+}
+
+/* Reduce Motion keeps the shadow and the peek, without the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .chip:hover,
+  .chip:focus-visible {
+    transform: none;
+  }
+}
+
+/* You lead it: solid black. */
+.lead,
+.lead:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+/* You help on it: dashed outline. */
+.help,
+.help:hover {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px dashed var(--helper-dash);
+}
+
+/* Waiting on the client: the one stage that colours the whole chip. */
+.wait,
+.wait:hover {
+  background: var(--stage-with-client-wash);
+  color: var(--ink);
+  border: 1px solid var(--stage-with-client);
+}
+
+.parked,
+.parked:hover {
+  background: var(--stage-parked);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.title {
+  font-weight: var(--weight-medium);
+}
+
+.lead .title {
+  font-weight: var(--weight-semibold);
+}
+
+.sub {
+  font-size: var(--text-tag);
+  color: var(--text-soft);
+}
+
+.lead .sub {
+  color: var(--control-line);
+}
+
+.wait .sub {
+  color: var(--stage-with-client-ink);
+}
+
+/* Peek card: answers "what is this" without leaving the page. */
+.peek {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  display: block;
+  width: 290px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-peek);
+  color: var(--ink);
+  font-weight: var(--weight-regular);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  cursor: default;
+  transition:
+    opacity var(--dur-quick) var(--ease-settle),
+    transform var(--dur-quick) var(--ease-settle);
+}
+
+.chip:hover .peek,
+.chip:focus-visible .peek {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--dur-instant);
+}
+
+.peekName {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-peek);
+  line-height: 1.05;
+}
+
+.peekClient {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.peekLines {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-faint);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.peekLines > span {
+  display: block;
+}
+
+.peekCta {
+  display: block;
+  margin-top: 12px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}

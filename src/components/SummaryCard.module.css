@@ -1,0 +1,32 @@
+/* Owner strip card. May tilt up to 1°; the sticker sits half off a corner. */
+.card {
+  position: relative;
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.figure {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1;
+}
+
+.caption {
+  margin-top: 6px;
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.sticker {
+  position: absolute;
+}

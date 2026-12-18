@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Files: find any file</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#FFFFFF;background-image:linear-gradient(#EEEFF2 1px,transparent 1px),linear-gradient(90deg,#EEEFF2 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .36s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:13px 12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q tfoot td{padding:14px 12px 0;border-top:1px solid #E2E0DC;font-weight:700}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header style="max-width:1280px;margin:0 auto;padding:22px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<a href="Main.dc.html" class="serif" style="font-size:38px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a>
+<nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:6px">
+<a href="Main.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Home</a>
+<a href="Clients.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Clients</a>
+<a href="Files.dc.html" aria-current="page" style="padding:9px 16px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:14px;font-weight:600;text-decoration:none">Files</a>
+<a href="Office.dc.html" style="padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none">Office</a>
+</nav>
+<label style="flex:1 1 220px;max-width:380px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:44px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label>
+<div style="width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#141414;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">RV</div>
+</header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<section style="padding-top:40px;position:relative">
+<div style="position:relative;padding-top:24px;display:inline-block">
+<span class="bubble tag-in" style="position:absolute;left:250px;top:0;background:#FFFFFF;transform:rotate(-4deg);font-size:13px">142 files · 31 Final</span>
+<svg class="sticker" aria-hidden="true" width="78" height="64" viewBox="0 0 78 64" style="position:absolute;right:-70px;top:44px;transform:rotate(10deg)"><defs><linearGradient id="fdF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F2B84B"/></linearGradient></defs><path d="M6 14 H28 L33 20 H70 V56 H6Z" fill="#E0A23A" stroke="#A87400" stroke-width="1.2" stroke-linejoin="round"/><rect x="14" y="10" width="44" height="30" rx="2" fill="#FFFFFF" stroke="#141414" stroke-width="1.2" transform="rotate(-6 36 25)"/><path d="M20 18 H44 M20 24 H50 M20 30 H38" stroke="#A8A29E" stroke-width="1.5" stroke-linecap="round" transform="rotate(-6 36 25)"/><path d="M4 26 H74 L68 58 H10Z" fill="url(#fdF)" stroke="#A87400" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 32 H32" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+<h1 class="serif title-in" style="margin:0;font-size:150px;line-height:.86;letter-spacing:-0.03em">Files.</h1>
+</div>
+<p class="serif" style="margin:22px 0 0;font-size:32px;line-height:1.15">Every file lives on its job. Find it here by file, job or client.</p>
+</section>
+
+<section aria-label="Search" style="margin-top:36px">
+<label style="display:block;position:relative">
+<span style="position:absolute;left:-9999px">Search all files</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" style="position:absolute;left:22px;top:21px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+<input type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Try launch, Apex or poster" style="width:100%;box-sizing:border-box;height:64px;padding:0 24px 0 58px;border:1.5px solid #141414;border-radius:999px;font:500 19px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414">
+</label>
+<div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="5"><button type="button" class="btn" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="height:36px;padding:0 14px;font-size:13px;background:{{k.bg}};color:{{k.fg}};border-color:{{k.bd}}">{{k.label}}</button></sc-for>
+<span style="width:1px;height:24px;background:#E2E0DC;margin:0 6px"></span>
+<button type="button" class="btn" onClick="{{toggleFinal}}" aria-pressed="{{finalOnly}}" style="height:36px;padding:0 14px;font-size:13px;background:{{finalBg}};color:{{finalFg}};border-color:{{finalBd}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z"/></svg>Final only</button>
+<span style="margin-left:auto;font-size:13px;color:#57534E">{{countText}}</span>
+</div>
+</section>
+
+<section aria-label="Results" style="margin-top:22px;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px">
+<sc-for list="{{rows}}" as="f" hint-placeholder-count="10">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-top:{{f.line}}">
+<span style="flex:none;width:40px;height:40px;border-radius:10px;background:#F3F2EF;display:flex;align-items:center;justify-content:center">
+<sc-if value="{{f.isVideo}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9v6l5-3z" fill="#141414"/></svg></sc-if>
+<sc-if value="{{f.isImage}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></sc-if>
+<sc-if value="{{f.isDoc}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h8M9 17h5"/></svg></sc-if>
+<sc-if value="{{f.isLink}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></sc-if>
+</span>
+<span style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:14.5px;font-weight:{{f.weight}}">{{f.pre}}<b style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px">{{f.mid}}</b>{{f.post}}</span>
+<span style="font-size:12.5px;color:#57534E"><a href="Job.dc.html" style="color:#57534E">{{f.job}}</a> · <a href="Client.dc.html" style="color:#57534E">{{f.client}}</a></span>
+</span>
+<span style="flex:0 0 150px;font-size:12.5px;color:#57534E">{{f.who}} · {{f.date}}</span>
+<span style="flex:0 0 70px;display:flex;justify-content:flex-end">
+<sc-if value="{{f.final}}" hint-placeholder-val="{{false}}"><span class="pill" style="background:#141414;color:#FFFFFF;display:inline-flex;align-items:center;gap:5px;padding:4px 10px"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="#FFFFFF"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z"/></svg>Final</span></sc-if>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin:0;padding:40px 20px;text-align:center;font-size:15px;color:#57534E">Nothing matches. Try the client's name, or clear the filters.</p></sc-if>
+</section>
+<p style="margin:12px 0 0;font-size:12.5px;color:#57534E">Heavy video stays in Drive. The job keeps the link, so search still finds it.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1520}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', kind: 'All', finalOnly: false }; }
+  renderVals() {
+    const all = [
+      ['Launch_film_v3.mp4', 'video', 'Store launch video', 'Sri Lakshmi Jewellers', 'Karthik', '15 Dec', true],
+      ['Insta_cut_15s.mp4', 'video', 'Store launch video', 'Sri Lakshmi Jewellers', 'Imran', '15 Dec', false],
+      ['Admissions_brochure_v4.pdf', 'doc', 'Admissions brochure', 'Little Oaks School', 'Anjali', '17 Dec', false],
+      ['Showroom_hoarding_brief.pdf', 'doc', 'Showroom hoarding', 'Apex Motors', 'Ravi', '16 Dec', false],
+      ['Hoarding_moodboard (Figma)', 'link', 'Showroom hoarding', 'Apex Motors', 'Sneha', '16 Dec', false],
+      ['Pongal_poster_A2.png', 'image', 'Pongal offer posters', 'Kalanjali Silks', 'Meera', '16 Dec', false],
+      ['Menu_redesign_v2.pdf', 'doc', 'Menu redesign', 'Spice Route', 'Anjali', '14 Dec', false],
+      ['Product_shoot_selects (Drive)', 'link', 'Product shoot', 'GreenLeaf Organics', 'Arjun', '13 Dec', false],
+      ['Annual_day_reel_cut1.mp4', 'video', 'Annual day reel', 'Little Oaks School', 'Karthik', '12 Dec', false],
+      ['Launch_film_v2.mp4', 'video', 'Store launch video', 'Sri Lakshmi Jewellers', 'Karthik', '13 Dec', false],
+      ['Brochure_reprint_final.pdf', 'doc', 'Brochure reprint', 'Apex Motors', 'Ravi', '9 Dec', true],
+      ['Logo_refresh_round3.png', 'image', 'Logo refresh', 'Spice Route', 'Anjali', '13 Dec', false],
+      ['Wedding_selects (Drive)', 'link', 'Wedding collection shoot', 'Sri Lakshmi Jewellers', 'Arjun', '12 Nov', true],
+      ['Diwali_posts_final.zip', 'doc', 'Diwali social posts', 'Sri Lakshmi Jewellers', 'Divya', '4 Nov', true]
+    ];
+    const M = { Nov: 11, Dec: 12 };
+    const key = (d) => { const [day, mon] = d.split(' '); return M[mon] * 100 + Number(day); };
+    all.sort((a, b) => key(b[5]) - key(a[5]));
+    const KIND = { All: null, Video: 'video', Images: 'image', Documents: 'doc', Links: 'link' };
+    const q = (this.state.q || '').trim().toLowerCase();
+    const want = KIND[this.state.kind];
+    const hits = all.filter(([n, k, j, c, , , fin]) => {
+      if (want && k !== want) return false;
+      if (this.state.finalOnly && !fin) return false;
+      if (!q) return true;
+      return (n + ' ' + j + ' ' + c).toLowerCase().includes(q);
+    });
+    const rows = hits.map(([n, k, j, c, who, date, fin], i) => {
+      const at = q ? n.toLowerCase().indexOf(q) : -1;
+      return {
+        pre: at < 0 ? n : n.slice(0, at), mid: at < 0 ? '' : n.slice(at, at + q.length), post: at < 0 ? '' : n.slice(at + q.length),
+        job: j, client: c, who, date, final: fin, weight: fin ? 600 : 500,
+        isVideo: k === 'video', isImage: k === 'image', isDoc: k === 'doc', isLink: k === 'link',
+        line: i === 0 ? '0' : '1px solid #EFEDE9'
+      };
+    });
+    const kinds = Object.keys(KIND).map((label) => {
+      const on = this.state.kind === label;
+      return { label, on, bg: on ? '#141414' : '#FFFFFF', fg: on ? '#FFFFFF' : '#141414', bd: on ? '#141414' : '#D6D3CE', pick: () => this.setState({ kind: label }) };
+    });
+    const fo = this.state.finalOnly;
+    return {
+      q: this.state.q,
+      onQ: (e) => this.setState({ q: e.target.value }),
+      kinds, rows, empty: rows.length === 0,
+      finalOnly: fo, finalBg: fo ? '#141414' : '#FFFFFF', finalFg: fo ? '#FFFFFF' : '#141414', finalBd: fo ? '#141414' : '#D6D3CE',
+      toggleFinal: () => this.setState({ finalOnly: !fo }),
+      countText: q || want || fo ? rows.length + ' found' : 'Latest first'
+    };
+  }
+}
+</script>
+</body>
+</html>

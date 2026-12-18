@@ -1,0 +1,85 @@
+/* Rows rise 10px into place, 45ms apart, once per visit. Nothing moves inside them after. */
+.row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  animation: rise var(--dur-slow) var(--ease-settle) backwards;
+  animation-delay: calc(var(--stagger-row) * var(--i, 0));
+}
+
+:global(html[data-seen-home]) .row {
+  animation: none;
+}
+
+.row:hover,
+.row:focus-within {
+  z-index: 5;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line-faint);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.who {
+  flex: 0 0 210px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+}
+
+.role {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.jobs {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.away {
+  opacity: var(--fade-away);
+}
+
+.leaveTag {
+  margin-right: 4px;
+}
+
+.empty {
+  align-self: center;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}

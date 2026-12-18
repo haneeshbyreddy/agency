@@ -1,0 +1,68 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-settle), color var(--dur-instant) var(--ease-settle);
+}
+
+.button:hover {
+  color: var(--ink);
+}
+
+/* Black is the only button colour. */
+.primary,
+.primary:hover {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary:active {
+  background: var(--text-soft);
+}
+
+.secondary:active,
+.ghost:active {
+  background: var(--line-faint);
+}
+
+.ghost {
+  border-color: var(--control-line);
+}
+
+.large {
+  height: 56px;
+  padding: 0 30px;
+  font-size: var(--text-button-large);
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

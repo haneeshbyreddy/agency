@@ -1,0 +1,77 @@
+// The agency works in one time zone. Calendar dates (deadlines, attendance,
+// leave) are stored as Postgres DATE, which Prisma hands back as UTC midnight.
+
+export const AGENCY_TZ = "Asia/Kolkata";
+const DAY_MS = 86_400_000;
+
+/** Today's calendar date in the agency's time zone, as UTC midnight. */
+export function agencyToday(now: Date = new Date()): Date {
+  const iso = new Intl.DateTimeFormat("en-CA", {
+    timeZone: AGENCY_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+  return new Date(`${iso}T00:00:00Z`);
+}
+
+/** The agency calendar date a moment falls on, as UTC midnight. */
+export function agencyDateOf(moment: Date): Date {
+  return agencyToday(moment);
+}
+
+export function addDays(date: Date, days: number): Date {
+  return new Date(date.getTime() + days * DAY_MS);
+}
+
+/** Whole calendar days from `from` to `to` (both calendar dates). */
+export function daysBetween(from: Date, to: Date): number {
+  return Math.round((to.getTime() - from.getTime()) / DAY_MS);
+}
+
+const fmt = (opts: Intl.DateTimeFormatOptions, tz = "UTC") =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: tz, ...opts });
+
+const longDay = fmt({ weekday: "long", day: "numeric", month: "long" });
+const shortWeekday = fmt({ weekday: "short" });
+const dayOfMonth = fmt({ day: "numeric" });
+const dayMonth = fmt({ day: "numeric", month: "short" });
+
+/** "Friday, 18 December" */
+export function formatLongDay(date: Date): string {
+  const parts = longDay.formatToParts(date);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("weekday")}, ${get("day")} ${get("month")}`;
+}
+
+/** A deadline near today reads "Sat 19"; further away it reads "9 Jan". */
+export function formatDeadline(date: Date, today: Date): string {
+  const d = daysBetween(today, date);
+  if (d >= -6 && d <= 13) return `${shortWeekday.format(date)} ${dayOfMonth.format(date)}`;
+  return dayMonth.format(date);
+}
+
+/** "due today", "due Sat 19", "due 9 Jan", or "was due Wed 16" once it has passed. */
+export function dueWords(deadline: Date, today: Date): string {
+  const d = daysBetween(today, deadline);
+  if (d === 0) return "due today";
+  return `${d < 0 ? "was due" : "due"} ${formatDeadline(deadline, today)}`;
+}
+
+/** "3 Nov" */
+export function formatDayMonth(date: Date): string {
+  return dayMonth.format(date);
+}
+
+/** "9:42", or "2:05 pm" in the afternoon. */
+export function formatClock(moment: Date): string {
+  const parts = fmt({ hour: "numeric", minute: "2-digit", hour12: true }, AGENCY_TZ).formatToParts(moment);
+  const hour = parts.find((p) => p.type === "hour")?.value ?? "";
+  const minute = parts.find((p) => p.type === "minute")?.value ?? "";
+  const pm = (parts.find((p) => p.type === "dayPeriod")?.value ?? "").toLowerCase().startsWith("p");
+  return `${hour}:${minute}${pm ? " pm" : ""}`;
+}
+
+export function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
