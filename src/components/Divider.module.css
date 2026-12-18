@@ -1,0 +1,11 @@
+/* The same space above and below, on every page: enough that a sticker overhanging the next panel stays clear of the line. */
+.rule {
+  margin: 40px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* The part after a line starts the same distance below it, whatever its own top margin. (:not adds the weight to beat that margin.) */
+.rule + *:not(.rule) {
+  margin-top: 40px;
+}

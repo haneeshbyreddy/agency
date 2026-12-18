@@ -125,3 +125,12 @@ An independent read-only pass over every screen, as owner and staff, at laptop a
 | With Reduce Motion, a changing figure left the old value drawn over the new one | The reduced-motion rule now beats the figure's own rule | Law 8: every state still changes, cleanly. |
 | Stickers other than the star landed on every page load | Kept: the Motion board's "Sticker lands" is on page open, once. CLAUDE.md §3 now says so | The board is the motion source; the rules line was wrong, not the code. |
 | Home's strip linked to `/office#money` and `#leave`, which didn't exist | The two Office sections carry those ids | Links land where they say. |
+
+## Structure and numbers (18 December 2026, your feedback)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The grid paper was distracting | Dimmed: `--grid-line` `#EEEFF2` → `#F6F7F9` | Still paper, but it no longer competes with the work. |
+| Everything felt like it was floating | The header is a full-width white bar with a line under it, and a `Divider` separates each page's parts: under the title block and between sections | A fixed frame lowers the reading load: the eye knows where each part starts and ends. |
+| Space around a Divider | 40px above and below, the same on every page | Enough that stickers overhanging the next panel stay clear of the line. |
+| Numbers in the big serif text looked small, light and tilted | Digits and ₹ in the display face come from Public Sans, regular, via `unicode-range`; letters stay Bacasime | Bacasime has only old-style figures (no lining option). The UI face is the safest match: upright and full height, one rule for every number on every page. |

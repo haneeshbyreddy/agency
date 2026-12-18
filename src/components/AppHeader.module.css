@@ -1,3 +1,8 @@
+.bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
 .header {
   max-width: var(--page-width);
   margin: 0 auto;

@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/Button";
+import { Divider } from "@/components/Divider";
 import { EmptyState } from "@/components/EmptyState";
 import { PageTitle, titleOffset } from "@/components/PageTitle";
 import { Sticker } from "@/components/Sticker";
@@ -41,6 +42,7 @@ export default async function FilesPage({ searchParams }: Props) {
         </PageTitle>
       </section>
 
+      <Divider />
       {files.length === 0 ? (
         <div className={styles.empty}>
           <EmptyState action={<ButtonLink href="/">Back to Today</ButtonLink>}>

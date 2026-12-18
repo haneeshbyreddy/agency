@@ -26,7 +26,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 
 **Colour**
 
-- ink `#141414` · paper `#FFFFFF` · grid line `#EEEFF2` (28px grid on the page background)
+- ink `#141414` · paper `#FFFFFF` · grid line `#F6F7F9` (28px grid on the page background, kept faint so it never competes with the work; the design’s `#EEEFF2` was too busy)
 - text-soft `#57534E` · line `#E2E0DC` · line-faint `#EFEDE9` · control-line `#D6D3CE`
 - needs-you (highlighter) `#FFC2D6`, needs-you dot `#FF9DBE`. **Pink means “needs you” and nothing else.**
 - stages: Brief `#DCD3FF`, Making `#C9EBA6`, With client `#BDE4EE`, Done `#FFE7A3`, Parked `#F3F2EF`. One pastel per stage, used only for stages.
@@ -37,6 +37,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 **Type**
 
 - Display: Bacasime Antique, only at the edges of a page, never inside rows or tables: page and section titles, the sentence under a page title, job and client names on their own page (and on the peek card that previews that page), big figures in summary cards, and the wordmark. Sizes: 150px one-word page titles (“Today.”, “Clients.”), 104px long names, (+) 52px section titles (“Who’s doing what”), (+) 42px summary figures (“₹3,10,000”, “4 jobs”), (+) 38px wordmark, 32px the sentence under a title, (+) 26px the name on a peek card. Line height 0.86, letter spacing -0.03em; (+) section titles -0.02em, wordmark -0.01em, the sentence line height 1.15.
+- Numbers in the display face are Public Sans, regular: Bacasime’s own figures are old-style (small, light, bobbing), so the digits and ₹ are drawn from Public Sans by a `unicode-range` at the front of `--font-display` (`src/app/layout.tsx`). Every other character stays Bacasime.
 - UI: Public Sans 400/500/600/700 for everything else. Body 14px, small 13px, label 11.5px uppercase 0.08em tracking (the same 11.5px, not uppercase, for a stage pill inside a chip). (+) 16px the one large button on a page (“Mark in”), 15px a person’s name in a row, 12px bubble text and a chip’s second line.
 - Numbers in tables use tabular figures, right aligned.
 - At 640px wide or less the display sizes step down so titles fit on one line: 150→96, 104→64, 52→40, 42→36, 38→32, 32→26; the page gutter goes 40→20px.
@@ -65,7 +66,8 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 
 ## 4. Components (build these once, use them everywhere)
 
-- **AppHeader**: “agency.” wordmark (a stand-in), nav Home / Clients / Files / Office (Office only for owner), one search box (it searches Files; placeholder in text-soft), the user’s avatar.
+- **AppHeader**: “agency.” wordmark (a stand-in), nav Home / Clients / Files / Office (Office only for owner), one search box (it searches Files; placeholder in text-soft), the user’s avatar. It is a full-width bar on paper with a line under it: the frame every page hangs from.
+- **Divider**: a line across the content (`--line`, 40px above and below) between a page’s parts, so they sit in rows instead of floating on the grid.
 - **PageTitle**: display title + a tilted Bubble tag + one sentence under it. The tag is white for the date or a count; on a job’s own page it is the job’s current stage, in that stage’s pastel (Parked included). May hold at most one Highlight. The tag and any sticker are placed as a fraction of the title size, so they keep their place when the title steps down on a phone; a tag too long for its place hangs from the title’s right edge on a phone (`tagEndOnPhone`).
 - **Bubble / StagePill**: pastel speech-bubble tag for the current stage; flat pill for stages in lists.
 - **Highlight**: the pink swipe behind words that need the user, rendered as `<mark>`. The only way pink gets on screen, along with the DueDot.
@@ -88,6 +90,8 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 ## 5. Screens (follow the design, within these rules)
 
 On every screen:
+
+- The page is framed: the header’s line at the top, then a Divider under the title block and between each part or titled section after it (owner-only parts bring their own Divider, so staff never see two in a row). Nothing else divides the page; inside a part, panels and rows keep their own lines.
 
 - People read their own name as **you**: “Ravi (you)” on their own row, “Helping you”, “Led by Ravi, with you and Suresh”.
 - Deadlines read **due today**, **due Sat 19** (within the next two weeks), **due 9 Jan** (further out), or **was due Wed 16** once passed.

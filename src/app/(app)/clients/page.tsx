@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Divider } from "@/components/Divider";
 import { EmptyState } from "@/components/EmptyState";
 import { Highlight } from "@/components/Highlight";
 import { PageTitle } from "@/components/PageTitle";
@@ -62,6 +63,7 @@ export default async function ClientsPage() {
         existing={rows.map((r) => ({ id: r.id, name: r.name }))}
       />
 
+      <Divider />
       {page.cards.length > 0 ? (
         <ClientGrid orders={page.orders} items={page.cards.map((card) => ({ id: card.id, card: <ClientCard card={card} /> }))} />
       ) : (

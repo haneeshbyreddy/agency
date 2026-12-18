@@ -12,7 +12,7 @@
   /* ── Colour ─────────────────────────────────────────── */
   --ink: #141414;
   --paper: #ffffff;
-  --grid-line: #eeeff2;
+  --grid-line: #f6f7f9; /* the page's grid paper, kept faint so it never competes with the work */
   --text-soft: #57534e;
   --line: #e2e0dc;
   --line-faint: #efede9;
@@ -42,7 +42,8 @@
   --fade-away: 0.7;
 
   /* ── Type ───────────────────────────────────────────── */
-  --font-display: var(--font-bacasime), Georgia, serif;
+  /* Digits and ₹ come first, from Public Sans (src/app/layout.tsx): Bacasime's own figures are old-style. */
+  --font-display: var(--font-display-digits), var(--font-display-rupee), var(--font-bacasime), Georgia, serif;
   --font-ui: var(--font-public-sans), system-ui, sans-serif;
 
   /* Display (Bacasime). The scale jumps, it doesn't step: 150 → 52 → 42 → 32 → 26. */

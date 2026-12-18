@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Divider } from "@/components/Divider";
 import { AttendanceSection } from "@/components/office/AttendanceSection";
 import { LeavePanel } from "@/components/office/LeavePanel";
 import { MoneyDuePanel } from "@/components/office/MoneyDuePanel";
@@ -41,11 +42,14 @@ export default async function OfficePage({ searchParams }: Props) {
         monthName={office.month.name}
         payNote={payNote(office)}
       />
+      <Divider />
       <div className={styles.panels}>
         <LeavePanel requests={office.requests} comingUp={office.comingUp} />
         <MoneyDuePanel money={office.money} />
       </div>
+      <Divider />
       <AttendanceSection month={office.month} grid={office.grid} />
+      <Divider />
       <PayRunSection month={office.month} pay={office.pay} />
     </>
   );

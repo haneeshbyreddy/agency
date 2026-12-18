@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bacasime_Antique, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SeenScript } from "@/components/Seen";
 import "./globals.css";
 
@@ -17,13 +18,41 @@ const ui = Public_Sans({
   display: "swap",
 });
 
+/*
+ * Numbers in the display face. Bacasime's own figures are old-style: small,
+ * light and bobbing up and down, so "₹3,10,000" read as smaller than its
+ * words. The digits and the rupee sign come from Public Sans instead (the UI
+ * face, regular), placed first in the display stack with a unicode-range, so
+ * every other character is still Bacasime. The two files are Public Sans as
+ * Google Fonts serves it (SIL Open Font License 1.1); see src/fonts/README.md.
+ * No fallback font: one without a unicode-range would take every character.
+ */
+const digits = localFont({
+  src: "../fonts/public-sans-latin.woff2",
+  weight: "400",
+  variable: "--font-display-digits",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0030-0039" }],
+});
+
+const rupee = localFont({
+  src: "../fonts/public-sans-latin-ext.woff2",
+  weight: "400",
+  variable: "--font-display-rupee",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
+});
+
 export const metadata: Metadata = {
   title: { default: "agency.", template: "%s · agency." },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${ui.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${display.variable} ${ui.variable} ${digits.variable} ${rupee.variable}`} suppressHydrationWarning>
       <head>
         <SeenScript />
       </head>

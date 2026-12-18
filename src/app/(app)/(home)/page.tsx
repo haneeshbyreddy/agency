@@ -1,3 +1,4 @@
+import { Divider } from "@/components/Divider";
 import { EmptyState } from "@/components/EmptyState";
 import { OwnerOnly } from "@/components/OwnerOnly";
 import { panelClass } from "@/components/Panel";
@@ -33,7 +34,15 @@ export default async function HomePage() {
         ownerName={home.ownerName}
       />
 
-      <OwnerOnly viewer={viewer}>{home.owner && <OwnerStrip summary={home.owner} />}</OwnerOnly>
+      <Divider />
+      <OwnerOnly viewer={viewer}>
+        {home.owner && (
+          <>
+            <OwnerStrip summary={home.owner} />
+            <Divider />
+          </>
+        )}
+      </OwnerOnly>
 
       <section className={styles.who} aria-labelledby="who-title">
         <NewJob
