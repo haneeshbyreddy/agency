@@ -156,7 +156,7 @@ function SalaryBox({ id, personId, name, possessive, pay, save, onClose, onShowL
             className={fieldStyles.select}
             value={month}
             onChange={(e) => setMonth(e.currentTarget.value)}
-            aria-describedby={`${selectId}-hint`}
+            aria-describedby={`${selectId}-hint${monthProblem ? ` ${selectId}-problem` : ""}`}
             aria-invalid={monthProblem ? true : undefined}
           >
             {pay.months.map((m) => (
@@ -165,7 +165,7 @@ function SalaryBox({ id, personId, name, possessive, pay, save, onClose, onShowL
               </option>
             ))}
           </select>
-          <FormError>{monthProblem}</FormError>
+          <FormError id={`${selectId}-problem`}>{monthProblem}</FormError>
         </div>
       </div>
       <p id={`${selectId}-hint`} className={`${fieldStyles.hint} ${styles.boxHint}`}>

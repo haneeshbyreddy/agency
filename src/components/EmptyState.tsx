@@ -14,17 +14,22 @@ type EmptyStateProps = {
   className?: string;
 };
 
-/** A designed empty state: calm, one sentence, one way forward. No pink: nothing here needs anyone. */
+/**
+ * A designed empty state: calm, one sentence, one way forward. No pink:
+ * nothing here needs anyone. Plain text, not a live region: it is part of the
+ * page, read in its place. Where a list empties while you look (Files'
+ * search), the page has its own polite count.
+ */
 export function EmptyState({ children, action, bare, inline, className }: EmptyStateProps) {
   if (inline) {
     return (
-      <p className={[styles.inline, className].filter(Boolean).join(" ")} role="status">
+      <p className={[styles.inline, className].filter(Boolean).join(" ")}>
         {children}
       </p>
     );
   }
   return (
-    <div className={[styles.empty, !bare && styles.panel].filter(Boolean).join(" ")} role="status">
+    <div className={[styles.empty, !bare && styles.panel].filter(Boolean).join(" ")}>
       <p className={styles.text}>{children}</p>
       {action && <div className={styles.action}>{action}</div>}
     </div>

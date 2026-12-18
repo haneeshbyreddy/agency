@@ -69,7 +69,7 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
               className={fieldStyles.textarea}
             />
             <div className={fieldStyles.actions}>
-              <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+              <Button type="submit" variant="primary" pending={pending}>
                 {label("Save brief")}
               </Button>
               <Button variant="ghost" onClick={close}>

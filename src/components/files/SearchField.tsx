@@ -24,6 +24,7 @@ export function SearchField({ value, onChange, inputRef }: Props) {
   return (
     <form
       role="search"
+      aria-label="All files"
       action="/files"
       className={styles.search}
       onSubmit={(event) => {

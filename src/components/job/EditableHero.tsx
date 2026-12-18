@@ -193,7 +193,7 @@ function RenameForm({ id, jobId, title, onClose }: { id: string; jobId: string; 
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="was" value={was} />
       <div className={fieldStyles.actions}>
-        <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+        <Button type="submit" variant="primary" pending={pending}>
           {label("Save name")}
         </Button>
         <Button variant="ghost" onClick={onClose}>
@@ -216,7 +216,7 @@ function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: s
         <input key={deadline} type="date" name="deadline" defaultValue={deadline ?? ""} required autoFocus className={fieldStyles.input} />
       </Field>
       <div className={fieldStyles.actions}>
-        <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+        <Button type="submit" variant="primary" pending={pending}>
           {label("Save deadline", "")}
         </Button>
         <Button variant="ghost" onClick={onClose}>
@@ -225,7 +225,7 @@ function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: s
       </div>
       {deadline && (
         // Skips the date's "required": taking the deadline off needs no date.
-        <LinkButton type="submit" name="clear" value="1" formNoValidate disabled={pending}>
+        <LinkButton type="submit" name="clear" value="1" formNoValidate inactive={pending}>
           {label("No deadline", "1")}
         </LinkButton>
       )}

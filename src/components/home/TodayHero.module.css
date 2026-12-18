@@ -12,6 +12,12 @@
   animation: var(--anim-tag-in) var(--dur-base) var(--ease-settle) backwards;
 }
 
+/* Holds "In at 9:42" so the keyboard can land on it when Mark in goes. Adds nothing to the layout. */
+.inAt {
+  display: flex;
+  border-radius: var(--radius-tag);
+}
+
 /* The viewer's own leave, quietly, under Mark in: asked, approved, or not. */
 .leaveLines {
   margin: 0;

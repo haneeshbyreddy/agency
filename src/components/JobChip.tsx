@@ -31,8 +31,16 @@ export type JobChipData = {
   peek?: PeekData;
 };
 
-export function JobChip({ jobId, variant, round: roundNumber, title, tag, sub, peek }: JobChipData) {
-  const label = [title, tag?.label, sub].filter(Boolean).join(", ");
+/** A pause for a screen reader between the chip's parts, which are drawn apart rather than written with commas. */
+const pause = <span className="visually-hidden">, </span>;
+
+/**
+ * A job as a chip. Its name for a screen reader is its own words, in the
+ * order they are drawn (the name, the pill, the second line), so it matches
+ * what a voice reads off it. In a faded row (`away`, someone on leave) the
+ * quiet second line is drawn a step darker, so it still reads once faded.
+ */
+export function JobChip({ jobId, variant, round: roundNumber, title, tag, sub, peek, away }: JobChipData & { away?: boolean }) {
   const stage: StageTone | undefined = variant === "parked" ? "parked" : tag?.stage;
   // "Revision round 2", "Helping Karthik · round 2": the number is drawn apart, so it can pop when it goes up.
   const number = roundNumber === undefined ? "" : String(roundNumber);
@@ -40,11 +48,16 @@ export function JobChip({ jobId, variant, round: roundNumber, title, tag, sub, p
   const refs = useStageChange(stage, roundNumber ?? null);
 
   return (
-    <Link ref={refs.chip} href={`/jobs/${jobId}`} className={`${styles.chip} ${styles[variant]}`} aria-label={label}>
+    <Link ref={refs.chip} href={`/jobs/${jobId}`} className={[styles.chip, styles[variant], away && styles.away].filter(Boolean).join(" ")}>
       <span ref={refs.top} className={styles.top}>
-        <span className={styles.title}>{title}</span>
+        {/* The pause sits inside the title, so the pill stays the second thing here (a stage change pops it). */}
+        <span className={styles.title}>
+          {title}
+          {tag && pause}
+        </span>
         {tag && <StagePill stage={tag.stage}>{tag.label}</StagePill>}
       </span>
+      {pause}
       <span ref={refs.sub} className={styles.sub}>
         {round ? (
           <>
@@ -110,7 +123,7 @@ function useStageChange(stage: StageTone | undefined, round: number | null) {
   return { chip, top, sub, round: roundEl };
 }
 
-/** Shown under a chip on hover or keyboard focus. Visual only: the chip's label carries the facts. */
+/** Shown under a chip on hover or keyboard focus. Visual only: the chip's own words carry the facts. */
 export function PeekCard({ stage, title, client, lines }: PeekData) {
   return (
     <span className={styles.peek} aria-hidden="true">

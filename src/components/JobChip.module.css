@@ -102,6 +102,18 @@
   color: var(--stage-with-client-ink);
 }
 
+/*
+ * Someone on leave: their row fades back (--fade-away), and a soft line
+ * faded would drop under AA. On the white and the blue chips it is drawn in
+ * ink, so once faded it reads about as a soft line does elsewhere. The black
+ * chip's pale line still reads faded.
+ */
+.help.away .sub,
+.wait.away .sub,
+.parked.away .sub {
+  color: var(--ink);
+}
+
 /* The revision round's number, which pops when it goes up. */
 .round {
   display: inline-block;
@@ -126,17 +138,21 @@
   font-weight: var(--weight-regular);
   opacity: 0;
   transform: translateY(6px);
+  /* Out of sight is out of reach too: its words aren't on screen until it shows. */
+  visibility: hidden;
   pointer-events: none;
   cursor: default;
   transition:
     opacity var(--dur-quick) var(--ease-settle),
-    transform var(--dur-quick) var(--ease-settle);
+    transform var(--dur-quick) var(--ease-settle),
+    visibility var(--dur-quick) var(--ease-settle);
 }
 
 .chip:hover .peek,
 .chip:focus-visible .peek {
   opacity: 1;
   transform: none;
+  visibility: visible;
   transition-delay: var(--dur-instant);
 }
 

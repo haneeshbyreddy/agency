@@ -171,3 +171,30 @@
   outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
+
+/* The keyboard's ring, the same as everywhere, and it wins over pointing. */
+.pick:focus-visible,
+.pick:focus-visible:hover {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/*
+ * Today's column already wears a ring, so a focused day there keeps it and
+ * takes the keyboard's ring further out, with a gap of paper between them.
+ */
+.pick.today:focus-visible,
+.pick.today:focus-visible:hover {
+  position: relative;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.pick.today:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: var(--focus-ring);
+  border-radius: var(--radius-tag);
+  pointer-events: none;
+}

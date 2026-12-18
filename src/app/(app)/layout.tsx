@@ -7,7 +7,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className={styles.page}>
       <AppHeader viewer={viewer} />
-      <main className={styles.main}>{children}</main>
+      <main id="main" className={styles.main}>
+        {children}
+      </main>
     </div>
   );
 }

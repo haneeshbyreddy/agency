@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { closePersonLogin, reopenPersonLogin } from "@/app/(app)/settings/people/[id]/actions";
 import { Button } from "@/components/Button";
 import { FormError, fieldStyles } from "@/components/Field";
@@ -37,12 +37,21 @@ type Props = { personId: string; name: string; isYou: boolean; closed: boolean; 
  */
 export function LoginPanel({ personId, name, isYou, closed, login }: Props) {
   const [open, setOpen] = useState(false);
-  if (closed) return <ReopenPanel personId={personId} name={name} login={login} />;
+  const sheetTitle = useId();
+  // Closing or reopening the login takes away the button that was pressed: the keyboard lands on what stands there now.
+  const [arrived, setArrived] = useState<"closed" | "open" | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (arrived === "open" && !closed) heading.current?.focus({ preventScroll: true });
+  }, [arrived, closed]);
+  if (closed) return <ReopenPanel personId={personId} name={name} login={login} arrived={arrived === "closed"} onReopened={() => setArrived("open")} />;
 
   return (
     <Panel as="section" padded aria-labelledby="login-title" className={styles.login}>
       <div className={styles.loginText}>
-        <PanelLabel id="login-title">{isYou ? "Your login" : `Close ${name}'s login`}</PanelLabel>
+        <PanelLabel id="login-title" ref={heading} tabIndex={-1}>
+          {isYou ? "Your login" : `Close ${name}'s login`}
+        </PanelLabel>
         <p className={styles.loginBody}>
           {isYou
             ? "For when someone leaves. Jobs, files, attendance and past pay stay, with the name on them, and a login can be reopened any time."
@@ -56,8 +65,20 @@ export function LoginPanel({ personId, name, isYou, closed, login }: Props) {
           <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
             Close {name}&apos;s login…
           </Button>
-          <Sheet open={open} onClose={() => setOpen(false)} label={`Before ${name}'s login closes.`}>
-            {open && <CloseSheet personId={personId} name={name} login={login} onClose={() => setOpen(false)} />}
+          <Sheet open={open} onClose={() => setOpen(false)} titleId={sheetTitle}>
+            {open && (
+              <CloseSheet
+                personId={personId}
+                name={name}
+                login={login}
+                titleId={sheetTitle}
+                onClose={() => setOpen(false)}
+                onClosed={() => {
+                  setArrived("closed");
+                  setOpen(false);
+                }}
+              />
+            )}
           </Sheet>
         </>
       )}
@@ -65,13 +86,14 @@ export function LoginPanel({ personId, name, isYou, closed, login }: Props) {
   );
 }
 
-function CloseSheet({ personId, name, login, onClose }: { personId: string; name: string; login: Login; onClose: () => void }) {
+type CloseSheetProps = { personId: string; name: string; login: Login; titleId: string; onClose: () => void; onClosed: () => void };
+
+function CloseSheet({ personId, name, login, titleId, onClose, onClosed }: CloseSheetProps) {
   const own = useOwnWrites();
   const save = useSave();
   const [picks, setPicks] = useState<Record<string, string>>({});
   const [lastDay, setLastDay] = useState(login.lastDay);
   const dayId = useId();
-  const titleId = useId();
   const waiting = handoverHint(login.leads, picks) ?? (parseIsoDay(lastDay) ? null : "Pick the last working day.");
 
   function submit(event: FormEvent) {
@@ -82,7 +104,7 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
       const answer = await closePersonLogin(personId, sent);
       if (answer.updatedAt) own.add(answer.updatedAt);
       return answer;
-    }, onClose);
+    }, onClosed);
   }
 
   const refused = save.state.kind === "refused" ? save.state : null;
@@ -157,7 +179,7 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
         <SaveButton
           state={save.state}
           unchanged={!!waiting && save.state.kind !== "stuck"}
-          onRetry={() => save.retry(onClose)}
+          onRetry={() => save.retry(onClosed)}
           beside={
             <>
               <Button variant="ghost" onClick={onClose}>
@@ -176,9 +198,16 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
 }
 
 /** A closed login: what it means, and the way back. Reopening makes them active, or invited if they never signed in. */
-function ReopenPanel({ personId, name, login }: { personId: string; name: string; login: Login }) {
+type ReopenPanelProps = { personId: string; name: string; login: Login; arrived: boolean; onReopened: () => void };
+
+function ReopenPanel({ personId, name, login, arrived, onReopened }: ReopenPanelProps) {
   const own = useOwnWrites();
   const save = useSave();
+  const heading = useRef<HTMLHeadingElement>(null);
+  // Just closed from the sheet: the keyboard comes here, to what the page says now.
+  useEffect(() => {
+    if (arrived) heading.current?.focus({ preventScroll: true });
+  }, [arrived]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -186,13 +215,15 @@ function ReopenPanel({ personId, name, login }: { personId: string; name: string
       const answer = await reopenPersonLogin(personId);
       if (answer.updatedAt) own.add(answer.updatedAt);
       return answer;
-    });
+    }, onReopened);
   }
 
   return (
     <Panel as="section" padded aria-labelledby="login-title" className={styles.login}>
       <div className={styles.loginText}>
-        <PanelLabel id="login-title">Reopen {name}&apos;s login</PanelLabel>
+        <PanelLabel id="login-title" ref={heading} tabIndex={-1}>
+          Reopen {name}&apos;s login
+        </PanelLabel>
         <p className={styles.loginBody}>
           {name} can&apos;t sign in, and isn&apos;t on Home or the pay run. Reopening lets {name} sign in again
           {login.email ? ` with ${login.email}` : ""}
@@ -200,7 +231,7 @@ function ReopenPanel({ personId, name, login }: { personId: string; name: string
         </p>
       </div>
       <form onSubmit={submit}>
-        <SaveButton state={save.state} variant="secondary" onRetry={() => save.retry()}>
+        <SaveButton state={save.state} variant="secondary" onRetry={() => save.retry(onReopened)}>
           Reopen login
         </SaveButton>
       </form>

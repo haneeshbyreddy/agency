@@ -11,9 +11,9 @@ import { addDays, agencyToday, formatDayMonth, isoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { monthOf, monthWords, nextMonth, RULE_KEYS, rulesFor, writeRule, type RuleKey } from "@/lib/history";
 import { loadConfirmedMonths, loadFirstOpenMonth } from "@/lib/rules";
-import { requireOwner } from "@/lib/viewer";
+import { ownerPageMetadata, requireOwner } from "@/lib/viewer";
 
-export const metadata = { title: "Agency" };
+export const generateMetadata = () => ownerPageMetadata("Agency");
 
 const HOLIDAY_KEYS = ["holidayAdded", "holidayRemoved"];
 

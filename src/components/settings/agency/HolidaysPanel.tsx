@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, LinkButton } from "@/components/Button";
 import { DataTable, tableStyles } from "@/components/DataTable";
 import { EmptyState } from "@/components/EmptyState";
@@ -58,7 +58,22 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
     );
   }
 
-  function remove(row: HolidayRow) {
+  // A holiday taken off takes its Remove with it: the keyboard goes to the next one (or the last), else to the date field.
+  const refocus = useRef<{ id: string; index: number } | null>(null);
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const was = refocus.current;
+    if (!was || shown.holidays.some((h) => h.id === was.id)) return;
+    refocus.current = null;
+    const buttons = list.current?.querySelectorAll<HTMLButtonElement>("button") ?? [];
+    (buttons[Math.min(was.index, buttons.length - 1)] ?? dateRef.current)?.focus({ preventScroll: true });
+  }, [shown.holidays]);
+
+  function remove(row: HolidayRow, button: HTMLButtonElement) {
+    if (document.activeElement === button) {
+      const index = [...(list.current?.querySelectorAll("button") ?? [])].indexOf(button);
+      refocus.current = { id: row.id, index: Math.max(0, index) };
+    }
     setRemoving(row.id);
     taking.run(
       () => removeHoliday({ id: row.id }),
@@ -88,31 +103,39 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
 
       {/* A holiday added or taken away: the rows slide to make room and the table eases to its new height, so the form under it moves with it. */}
       <HeightTween value={`${shown.year}:${shown.holidays.map((h) => h.id).join(" ")}`}>
-        {shown.holidays.length === 0 ? (
-          <EmptyState inline>No holidays in {shown.year} yet.</EmptyState>
-        ) : (
-          <DataTable label={`Holidays in ${shown.year}`} className={styles.holidays}>
-            <Flip as="tbody" key={shown.year}>
-              {shown.holidays.map((h) => (
-                <tr key={h.id} data-flip={h.id}>
-                  <td className={`${tableStyles.strong} ${styles.holidayDay}`}>
-                    <time dateTime={h.date}>{h.day}</time>
-                  </td>
-                  <td>{h.name}</td>
-                  <td className={styles.holidayAction}>
-                    {h.settled ? (
-                      <span className={styles.settled}>Pay settled</span>
-                    ) : (
-                      <LinkButton onClick={() => remove(h)} disabled={removing === h.id && taking.state.kind === "saving"} aria-label={`Remove ${h.name}, ${h.day}`}>
-                        {removing === h.id && taking.state.kind === "saving" ? "Saving…" : "Remove"}
-                      </LinkButton>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </Flip>
-          </DataTable>
-        )}
+        <div ref={list}>
+          {shown.holidays.length === 0 ? (
+            <EmptyState inline>No holidays in {shown.year} yet.</EmptyState>
+          ) : (
+            <DataTable label={`Holidays in ${shown.year}`} className={styles.holidays}>
+              <Flip as="tbody" key={shown.year}>
+                {shown.holidays.map((h) => (
+                  <tr key={h.id} data-flip={h.id}>
+                    {/* The day names the row: the holiday and its Remove are read under it. */}
+                    <th scope="row" className={`${tableStyles.strong} ${styles.holidayDay}`}>
+                      <time dateTime={h.date}>{h.day}</time>
+                    </th>
+                    <td>{h.name}</td>
+                    <td className={styles.holidayAction}>
+                      {h.settled ? (
+                        <span className={styles.settled}>Pay settled</span>
+                      ) : (
+                        <LinkButton
+                          onClick={(e) => remove(h, e.currentTarget)}
+                          pending={removing === h.id && taking.state.kind === "saving"}
+                          // Starts with its words, then says which; while it saves, only what it shows.
+                          aria-label={removing === h.id && taking.state.kind === "saving" ? undefined : `Remove ${h.name}, ${h.day}`}
+                        >
+                          {removing === h.id && taking.state.kind === "saving" ? "Saving…" : "Remove"}
+                        </LinkButton>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </Flip>
+            </DataTable>
+          )}
+        </div>
       </HeightTween>
       <FormError>{removeProblem}</FormError>
 
@@ -141,7 +164,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
         <Field label="Holiday">
           <input className={fieldStyles.input} name="name" placeholder="Sankranti" maxLength={50} value={name} onChange={(e) => setName(e.currentTarget.value)} />
         </Field>
-        <Button type="submit" disabled={busy}>
+        <Button type="submit" pending={busy}>
           {busy ? "Saving…" : adding.state.kind === "stuck" ? "Try again" : "Add"}
         </Button>
       </form>

@@ -39,11 +39,8 @@ export default async function DevSignInPage() {
             <li key={p.id}>
               <form action={signInAs}>
                 <input type="hidden" name="personId" value={p.id} />
-                <button
-                  type="submit"
-                  className={styles.person}
-                  aria-label={`${p.name}, ${p.title}`}
-                >
+                {/* Named by its own words, "Ravi Owner": the initials are a picture. */}
+                <button type="submit" className={styles.person}>
                   <Avatar initials={p.initials} />
                   <span className={styles.names}>
                     <span className={styles.name}>{p.name}</span>

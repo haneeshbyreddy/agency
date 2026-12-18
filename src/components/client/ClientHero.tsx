@@ -110,7 +110,7 @@ function DetailsForm({ client, onClose }: { client: Details; onClose: () => void
           </Field>
         </div>
         <div className={fieldStyles.actions}>
-          <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+          <Button type="submit" variant="primary" pending={pending}>
             {label("Save details")}
           </Button>
           <Button variant="ghost" onClick={onClose}>

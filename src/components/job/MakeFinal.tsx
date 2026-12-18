@@ -13,7 +13,8 @@ export function MakeFinal({ jobId, fileId, name }: { jobId: string; fileId: stri
     <form onSubmit={onSubmit} className={styles.rowAction}>
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="fileId" value={fileId} />
-      <LinkButton type="submit" disabled={pending} aria-busy={pending} aria-label={`Make ${name} the Final`}>
+      {/* Its name starts with its words, then says which file; while it saves, it says only what it shows: "Saving…". */}
+      <LinkButton type="submit" pending={pending} aria-label={pending ? undefined : `Make Final: ${name}`}>
         {label("Make Final")}
       </LinkButton>
       <FormError>{error}</FormError>

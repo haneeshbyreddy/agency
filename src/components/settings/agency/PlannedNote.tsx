@@ -22,7 +22,7 @@ export function PlannedNote({ words, first, onApply, busy }: Props) {
   return (
     <p className={`${fieldStyles.note} ${styles.planned}`}>
       {words}{" "}
-      <LinkButton onClick={onApply} disabled={busy}>
+      <LinkButton onClick={onApply} pending={busy}>
         Apply it from {first} instead
       </LinkButton>
     </p>

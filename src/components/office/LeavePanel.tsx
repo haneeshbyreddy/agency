@@ -31,10 +31,10 @@ function Ask({ ask }: { ask: LeaveAsk }) {
       <p className={styles.askHelp}>{ask.help}</p>
       <form onSubmit={onSubmit} className={styles.askActions} aria-busy={pending}>
         <input type="hidden" name="id" value={ask.id} />
-        <Button type="submit" name="answer" value="approved" variant="primary" disabled={pending}>
+        <Button type="submit" name="answer" value="approved" variant="primary" inactive={pending}>
           {label("Approve", "approved")}
         </Button>
-        <Button type="submit" name="answer" value="declined" disabled={pending}>
+        <Button type="submit" name="answer" value="declined" inactive={pending}>
           {label("Decline", "declined")}
         </Button>
       </form>

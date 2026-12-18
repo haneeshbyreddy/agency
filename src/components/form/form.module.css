@@ -32,9 +32,14 @@
   border: 1.5px solid var(--ink);
 }
 
+/* The keyboard's ring goes round the whole card, which is what you pick; not a second one round the small radio inside it. */
 .choice:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.choice input:focus-visible {
+  outline: none;
 }
 
 .choice[data-disabled] {
@@ -138,8 +143,8 @@
 }
 
 .segmentInput:focus-visible + .segmentFace {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 /* ── Sheet ───────────────────────────────────────────── */
@@ -218,6 +223,16 @@
 .saved {
   transform: rotate(-2deg);
   animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
+}
+
+/* The save button while "Saved" stands in it: only the bubble shows, at full strength, and it can't be pressed. */
+.saveRow .savedButton,
+.saveRow .savedButton[aria-disabled="true"] {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
 }
 
 /* ── Someone else changed it ─────────────────────────── */

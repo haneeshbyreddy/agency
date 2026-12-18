@@ -124,6 +124,7 @@ function NewClientForm({ id, existing, onClose }: { id: string; existing: Known[
               value={name}
               onChange={(e) => setName(e.target.value)}
               aria-invalid={clash ? true : undefined}
+              aria-describedby={clash ? `${id}-taken` : undefined}
               className={fieldStyles.input}
             />
           </Field>
@@ -135,7 +136,7 @@ function NewClientForm({ id, existing, onClose }: { id: string; existing: Known[
           </Field>
         </div>
 
-        <p className={styles.taken} aria-live="polite">
+        <p id={`${id}-taken`} className={styles.taken} aria-live="polite">
           {clash && (
             <>
               There&apos;s already a client called <Link href={`/clients/${clash.id}`}>{clash.name}</Link>.
@@ -144,7 +145,7 @@ function NewClientForm({ id, existing, onClose }: { id: string; existing: Known[
         </p>
 
         <div className={fieldStyles.actions}>
-          <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+          <Button type="submit" variant="primary" pending={pending}>
             {pending ? "Saving…" : stuck ? "Try again" : "Add client"}
           </Button>
           <Button variant="ghost" onClick={onClose}>

@@ -7,18 +7,18 @@ type Props = {
   open: boolean;
   /** Escape, the backdrop, or a Cancel inside it. */
   onClose: () => void;
-  /** Read out when it opens: "Before Anjali's login closes." */
-  label: string;
+  /** The id of its title inside ("Before Anjali's login closes."), read out when it opens. */
+  titleId: string;
   children: ReactNode;
 };
 
 /**
  * A sheet for the one decision that needs the rest of the page held back:
- * closing a login. A real modal <dialog>: focus moves in and stays in, Escape
- * closes it, and focus goes back to whatever opened it. It is lifted, so it
- * has the peek card's shadow.
+ * closing a login. A real modal <dialog>, named by its title: focus moves in
+ * and stays in (the page behind is inert), Escape closes it, and focus goes
+ * back to whatever opened it. It is lifted, so it has the peek card's shadow.
  */
-export function Sheet({ open, onClose, label, children }: Props) {
+export function Sheet({ open, onClose, titleId, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<Element | null>(null);
 
@@ -37,7 +37,7 @@ export function Sheet({ open, onClose, label, children }: Props) {
   return (
     <dialog
       ref={ref}
-      aria-label={label}
+      aria-labelledby={titleId}
       className={styles.sheet}
       onCancel={(e) => {
         e.preventDefault();

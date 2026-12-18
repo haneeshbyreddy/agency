@@ -102,7 +102,7 @@ export function AddFileLink({ jobId }: { jobId: string }) {
                 ))}
               </select>
             </Field>
-            <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+            <Button type="submit" variant="primary" pending={pending}>
               {label("Add file")}
             </Button>
           </div>

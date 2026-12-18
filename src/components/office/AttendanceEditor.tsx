@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { setAttendance } from "@/app/(app)/office/actions";
 import { AttendanceGrid, cellKey } from "@/components/AttendanceGrid";
 import { FormError } from "@/components/Field";
@@ -37,6 +37,7 @@ function place(menu: HTMLElement, anchor: HTMLElement) {
 /** The menu's choices for one day. A new day gets a fresh form, so an old error never shows on it. */
 function DayMenu({ pick, onDone }: { pick: Pick; onDone: () => void }) {
   const { onSubmit, pending, error, label } = useJobForm(setAttendance, onDone, "press");
+  const hintId = useId();
   const { row, cell } = pick;
   // A day filled from approved leave has no mark of its own yet.
   const marked = (cell.kind === "in" || cell.kind === "half" || cell.kind === "leave" || cell.kind === "absent") && !cell.fromRequest;
@@ -45,22 +46,28 @@ function DayMenu({ pick, onDone }: { pick: Pick; onDone: () => void }) {
     <form onSubmit={onSubmit} aria-busy={pending}>
       <input type="hidden" name="personId" value={row.personId} />
       <input type="hidden" name="date" value={cell.date} />
-      <p className={styles.menuTitle}>
+      {/* The box's name says this already; the title is for the eye. */}
+      <p className={styles.menuTitle} aria-hidden="true">
         {row.name} · {dayName(new Date(`${cell.date}T00:00:00Z`))}
       </p>
-      {cell.fromRequest && <p className={styles.menuHint}>Approved leave. A mark here replaces it for this day.</p>}
-      <div className={styles.menuChoices}>
+      {cell.fromRequest && (
+        <p id={hintId} className={styles.menuHint}>
+          Approved leave. A mark here replaces it for this day.
+        </p>
+      )}
+      <div className={styles.menuChoices} role="group" aria-label="Mark it" aria-describedby={cell.fromRequest ? hintId : undefined}>
         {CHOICES.map((c) => {
           const current = marked && c.value === cell.kind;
           return (
+            // The mark it has now reads as pressed. While one is saving the others wait, keeping the keyboard (aria-disabled).
             <button
               key={c.value}
               type="submit"
               name="status"
               value={c.value}
-              role="menuitemradio"
-              aria-checked={current}
-              disabled={pending || (c.value === "clear" && !marked)}
+              aria-pressed={current}
+              aria-disabled={pending || undefined}
+              disabled={c.value === "clear" && !marked}
               className={[styles.choice, current && styles.choiceOn].filter(Boolean).join(" ")}
             >
               {c.value !== "clear" && (
@@ -104,7 +111,7 @@ export function AttendanceEditor({ caption, days, rows, locked }: { caption: str
     if (!picked || !el || !anchor.current) return;
     if (!el.matches(":popover-open")) el.showPopover();
     place(el, anchor.current);
-    const first = el.querySelector<HTMLButtonElement>('[aria-checked="true"]') ?? el.querySelector<HTMLButtonElement>("button:not(:disabled)");
+    const first = el.querySelector<HTMLButtonElement>('[aria-pressed="true"]') ?? el.querySelector<HTMLButtonElement>("button:not(:disabled)");
     first?.focus({ preventScroll: true });
   }, [picked]);
 
@@ -143,9 +150,9 @@ export function AttendanceEditor({ caption, days, rows, locked }: { caption: str
     };
   }, [picked]);
 
-  // Arrow keys move through the choices; Tab leaves the menu, back to the day.
+  // Arrow keys move through the choices; Tab or Escape leaves the box, back to the day.
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const items = [...(menu.current?.querySelectorAll<HTMLButtonElement>("[role=menuitemradio]:not(:disabled)") ?? [])];
+    const items = [...(menu.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? [])];
     const at = items.indexOf(document.activeElement as HTMLButtonElement);
     const go = (i: number) => {
       event.preventDefault();
@@ -168,7 +175,7 @@ export function AttendanceEditor({ caption, days, rows, locked }: { caption: str
       <div
         ref={menu}
         popover="auto"
-        role="menu"
+        role="dialog"
         aria-label={pick ? `${pick.row.name}, ${dayName(new Date(`${pick.cell.date}T00:00:00Z`))}` : "Correct a day"}
         className={styles.menu}
         onKeyDown={onKeyDown}

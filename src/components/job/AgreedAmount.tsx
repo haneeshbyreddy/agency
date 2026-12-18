@@ -64,7 +64,7 @@ function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number;
         />
       </Field>
       <div className={fieldStyles.actions}>
-        <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+        <Button type="submit" variant="primary" pending={pending}>
           {label("Save amount")}
         </Button>
         <Button variant="ghost" onClick={onClose}>

@@ -19,13 +19,17 @@ export async function AppHeader({ viewer }: { viewer: Viewer }) {
     // The bar runs the full width of the window, on paper, with a line under it: the frame every page hangs from.
     <header className={styles.bar}>
       <div className={styles.header}>
+        {/* The first stop for the keyboard: past the header to the page itself (`main#main`). Out of sight until focused. */}
+        <a href="#main" className={styles.skip}>
+          Skip to the page
+        </a>
         <Link href="/" className={styles.wordmark}>
           {agencyName}.
         </Link>
         <NavLinks items={items} />
         <form action="/files" role="search" className={styles.search}>
           <label htmlFor="global-search" className="visually-hidden">
-            Search
+            Find a file, job or client
           </label>
           <input id="global-search" type="search" name="q" placeholder="Find a file, job or client" className={styles.searchInput} />
         </form>

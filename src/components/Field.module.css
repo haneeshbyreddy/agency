@@ -51,6 +51,13 @@
   color: var(--text-soft);
 }
 
+/* Typing here: the edge goes ink, inside the keyboard's ring (globals.css). */
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--ink);
+}
+
 /* A field the form couldn't take: its edge goes to ink. No pink: pink only means "needs you". */
 .input[aria-invalid="true"],
 .select[aria-invalid="true"],

@@ -42,10 +42,19 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   const [linesAtLoad] = useState(() => new Set(leave.lines.map((line) => `${line.id}:${line.status}`)));
   // Already in when Home opened: "In at 9:42" is simply there. Only marking in while you look drops it in.
   const [inAtLoad] = useState(you.status === "in");
+  const markButton = useRef<HTMLButtonElement>(null);
+  const inAt = useRef<HTMLSpanElement>(null);
+  const keepFocus = useRef(false);
   const closeLeave = () => {
     setAsking(false);
     requestAnimationFrame(() => leaveOpener.current?.focus());
   };
+
+  useEffect(() => {
+    if (phase !== "done" || !keepFocus.current) return;
+    keepFocus.current = false;
+    inAt.current?.focus({ preventScroll: true });
+  }, [phase]);
 
   // Marked in somewhere else (another tab): follow the server.
   useEffect(() => {
@@ -70,6 +79,8 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
     }
     const result = await request;
     if (result.ok) {
+      // The button is about to go: if the keyboard was on it, it moves to "In at 9:42".
+      keepFocus.current = document.activeElement === markButton.current;
       setMarkedAt(result.at);
       setPhase("done");
     } else {
@@ -114,13 +125,16 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
             {onLeave ? (
               <Bubble size="small">On leave today</Bubble>
             ) : toMark ? (
-              <Button variant="primary" size="large" onClick={onMarkIn} disabled={phase !== "ask"} aria-busy={phase !== "ask"}>
+              <Button ref={markButton} variant="primary" size="large" onClick={onMarkIn} pending={phase !== "ask"}>
                 Mark in
               </Button>
             ) : (
-              <Bubble size="small" className={inAtLoad ? undefined : styles.status}>
-                In at {markedAt}
-              </Bubble>
+              // Where the button was: the keyboard lands here when the button goes (only then can it hold focus).
+              <span ref={inAt} tabIndex={inAtLoad ? undefined : -1} className={styles.inAt}>
+                <Bubble size="small" className={inAtLoad ? undefined : styles.status}>
+                  In at {markedAt}
+                </Bubble>
+              </span>
             )}
             <FormError>{error}</FormError>
             <span className={pageHeadStyles.note}>{meta}</span>

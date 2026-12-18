@@ -203,9 +203,14 @@
   color: var(--text-soft);
 }
 
-/* The dashed edge turns ink to show where the typing goes. */
+/* The dashed edge turns ink to show where the typing goes, and the keyboard's ring goes round the whole box, not the bare line inside it. */
 .addFileInput:focus-visible {
   outline: none;
+}
+
+.addFile:has(.addFileInput:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .addFileMore {

@@ -27,11 +27,11 @@ export function StageMoves({ jobId, from, moves }: { jobId: string; from: Stage;
       <input type="hidden" name="from" value={from} />
       {moves.map((move) =>
         move.look === "link" ? (
-          <LinkButton key={move.to} type="submit" name="to" value={move.to} disabled={pending} aria-busy={pending}>
+          <LinkButton key={move.to} type="submit" name="to" value={move.to} inactive={pending}>
             {label(move.label, move.to)}
           </LinkButton>
         ) : (
-          <Button key={move.to} type="submit" name="to" value={move.to} variant={move.look} disabled={pending} aria-busy={pending}>
+          <Button key={move.to} type="submit" name="to" value={move.to} variant={move.look} inactive={pending}>
             {label(move.label, move.to)}
           </Button>
         ),

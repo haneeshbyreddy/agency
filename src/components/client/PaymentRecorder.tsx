@@ -131,7 +131,7 @@ function PaymentForm({ choices, today, onClose }: { choices: PaymentChoice[]; to
           </Field>
         </div>
         <div className={fieldStyles.actions}>
-          <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+          <Button type="submit" variant="primary" pending={pending}>
             {label("Save payment")}
           </Button>
           <Button variant="ghost" onClick={onClose}>

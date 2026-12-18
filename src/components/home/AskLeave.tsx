@@ -69,7 +69,7 @@ export function AskLeaveForm({ id, today, ownerName, onClose }: Props) {
           </Field>
         </div>
         <div className={fieldStyles.actions}>
-          <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+          <Button type="submit" variant="primary" pending={pending}>
             {label(`Send to ${ownerName}`)}
           </Button>
           <Button variant="ghost" onClick={onClose}>

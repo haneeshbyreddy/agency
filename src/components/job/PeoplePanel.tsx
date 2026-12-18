@@ -23,13 +23,17 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
   const [editing, setEditing] = useState(false);
   const [leadId, setLeadId] = useState(lead.id);
   const changeButton = useRef<HTMLButtonElement>(null);
+  const helperButton = useRef<HTMLButtonElement>(null);
+  // Back to whichever link opened the form.
+  const opener = useRef(changeButton);
   const list = useFlip<HTMLUListElement>();
   const close = () => {
     setEditing(false);
-    requestAnimationFrame(() => changeButton.current?.focus());
+    requestAnimationFrame(() => opener.current.current?.focus());
   };
   const { onSubmit, pending, error, label } = useJobForm(savePeople, close);
-  const open = () => {
+  const open = (from: typeof changeButton) => () => {
+    opener.current = from;
     setLeadId(lead.id);
     setEditing(true);
   };
@@ -90,7 +94,7 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
               </div>
             </fieldset>
             <div className={fieldStyles.actions}>
-              <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+              <Button type="submit" variant="primary" pending={pending}>
                 {label("Save people")}
               </Button>
               <Button variant="ghost" onClick={close}>
@@ -101,10 +105,12 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
           </form>
         ) : (
           <div className={`${styles.links} ${styles.after}`}>
-            <LinkButton ref={changeButton} onClick={open}>
+            <LinkButton ref={changeButton} onClick={open(changeButton)}>
               Change lead
             </LinkButton>
-            <LinkButton onClick={open}>Add helper</LinkButton>
+            <LinkButton ref={helperButton} onClick={open(helperButton)}>
+              Add helper
+            </LinkButton>
           </div>
         )}
       </HeightTween>

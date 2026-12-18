@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, type KeyboardEvent } from "react";
 import type { CellKind, GridCell, GridDay, GridRow } from "@/lib/attendance";
 import { halves } from "@/lib/numbers";
 import { Bubble } from "./Bubble";
@@ -37,12 +38,53 @@ type AttendanceGridProps = {
  * its panel, never the page.
  */
 export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: AttendanceGridProps) {
+  // One stop for Tab in the whole grid (today's day for the first person, or their first day that can be corrected); arrow keys go from day to day.
+  const [held, setHeld] = useState<string | null>(null);
+  const editable = (row: GridRow, cell: GridCell) => !!onPick && cell.editable;
+  const start =
+    rows.flatMap((row) => row.cells.filter((cell) => editable(row, cell) && cell.today).map((cell) => cellKey(row, cell)))[0] ??
+    rows.flatMap((row) => row.cells.filter((cell) => editable(row, cell)).map((cell) => cellKey(row, cell)))[0];
+  const stop = held && rows.some((row) => row.cells.some((cell) => editable(row, cell) && cellKey(row, cell) === held)) ? held : start;
+
+  function onKeyDown(event: KeyboardEvent<HTMLTableElement>) {
+    const at = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-r]");
+    if (!at) return;
+    const r = Number(at.dataset.r);
+    const c = Number(at.dataset.c);
+    const day = (row: number, col: number) => event.currentTarget.querySelector<HTMLButtonElement>(`button[data-r="${row}"][data-c="${col}"]`);
+    const along = (row: number, from: number, step: number) => {
+      for (let col = from; col >= 0 && col < days.length; col += step) {
+        const found = day(row, col);
+        if (found) return found;
+      }
+      return null;
+    };
+    const across = (step: number) => {
+      for (let row = r + step; row >= 0 && row < rows.length; row += step) {
+        const found = day(row, c) ?? along(row, c, step > 0 ? -1 : 1);
+        if (found) return found;
+      }
+      return null;
+    };
+    const next =
+      event.key === "ArrowRight" ? along(r, c + 1, 1)
+      : event.key === "ArrowLeft" ? along(r, c - 1, -1)
+      : event.key === "ArrowDown" ? across(1)
+      : event.key === "ArrowUp" ? across(-1)
+      : event.key === "Home" ? along(r, 0, 1)
+      : event.key === "End" ? along(r, days.length - 1, -1)
+      : undefined;
+    if (next === undefined) return;
+    event.preventDefault();
+    next?.focus();
+  }
+
   const body = rows.map((row, i) => (
     <tr key={row.personId} className={rise ? riseClass : undefined} style={rise ? riseStyle(i) : undefined}>
       <th scope="row" className={styles.name}>
         {row.name}
       </th>
-      {row.cells.map((cell) => {
+      {row.cells.map((cell, col) => {
         const key = cellKey(row, cell);
         const cls = [styles.cell, styles[LOOK[cell.kind]], cell.today && styles.today, picked === key && styles.picked]
           .filter(Boolean)
@@ -55,8 +97,12 @@ export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: At
                 className={`${cls} ${styles.pick}`}
                 title={cell.label}
                 aria-label={`${cell.label}. Change`}
-                aria-haspopup="menu"
+                aria-haspopup="dialog"
                 aria-expanded={picked === key}
+                data-r={i}
+                data-c={col}
+                tabIndex={key === stop ? 0 : -1}
+                onFocus={() => setHeld(key)}
                 onClick={(e) => onPick(row, cell, e.currentTarget)}
               >
                 <span aria-hidden="true">{GLYPH[cell.kind]}</span>
@@ -80,8 +126,11 @@ export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: At
   ));
 
   return (
-    <table className={styles.grid}>
-      <caption className="visually-hidden">{caption}</caption>
+    <table className={styles.grid} onKeyDown={onPick ? onKeyDown : undefined}>
+      <caption className="visually-hidden">
+        {caption}
+        {onPick && ". Arrow keys move from day to day; Enter corrects one."}
+      </caption>
       <thead>
         <tr>
           <td className={styles.name} />

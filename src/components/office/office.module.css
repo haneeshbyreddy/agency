@@ -377,19 +377,22 @@
   transition: background-color var(--dur-instant) var(--ease-settle);
 }
 
-.choice:hover:not(:disabled) {
+.choice:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--line-faint);
 }
 
-.choice:active:not(:disabled) {
+.choice:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--line);
 }
 
+/* Rows of the box: the ring is drawn inside, so it doesn't run into the next row. */
 .choice:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(-1 * var(--focus-offset));
 }
 
-.choice:disabled {
+/* Nothing to clear, or another mark is saving (the keyboard stays where it is). */
+.choice:disabled,
+.choice[aria-disabled="true"] {
   cursor: default;
   color: var(--text-soft);
 }

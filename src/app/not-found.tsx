@@ -11,7 +11,7 @@ export default async function NotFound() {
   return (
     <div className={layout.page}>
       {viewer && <AppHeader viewer={viewer} />}
-      <main className={layout.main}>
+      <main id="main" className={layout.main}>
         <Lost />
       </main>
     </div>

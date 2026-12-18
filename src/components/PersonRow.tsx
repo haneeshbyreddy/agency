@@ -53,7 +53,7 @@ export function PersonRow({ person, index }: { person: PersonRowData; index: num
             const key = chipKey(chip, id);
             return (
               <li key={key} data-flip={key}>
-                <JobChip {...chip} />
+                <JobChip {...chip} away={onLeave} />
               </li>
             );
           })}

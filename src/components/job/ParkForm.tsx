@@ -37,7 +37,7 @@ export function ParkForm({ jobId, park }: { jobId: string; park: boolean }) {
     <form onSubmit={submit} className={styles.inlineForm}>
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="park" value={park ? "1" : "0"} />
-      <Button ref={button} type="submit" variant={park ? "ghost" : "primary"} disabled={pending} aria-busy={pending}>
+      <Button ref={button} type="submit" variant={park ? "ghost" : "primary"} pending={pending}>
         {label(park ? "Park this job" : "Take it off hold")}
       </Button>
       <FormError>{error}</FormError>

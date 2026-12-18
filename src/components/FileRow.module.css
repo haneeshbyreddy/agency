@@ -31,6 +31,12 @@
   transition: color var(--dur-instant) var(--ease-settle);
 }
 
+/* A file's name is something to tap on a phone: 24px tall at least, by padding that takes no room from the row. */
+a.name {
+  padding-block: 4px;
+  margin-block: -4px;
+}
+
 /* Like any text link: a step softer, underlined, while pointed at; full ink while pressed (globals.css). */
 a.name:hover {
   text-decoration: underline;

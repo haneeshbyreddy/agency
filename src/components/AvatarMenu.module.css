@@ -32,11 +32,6 @@
   background-color: var(--ink);
 }
 
-.trigger:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-
 .menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -113,7 +108,8 @@
   font-weight: var(--weight-semibold);
 }
 
+/* Rows of the menu: the ring is drawn inside, so it doesn't run into the next row. */
 .item:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-offset));
 }

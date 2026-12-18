@@ -37,7 +37,15 @@ export function PageTitle({ title, long, tag, tagStage, tagAt, heading, children
       >
         {tag}
       </Bubble>
-      {heading ?? <h1 className={styles.title}>{title}</h1>}
+      {heading ? (
+        <>
+          {/* The page keeps its heading while a field stands in for it. */}
+          <h1 className="visually-hidden">{title}</h1>
+          {heading}
+        </>
+      ) : (
+        <h1 className={styles.title}>{title}</h1>
+      )}
       <p className={[styles.sentence, sentenceClassName].filter(Boolean).join(" ")} aria-live={live ? "polite" : undefined}>
         {children}
       </p>

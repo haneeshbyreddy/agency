@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
 import { BackLink } from "@/components/Crumbs";
 import { PageHead } from "@/components/PageHead";
 import { InviteForm } from "@/components/settings/people/InviteForm";
 import { agencyToday, isoDay } from "@/lib/dates";
-import { requireOwner } from "@/lib/viewer";
+import { ownerPageMetadata, requireOwner } from "@/lib/viewer";
 
-export const metadata: Metadata = { title: "Add someone" };
+export const generateMetadata = () => ownerPageMetadata("Add someone");
 
 /**
  * Adding someone to the list: who they are, the Google address they'll sign

@@ -52,7 +52,7 @@ export function RecordPayment({ jobId, today }: { jobId: string; today: string }
             <input name="note" maxLength={200} autoComplete="off" placeholder="Advance, second part…" className={fieldStyles.input} />
           </Field>
           <div className={fieldStyles.actions}>
-            <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+            <Button type="submit" variant="primary" pending={pending}>
               {label("Save payment")}
             </Button>
             <Button variant="ghost" onClick={close}>

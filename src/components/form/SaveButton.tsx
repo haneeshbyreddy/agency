@@ -27,36 +27,36 @@ type Props = {
  * A refusal in words (a duplicate address) shows beside it, also in ink.
  * Never red: nothing here is pink or red, it is the person's own mistake or
  * the network's, not something that needs them.
+ *
+ * It is one button throughout, so the keyboard stays on it from the press to
+ * "Saved" and back; "Saved" is also said aloud, and "Stuck." and a refusal
+ * are alerts (FormError).
  */
 export function SaveButton({ state, children, unchanged, onRetry, beside, variant = "primary", size }: Props) {
-  if (state.kind === "saved") {
-    return (
-      <div className={styles.saveRow} aria-live="polite">
-        <Saved />
-      </div>
-    );
-  }
-  if (state.kind === "stuck") {
-    return (
-      <div className={styles.saveRow}>
-        <FormError>Stuck. That didn&apos;t save. Your change is still here.</FormError>
-        <Button variant="secondary" size={size} onClick={onRetry}>
-          Try again
-        </Button>
-        {beside}
-      </div>
-    );
-  }
   const saving = state.kind === "saving";
+  const saved = state.kind === "saved";
+  const stuck = state.kind === "stuck";
   return (
     <div className={styles.saveColumn}>
-      <div className={styles.saveRow} aria-live="polite">
-        <Button type="submit" variant={variant} size={size} disabled={saving || unchanged} aria-disabled={saving || unchanged}>
-          {saving ? "Saving…" : children}
+      <div className={styles.saveRow}>
+        {stuck && <FormError>Stuck. That didn&apos;t save. Your change is still here.</FormError>}
+        <Button
+          type={stuck ? "button" : "submit"}
+          variant={stuck ? "secondary" : variant}
+          size={size}
+          className={saved ? styles.savedButton : undefined}
+          onClick={stuck ? onRetry : undefined}
+          pending={saving}
+          inactive={saved || (!stuck && unchanged)}
+        >
+          {saved ? <Saved /> : stuck ? "Try again" : saving ? "Saving…" : children}
         </Button>
-        {beside}
+        {!saved && beside}
       </div>
       {state.kind === "refused" && !state.field && <FormError>{state.problem}</FormError>}
+      <span className="visually-hidden" role="status">
+        {saved ? "Saved" : ""}
+      </span>
     </div>
   );
 }

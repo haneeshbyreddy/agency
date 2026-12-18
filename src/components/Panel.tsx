@@ -13,9 +13,19 @@ export function Panel<T extends ElementType = "div">({ as, padded, className, ..
  * A panel's small uppercase label: "FILES", "STAGE". The same label heads a
  * part inside a panel ("HISTORY" under Pay), as an h3.
  */
-export function PanelLabel({ id, as: Tag = "h2", className, children }: { id?: string; as?: "h2" | "h3"; className?: string; children: React.ReactNode }) {
+type PanelLabelProps = {
+  id?: string;
+  as?: "h2" | "h3";
+  className?: string;
+  /** -1 where the page moves the keyboard to it (a part that has just changed). */
+  tabIndex?: number;
+  ref?: React.Ref<HTMLHeadingElement>;
+  children: React.ReactNode;
+};
+
+export function PanelLabel({ id, as: Tag = "h2", className, tabIndex, ref, children }: PanelLabelProps) {
   return (
-    <Tag id={id} className={[styles.label, className].filter(Boolean).join(" ")}>
+    <Tag id={id} ref={ref} tabIndex={tabIndex} className={[styles.label, className].filter(Boolean).join(" ")}>
       {children}
     </Tag>
   );

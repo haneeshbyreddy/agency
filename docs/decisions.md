@@ -334,3 +334,34 @@ One pass over what every screen costs to load and to keep open, measured on the 
 | Two copies of Public Sans | Left: the digits and ₹ load the same bytes as the UI face from their own address, 46 KB once per device | Sharing one address means loading the UI face from local files too and dropping Google's Vietnamese subset, for a saving made once. |
 | Back/forward cache | Left off | Signed-in pages send no-store on purpose: a private page isn't kept for the back button. |
 | Home's refresh | Unchanged | Checked: only when its tab comes back into view, at most every 30 seconds; a hidden tab never fetches. |
+
+## Polish, accessibility (19 December 2026)
+
+One pass with the keyboard, a screen reader's eye and axe-core (WCAG 2.2 A and AA plus best practice) over every screen as owner and as staff, at laptop and phone widths, with every form, menu, sheet, peek and drawer open: 556 problems before, none after; Lighthouse accessibility 100 on every page. Nothing new is shown; the calls:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| How focus shows | One ring, `--focus-ring` (2px ink) `--focus-offset` (2px) off the edge, from one `:focus-visible` rule in globals.css. Rows in the avatar menu and the day box draw it inset; Files' big search draws it on its own edge; a date field shows it whenever it has focus (its focus is on the day inside it); fields also take an ink edge | Each part had its own ring or none (rename, add a file link and the date fields had none). An inset ring keeps a menu row's ring inside the menu. |
+| Today's cell on the grid, which already wears a ring | Keeps it; focused, it gets a second ring further out | Its ring says "today"; focus has to read as something else. |
+| Skipping the header | "Skip to the page", an ink pill over the wordmark, shown only when focused, to `<main id="main">` | Five nav stops, the search and the avatar before every page. |
+| The avatar's name | "RV, your profile and settings" (just "Your profile and settings" with a photo) | It must start with what is drawn, so a voice command matches it (WCAG 2.5.3). |
+| A job chip's name | Its own words, in the order drawn, with unseen commas between the parts; the aria-label is gone. The peek stays out of the reading until it shows | The label said things in another order than the chip shows them. |
+| The second line of a chip in someone's on-leave row | Ink instead of text-soft | At 0.7 opacity text-soft fell to 3.6:1, under AA. The row still fades; only that line steps darker. |
+| A button while it saves, or before it can save | `pending` / `inactive`: aria-disabled and a press that does nothing, never `disabled` | `disabled` drops the keyboard to the top of the page mid-save. |
+| SaveButton's states | One button throughout ("Save changes" → "Saving…" → the Saved bubble → back), with "Saved" also said politely; Stuck and a refusal stay alerts | Swapping the button for a bubble lost focus; errors are worth interrupting for, a success isn't. |
+| After Mark in | Focus goes to the "In at 9:42" bubble that replaces the button | The button it was on is gone. |
+| After closing or reopening a login, after reopening from People's drawer, after removing a holiday, after an in-place form closes | Focus goes to what now stands there: the panel's heading, the person's row, the next Remove (or the date field), the link that opened the form | Otherwise it falls to the page and a screen reader starts again from the top. |
+| Empty states | Not live regions | They are there when the page opens; Files says its count politely as it filters. |
+| Files' file names on a phone | 24px tall to press, by padding that doesn't move the row | Under WCAG 2.2's 24px. |
+| Tables that scroll sideways on a phone | The panel is a named, focusable region (the pay run's is "The pay run, by person"; a confirmed month's grid too) | A keyboard can't scroll what it can't reach; two regions with one name were ambiguous. |
+| Agency's holidays | The date is the row's header | Each Remove and each name reads with its day. |
+| Office's day box | A small dialog: a "Mark it" group of buttons, the current one pressed; Escape returns to the day | It was a menu holding a form, which isn't a menu. |
+| The attendance grid | One stop for the keyboard (today, or the first day that can be corrected); arrow keys, Home and End move day to day; the caption says so | About 300 stops before the pay run. |
+| A staff member's tab on an owner page | "Not here", like Lost | The tab said "Office" while the page said Lost. |
+| A job's title while it is renamed | The `h1` stays, unseen | The page lost its only heading while the field was open. |
+| The Close login sheet | Named by its own title | — |
+| Two searches on Files and a client's page | Named apart ("All files", "Files for Sri Lakshmi Jewellers"); the header's field is "Find a file, job or client" | Two search landmarks with one name. |
+| Choice cards | The ring goes round the card, not also round its radio | Two rings on one choice. |
+| Contrast | No token changes: every text pair passes AA (text-soft is 6.5:1 on line-faint, the lowest) | Checked by computing each pair; only the faded leave row failed. |
+| Reduce Motion | Unchanged | Every wait on an animation (Mark in, Office's headline, the highlighter's erase, a moved figure) already skips it. |
+| Errors | Stay assertive alerts, ink and bold | Unchanged; they are what a person must hear. |

@@ -4,6 +4,7 @@
 }
 
 .header {
+  position: relative;
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 20px var(--page-gutter);
@@ -11,6 +12,38 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
+}
+
+/*
+ * "Skip to the page": the first thing Tab reaches on every page with the
+ * header. Out of sight above the bar until then; focused, it stands over the
+ * wordmark as a black pill.
+ */
+.skip {
+  position: absolute;
+  top: 24px;
+  left: var(--page-gutter);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: none;
+}
+
+.skip:hover,
+.skip:active {
+  color: var(--paper);
 }
 
 /* A stand-in wordmark. */

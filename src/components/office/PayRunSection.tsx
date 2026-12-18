@@ -97,7 +97,7 @@ export function PayRunSection({ month, pay }: { month: OfficeData["month"]; pay:
       ) : (
         <div className={`${panelClass} ${styles.payPanel}`}>
           {/* Below the fold: in place by the time anyone scrolls to it. Only the money rows rise (see MoneyDuePanel). */}
-          <PayRunTable lines={pay.lines} totals={pay.totals} label={title} />
+          <PayRunTable lines={pay.lines} totals={pay.totals} label={`${title}, by person`} />
           <div className={styles.payFoot}>
             <span className={styles.payTotal}>
               <span className={styles.figure}>

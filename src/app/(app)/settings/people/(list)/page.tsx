@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { Highlight } from "@/components/Highlight";
@@ -9,9 +8,9 @@ import { PeopleTable } from "@/components/settings/people/PeopleTable";
 import styles from "@/components/settings/people/people.module.css";
 import { agencyToday } from "@/lib/dates";
 import { loadPeoplePage, type PeopleSentence } from "@/lib/people";
-import { requireOwner } from "@/lib/viewer";
+import { ownerPageMetadata, requireOwner } from "@/lib/viewer";
 
-export const metadata: Metadata = { title: "People" };
+export const generateMetadata = () => ownerPageMetadata("People");
 
 /**
  * The owner's list of everyone: role, pay, paid leave and who hasn't signed

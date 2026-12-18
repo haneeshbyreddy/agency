@@ -76,7 +76,11 @@ export function AttendanceSection({ month, grid }: { month: OfficeData["month"];
         </div>
       ) : (
         <>
-          <div className={`${panelClass} ${styles.gridPanel}`}>
+          {/* A locked month has nothing to press, so on a phone the panel itself is the keyboard's stop, to scroll the days sideways. */}
+          <div
+            className={`${panelClass} ${styles.gridPanel}`}
+            {...(grid.locked ? { tabIndex: 0, role: "region", "aria-label": `Who came in, ${month.label}` } : {})}
+          >
             <AttendanceEditor caption={`Who came in, ${month.label}`} days={grid.days} rows={grid.rows} locked={grid.locked} />
           </div>
           <p className={styles.sectionNote}>

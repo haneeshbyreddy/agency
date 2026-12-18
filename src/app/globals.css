@@ -41,9 +41,16 @@ a:active {
   color: var(--ink);
 }
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+/*
+ * Keyboard focus: one ring, everywhere (buttons, pills, chips, links, fields,
+ * cards, a day in the grid). Rows inside a menu draw it inset, a field that
+ * is focused as its page opens draws it on its own edge; nothing goes without.
+ */
+:focus-visible,
+/* A date's focus is inside it, on the day, month or year, so the box itself never matches :focus-visible. */
+input[type="date"]:focus {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 button,

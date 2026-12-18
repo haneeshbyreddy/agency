@@ -1,4 +1,5 @@
 import "server-only";
+import type { Metadata } from "next";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import { lookUpToken, type Look, type Viewer } from "./auth/look";
@@ -43,3 +44,12 @@ export async function requireOwner(): Promise<Viewer> {
 }
 
 export const isOwner = (viewer: Viewer) => viewer.role === "owner";
+
+/** The tab's title on a page staff can't see: "Lost." is what they get, so the tab says "Not here", as for any wrong address. */
+export const LOST_TITLE = "Not here";
+
+/** An owner page's tab title: its own for an owner, "Not here" for anyone else. */
+export async function ownerPageMetadata(title: string): Promise<Metadata> {
+  const viewer = await findViewer();
+  return { title: viewer?.role === "owner" ? title : LOST_TITLE };
+}

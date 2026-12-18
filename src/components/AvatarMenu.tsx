@@ -69,7 +69,8 @@ export function AvatarMenu({ viewer }: { viewer: Viewer }) {
         className={styles.trigger}
         aria-expanded={open}
         aria-controls={id}
-        aria-label="Your profile and settings"
+        // Starts with what it shows: the initials, when there's no photo (a voice can say "click RV").
+        aria-label={viewer.image ? "Your profile and settings" : `${viewer.initials}, your profile and settings`}
         onClick={() => setOpen((o) => !o)}
       >
         <Avatar initials={viewer.initials} image={viewer.image} you size="lg" />

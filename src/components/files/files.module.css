@@ -41,7 +41,7 @@
 
 /* The box is focused as the page opens: its own ink edge thickens, rather than a second ring around it. */
 .searchInput:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: var(--focus-ring);
   outline-offset: 0;
 }
 

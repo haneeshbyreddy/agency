@@ -32,7 +32,7 @@ export function ClientFiles({ clientId, name, files }: { clientId: string; name:
         </div>
       ) : (
         <>
-          <Form action="/files" role="search" className={styles.search}>
+          <Form action="/files" role="search" aria-label={`Files for ${name}`} className={styles.search}>
             <input type="hidden" name="client" value={clientId} />
             <label htmlFor="client-file-search" className="visually-hidden">
               Search the files for {name}

@@ -93,6 +93,10 @@
   --shadow-lifted: 0 8px 18px rgba(20, 20, 20, 0.12);
   --shadow-peek: 0 18px 40px rgba(20, 20, 20, 0.16);
 
+  /* Keyboard focus: one ring on everything you can press or type in, ink, standing a little off its edge (globals.css). */
+  --focus-ring: 2px solid var(--ink);
+  --focus-offset: 2px;
+
   /* ── Motion ─────────────────────────────────────────── */
   --dur-instant: 100ms;
   --dur-quick: 160ms;

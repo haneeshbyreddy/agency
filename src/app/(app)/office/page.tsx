@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LoadingPanel, LoadingShape, PageLoading } from "@/components/PageLoading";
@@ -8,11 +9,17 @@ import { OfficeHero } from "@/components/office/OfficeHero";
 import { PayRunSection } from "@/components/office/PayRunSection";
 import styles from "@/components/office/office.module.css";
 import { loadOffice, officeHasMonth, type OfficeData } from "@/lib/office";
-import { requireOwner, type Viewer } from "@/lib/viewer";
-
-export const metadata = { title: "Office" };
+import { LOST_TITLE, ownerPageMetadata, requireOwner, type Viewer } from "@/lib/viewer";
 
 type Props = { searchParams: Promise<{ month?: string | string[] }> };
+
+/** "Office" for an owner on a month it has; "Not here" where the page is "Lost.". */
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const own = await ownerPageMetadata("Office");
+  if (own.title === LOST_TITLE) return own;
+  const { month } = await searchParams;
+  return (await officeHasMonth(typeof month === "string" ? month : undefined)) ? own : { title: LOST_TITLE };
+}
 
 /** The quiet line under "Open December pay": what confirming does, or that it's done. */
 function payNote({ month, pay }: OfficeData): string {

@@ -22,7 +22,13 @@ export function DataTable({ children, minWidth, panel, label, className }: DataT
       {children}
     </table>
   );
-  return <div className={panel ? styles.panel : styles.scroll}>{table}</div>;
+  // A table that can scroll sideways (on a phone, or zoomed in) is a named stop for the keyboard, so arrow keys can scroll it.
+  const scrolls = minWidth ? { tabIndex: 0, role: "region", "aria-label": label } : {};
+  return (
+    <div className={panel ? styles.panel : styles.scroll} {...scrolls}>
+      {table}
+    </div>
+  );
 }
 
 /** Cell classes: `num`, `soft` (quiet text), `strong`, `link` (a name that opens its page). */

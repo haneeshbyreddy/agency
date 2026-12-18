@@ -1,7 +1,7 @@
 "use client";
 
 import { unstable_rethrow } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { reopen, type ReopenState } from "@/app/(app)/settings/people/actions";
 import { Button } from "@/components/Button";
 import { FormError } from "@/components/Field";
@@ -23,11 +23,30 @@ export function ReopenButton({ personId, name }: { personId: string; name: strin
       return { problem: STUCK_WORDS.press };
     }
   }, null);
+  // Reopened, the line leaves the drawer with this button; if the keyboard was on it, it goes to their name, back in the table.
+  const form = useRef<HTMLFormElement>(null);
+  const hadFocus = useRef(false);
+  useEffect(() => {
+    const el = form.current;
+    return () => {
+      if (!hadFocus.current) return;
+      requestAnimationFrame(() => {
+        if (document.activeElement && document.activeElement !== document.body && document.activeElement !== el) return;
+        document.querySelector<HTMLElement>(`main a[href="/settings/people/${personId}"]`)?.focus();
+      });
+    };
+  }, [personId]);
   return (
-    <form action={action} className={styles.closedAction}>
+    <form
+      ref={form}
+      action={action}
+      className={styles.closedAction}
+      onFocus={() => (hadFocus.current = true)}
+      onBlur={(e) => (hadFocus.current = e.currentTarget.contains(e.relatedTarget as Node | null))}
+    >
       <input type="hidden" name="personId" value={personId} />
       <FormError>{state?.problem}</FormError>
-      <Button type="submit" variant="ghost" disabled={pending}>
+      <Button type="submit" variant="ghost" pending={pending}>
         {pending ? "Saving…" : "Reopen login"}
         <span className="visually-hidden"> for {name}</span>
       </Button>

@@ -44,8 +44,8 @@
   transition: border-color var(--dur-instant) var(--ease-settle);
 }
 
-.field:focus-visible {
-  outline: none;
+/* Focused (it opens focused): its dashed line goes ink, inside the keyboard's ring. */
+.field:focus {
   border-bottom-color: var(--ink);
 }
 

@@ -143,7 +143,7 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
         )}
 
         <div className={fieldStyles.actions}>
-          <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
+          <Button type="submit" variant="primary" pending={pending}>
             {label("Create job")}
           </Button>
           <Button variant="ghost" onClick={onClose}>
