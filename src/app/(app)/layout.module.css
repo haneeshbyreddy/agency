@@ -13,11 +13,5 @@
 
 /* Page to page: a quick fade, never a slide. */
 .enter {
-  animation: enter var(--dur-quick) var(--ease-move);
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-move);
 }

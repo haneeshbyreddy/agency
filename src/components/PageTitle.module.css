@@ -20,7 +20,7 @@
   /* A long job or client name may wrap on a phone, in even lines; a single long word must too. */
   overflow-wrap: break-word;
   text-wrap: balance;
-  animation: titleIn var(--dur-slow) var(--ease-settle) backwards;
+  animation: var(--anim-rise) var(--dur-slow) var(--ease-settle) backwards;
 }
 
 /* The title, editable in place: same type and size, on a dashed line that says "you can type here". */
@@ -56,7 +56,7 @@
   /* --tag-at: a fraction of the title's size, so it keeps its place when the title steps down. */
   left: calc(var(--title-size) * var(--tag-at));
   transform: rotate(-4deg);
-  animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
+  animation: var(--anim-tag-in) var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
 }
 
 .sentence {
@@ -65,18 +65,4 @@
   font-weight: var(--weight-regular);
   font-size: var(--display-sentence);
   line-height: var(--leading-sentence);
-}
-
-@keyframes titleIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes tagIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) rotate(-12deg);
-  }
 }

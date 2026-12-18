@@ -23,12 +23,17 @@
   background: var(--line-faint);
 }
 
-/* The bar catches up after the number has moved. Its first width is simply there. */
+/*
+ * The bar catches up after the number has moved (slow, settle, once the
+ * figure's base has run). The fill slides rather than stretches, so only its
+ * transform moves; the bar's own round edge clips it. Its first place is
+ * simply there.
+ */
 .fill {
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--ink);
-  transition: width var(--dur-slow) var(--ease-settle) var(--dur-base);
+  transition: transform var(--dur-slow) var(--ease-settle) var(--dur-base);
 }
 
 .foot {

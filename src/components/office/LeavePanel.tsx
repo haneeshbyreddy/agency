@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FormError } from "@/components/Field";
 import { Flip } from "@/components/Flip";
+import { HeightTween } from "@/components/HeightTween";
 import { PanelLabel, panelClass } from "@/components/Panel";
 import { Sticker } from "@/components/Sticker";
 import { useJobForm } from "@/components/job/useJobForm";
@@ -67,40 +68,43 @@ export function LeavePanel({ requests, comingUp }: { requests: LeaveAsk[]; comin
       {count > 0 && <Sticker name="envelope" tilt={-9} className={styles.corner} style={{ right: -12, top: -22 }} />}
       <PanelLabel id="leave-title">{count === 1 ? "Leave request" : "Leave requests"}</PanelLabel>
 
-      <Flip as="div" className={styles.leaveBody}>
-        {count === 0 ? (
-          <div data-flip="none" className={styles.leaveNone}>
-            <EmptyState bare>No leave requests waiting.</EmptyState>
-          </div>
-        ) : (
-          <ul className={styles.asks} aria-live="polite" aria-relevant="removals">
-            {requests.map((r) => (
-              <Ask key={r.id} ask={r} />
-            ))}
-          </ul>
-        )}
-
-        <p data-flip="note" className={styles.leaveNote}>
-          Approved leave fills the grid below and shows on Home as &ldquo;On leave today&rdquo;.
-        </p>
-
-        {comingUp.length > 0 && (
-          <>
-            <h3 data-flip="ahead" className={styles.subLabel}>
-              Coming up
-            </h3>
-            <ul className={styles.ahead}>
-              {comingUp.map((l) => (
-                <li key={l.id} data-flip={`ahead-${l.id}`} className={styles.aheadRow}>
-                  <span className={styles.aheadName}>{l.name}</span>
-                  <span className={styles.aheadWhen}>{l.when}</span>
-                  {l.reason && <span className={styles.aheadWhy}>{l.reason}</span>}
-                </li>
+      {/* An answered request fades out; then the rest slide up and the panel eases to its new height, so nothing below jumps. */}
+      <HeightTween value={[...requests.map((r) => r.id), "|", ...comingUp.map((l) => l.id)].join(" ")}>
+        <Flip as="div" className={styles.leaveBody}>
+          {count === 0 ? (
+            <div data-flip="none" className={styles.leaveNone}>
+              <EmptyState bare>No leave requests waiting.</EmptyState>
+            </div>
+          ) : (
+            <ul className={styles.asks} aria-live="polite" aria-relevant="removals">
+              {requests.map((r) => (
+                <Ask key={r.id} ask={r} />
               ))}
             </ul>
-          </>
-        )}
-      </Flip>
+          )}
+
+          <p data-flip="note" className={styles.leaveNote}>
+            Approved leave fills the grid below and shows on Home as &ldquo;On leave today&rdquo;.
+          </p>
+
+          {comingUp.length > 0 && (
+            <>
+              <h3 data-flip="ahead" className={styles.subLabel}>
+                Coming up
+              </h3>
+              <ul className={styles.ahead}>
+                {comingUp.map((l) => (
+                  <li key={l.id} data-flip={`ahead-${l.id}`} className={styles.aheadRow}>
+                    <span className={styles.aheadName}>{l.name}</span>
+                    <span className={styles.aheadWhen}>{l.when}</span>
+                    {l.reason && <span className={styles.aheadWhy}>{l.reason}</span>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </Flip>
+      </HeightTween>
     </section>
   );
 }

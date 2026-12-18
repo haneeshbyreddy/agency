@@ -56,6 +56,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 
 - Durations: instant 100ms, quick 160ms, base 240ms, slow 420ms, sticker 900ms.
 - Curves: settle `cubic-bezier(.2,.7,.2,1)` for things arriving, move `cubic-bezier(.4,0,.2,1)` for things going somewhere. No springs, no bounce.
+- Paper, not rubber: only transform and opacity move, except a panel easing its height, a stage’s colours crossfading and the highlighter’s swipe (a background, so it can follow words onto a second line). The keyframes live once, in `src/styles/motion.css`.
 - (+) Rows arrive 45ms apart, only the first 10 staggered. They rise once per tab visit, not on every return to a screen; the star sticker lands on every visit.
 - What moves, and how (each row of the Motion board, applied everywhere):
   - Something that changes place slides from where it was (FLIP: base, move); something new fades in where it lands (quick); something gone fades out and the gap closes.
@@ -63,9 +64,9 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
   - A stage change crossfades the colours (base) and pops the new pill or bubble from 85%; a revision round that goes up pops its number.
   - Pink draws in when something starts to need you; when it stops, the highlight erases right to left first, then the new words fade in.
   - A figure that changes slides the old value out and the new one in (ChangingFigure); a bar catches up.
-  - Hover and press: a chip lifts 2px with its shadow and settles to 1px with a darker step on press; buttons press 1px down; links darken while pressed. On page load only the opening moves: the title rises with its tag, the page’s stickers land once (900ms, the Motion board’s “Sticker lands”), the highlighter draws last, and rows rise on the first visit in a tab.
+  - Hover and press: a chip (and a client card, and the development picker’s people) lifts 2px with its shadow and settles to 1px with a darker step on press; everything else pressable sinks 1px while pressed, buttons, pills, tabs, the avatar, a drawer’s summary and a correctable day alike (one shared rule, `src/styles/press.module.css`), and a disabled one doesn’t; a text link softens while pointed at and goes back to ink while pressed. On page load only the opening moves: the title rises with its tag, the page’s stickers land once (900ms, the Motion board’s “Sticker lands”), the highlighter draws last, and rows rise on the first visit in a tab.
   - Pages fade in over quick on the move curve. A loading state shows only after slow, and never moves.
-- Reduce Motion is one global rule: no animation or transition anywhere, and every state change still happens, instantly.
+- Reduce Motion is one global rule: no animation or transition anywhere, and every state change still happens, instantly. A press still sinks 1px (a state, not a journey); a hovered chip keeps its shadow but doesn’t lift.
 
 ## 4. Components (build these once, use them everywhere)
 

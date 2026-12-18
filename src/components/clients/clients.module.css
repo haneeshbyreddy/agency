@@ -65,8 +65,9 @@
   min-width: 0;
 }
 
-/* Something you can pick up: it lifts 2px and gains the only shadow on the page. */
+/* Something you can pick up, like a job chip: it lifts 2px with its shadow, and settles to 1px with a faint fill on press (press.module.css). */
 .card {
+  composes: lift from "../../styles/press.module.css";
   position: relative;
   flex: 1;
   min-width: 0;
@@ -79,31 +80,16 @@
   background: var(--paper);
   color: var(--ink);
   text-decoration: none;
-  transition:
-    transform var(--dur-quick) var(--ease-settle),
-    box-shadow var(--dur-quick) var(--ease-settle);
 }
 
 .card:hover,
 .card:focus-visible {
   z-index: 1;
   color: var(--ink);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lifted);
 }
 
-/* Pressed: it settles back onto the paper as the page opens. */
 .card:active {
-  transform: none;
-  transition-duration: var(--dur-instant);
-}
-
-/* Reduce Motion keeps the shadow, without the lift. */
-@media (prefers-reduced-motion: reduce) {
-  .card:hover,
-  .card:focus-visible {
-    transform: none;
-  }
+  background: var(--line-faint);
 }
 
 .top {

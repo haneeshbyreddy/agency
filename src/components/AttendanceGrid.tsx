@@ -52,7 +52,7 @@ export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: At
             {onPick && cell.editable ? (
               <button
                 type="button"
-                className={cls}
+                className={`${cls} ${styles.pick}`}
                 title={cell.label}
                 aria-label={`${cell.label}. Change`}
                 aria-haspopup="menu"

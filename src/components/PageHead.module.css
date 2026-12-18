@@ -46,7 +46,7 @@
 
 .tag {
   transform: rotate(-4deg);
-  animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
+  animation: var(--anim-tag-in) var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
 }
 
 /* Lands just past the bubble, a little above it. */
@@ -68,21 +68,7 @@
   line-height: var(--leading-sentence);
   letter-spacing: var(--tracking-section);
   text-wrap: balance;
-  animation: headlineIn var(--dur-slow) var(--ease-settle) backwards;
-}
-
-@keyframes headlineIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-@keyframes tagIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) rotate(-12deg);
-  }
+  animation: var(--anim-rise) var(--dur-slow) var(--ease-settle) backwards;
 }
 
 @media (max-width: 640px) {

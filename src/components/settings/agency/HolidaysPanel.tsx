@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { Field, fieldStyles, FormError } from "@/components/Field";
 import { fieldProblem, Segmented, useSave } from "@/components/form";
 import { Flip } from "@/components/Flip";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { addHoliday, removeHoliday } from "@/app/(app)/settings/agency/actions";
 import styles from "./agency.module.css";
@@ -84,31 +85,34 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
         />
       </div>
 
-      {shown.holidays.length === 0 ? (
-        <EmptyState inline>No holidays in {shown.year} yet.</EmptyState>
-      ) : (
-        <DataTable label={`Holidays in ${shown.year}`} className={styles.holidays}>
-          <Flip as="tbody" key={shown.year}>
-            {shown.holidays.map((h) => (
-              <tr key={h.id} data-flip={h.id}>
-                <td className={`${tableStyles.strong} ${styles.holidayDay}`}>
-                  <time dateTime={h.date}>{h.day}</time>
-                </td>
-                <td>{h.name}</td>
-                <td className={styles.holidayAction}>
-                  {h.settled ? (
-                    <span className={styles.settled}>Pay settled</span>
-                  ) : (
-                    <LinkButton onClick={() => remove(h)} disabled={removing === h.id && taking.state.kind === "saving"} aria-label={`Remove ${h.name}, ${h.day}`}>
-                      {removing === h.id && taking.state.kind === "saving" ? "Removing…" : "Remove"}
-                    </LinkButton>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </Flip>
-        </DataTable>
-      )}
+      {/* A holiday added or taken away: the rows slide to make room and the table eases to its new height, so the form under it moves with it. */}
+      <HeightTween value={`${shown.year}:${shown.holidays.map((h) => h.id).join(" ")}`}>
+        {shown.holidays.length === 0 ? (
+          <EmptyState inline>No holidays in {shown.year} yet.</EmptyState>
+        ) : (
+          <DataTable label={`Holidays in ${shown.year}`} className={styles.holidays}>
+            <Flip as="tbody" key={shown.year}>
+              {shown.holidays.map((h) => (
+                <tr key={h.id} data-flip={h.id}>
+                  <td className={`${tableStyles.strong} ${styles.holidayDay}`}>
+                    <time dateTime={h.date}>{h.day}</time>
+                  </td>
+                  <td>{h.name}</td>
+                  <td className={styles.holidayAction}>
+                    {h.settled ? (
+                      <span className={styles.settled}>Pay settled</span>
+                    ) : (
+                      <LinkButton onClick={() => remove(h)} disabled={removing === h.id && taking.state.kind === "saving"} aria-label={`Remove ${h.name}, ${h.day}`}>
+                        {removing === h.id && taking.state.kind === "saving" ? "Removing…" : "Remove"}
+                      </LinkButton>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </Flip>
+          </DataTable>
+        )}
+      </HeightTween>
       <FormError>{removeProblem}</FormError>
 
       <form

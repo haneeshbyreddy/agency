@@ -1,0 +1,98 @@
+/*
+ * The one set of keyframes (CLAUDE.md §3, Motion board). Every entrance and
+ * exit in the app is one of these, run with a duration and a curve from
+ * tokens.css. Only transform and opacity move, except the highlighter's swipe
+ * (see Highlight.module.css for why).
+ *
+ * A CSS module renames every keyframes name written in it, so each name here
+ * is also a custom property, which modules leave alone. In a module:
+ *
+ *   animation: var(--anim-rise) var(--dur-slow) var(--ease-settle) backwards;
+ *
+ * With Reduce Motion none of them runs (globals.css): every state is simply there.
+ */
+
+:root {
+  --anim-fade-in: fade-in;
+  --anim-rise: rise;
+  --anim-drop-in: drop-in;
+  --anim-tag-in: tag-in;
+  --anim-land: land;
+  --anim-figure-out: figure-out;
+  --anim-swipe: swipe;
+  --anim-tag-drop: tag-drop;
+  --anim-uncover: uncover;
+}
+
+/* Something new fades in where it lands: words, a block, a backdrop, a page. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * Arriving from below: a page's title, rows (45ms apart, RiseOnce), a panel
+ * that takes a form's place. A figure's new value rises a little less, by its
+ * own size (--rise-from: 0.7em).
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-from, 10px));
+  }
+}
+
+/* Opening in place, from just above where it sits: a form, a menu, a block of results. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* A tilted tag drops onto its title and turns into its own tilt. */
+@keyframes tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-12deg);
+  }
+}
+
+/* A sticker lands: it drops 8px and turns into its tilt (--tilt), once. */
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) - 18deg));
+  }
+}
+
+/* A figure's old value leaves upwards as the new one rises in. */
+@keyframes figure-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.7em);
+  }
+}
+
+/* The highlighter draws, left to right. */
+@keyframes swipe {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+/* The welcome moment, the one playful one: the name tag drops in from higher up and settles at its tilt. */
+@keyframes tag-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-36px) rotate(-16deg);
+  }
+}
+
+/* What covers a word starts whole and slides away towards the word's end (transform-origin: right), so the word is written left to right. */
+@keyframes uncover {
+  from {
+    transform: scaleX(1);
+  }
+}

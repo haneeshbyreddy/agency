@@ -17,9 +17,11 @@ type MoneyFigureProps = {
  * of the year's days. When it changes it catches up after the figure has moved.
  */
 export function Bar({ percent, className }: { percent: number; className?: string }) {
+  // The fill is the bar's whole length, slid back by what isn't in yet, so its round end stays round as it moves.
+  const shown = Math.min(100, Math.max(0, percent));
   return (
     <div className={[styles.bar, className].filter(Boolean).join(" ")} aria-hidden="true">
-      <div className={styles.fill} style={{ width: `${percent}%` }} />
+      <div className={styles.fill} style={{ transform: `translateX(${shown - 100}%)` }} />
     </div>
   );
 }

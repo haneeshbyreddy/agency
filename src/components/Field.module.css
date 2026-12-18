@@ -115,14 +115,7 @@
 
 /* A form that opens in place: it fades in where the button was (Motion board: drawer opens). */
 .reveal {
-  animation: reveal var(--dur-base) var(--ease-settle);
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+  animation: var(--anim-drop-in) var(--dur-base) var(--ease-settle);
 }
 
 @media (max-width: 640px) {

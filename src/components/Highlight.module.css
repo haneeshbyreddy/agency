@@ -1,4 +1,11 @@
-/* The pink swipe. Covers the middle of the line, like a real marker. */
+/*
+ * The pink swipe. Covers the middle of the line, like a real marker.
+ *
+ * It is the one thing that draws by its background's size rather than a
+ * transform: a headline's highlight breaks over two lines on a phone ("₹95,000
+ * of it / overdue"), and only the words' own background follows them across
+ * the break. A strip that slides would cover the gap between the lines.
+ */
 .hl {
   position: relative;
   color: inherit;
@@ -14,13 +21,7 @@
 
 /* Draws left to right once the title has landed. */
 .draw {
-  animation: swipe var(--dur-slow) var(--ease-settle) var(--dur-slow) backwards;
-}
-
-@keyframes swipe {
-  from {
-    background-size: 0% 100%;
-  }
+  animation: var(--anim-swipe) var(--dur-slow) var(--ease-settle) var(--dur-slow) backwards;
 }
 
 .erased {
@@ -42,13 +43,7 @@
 }
 
 .draw.dot::before {
-  animation: dotIn var(--dur-quick) var(--ease-settle) var(--dur-slow) backwards;
-}
-
-@keyframes dotIn {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle) var(--dur-slow) backwards;
 }
 
 .erased.dot::before {

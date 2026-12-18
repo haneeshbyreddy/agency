@@ -53,6 +53,7 @@
 
 /* Centred on the box's height, 16px in from its end. */
 .clear {
+  composes: press from "../../styles/press.module.css";
   position: absolute;
   right: 16px;
   top: 0;
@@ -71,8 +72,7 @@
   cursor: pointer;
   transition:
     background-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle),
-    transform var(--dur-instant) var(--ease-settle);
+    color var(--dur-instant) var(--ease-settle);
 }
 
 .clear:hover {
@@ -82,7 +82,6 @@
 
 .clear:active {
   background: var(--line);
-  transform: translateY(1px);
 }
 
 /* ── Filters ──────────────────────────────────────────── */
@@ -134,47 +133,9 @@
   border-top: 1px solid var(--line-faint);
 }
 
-/*
- * Rows rise 10px into place, one --stagger-row apart, the first 10 only, once per tab
- * visit (Motion board). FileRow draws its own <li>, so the rise is set here.
- */
-.rises > li {
-  animation: rise var(--dur-slow) var(--ease-settle) backwards;
-  animation-delay: calc(var(--stagger-row) * var(--i, 0));
-}
-
-.rises > li:nth-child(2) { --i: 1; }
-.rises > li:nth-child(3) { --i: 2; }
-.rises > li:nth-child(4) { --i: 3; }
-.rises > li:nth-child(5) { --i: 4; }
-.rises > li:nth-child(6) { --i: 5; }
-.rises > li:nth-child(7) { --i: 6; }
-.rises > li:nth-child(8) { --i: 7; }
-.rises > li:nth-child(9) { --i: 8; }
-.rises > li:nth-child(n + 10) { --i: 9; }
-
-/* Seen in this tab already: the rows are simply in place. */
-:global(html[data-seen-files]) .rises > li {
-  animation: none;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 /* The next 50, asked for: they arrive as one block. */
 .added {
-  animation: arrive var(--dur-base) var(--ease-settle);
-}
-
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+  animation: var(--anim-drop-in) var(--dur-base) var(--ease-settle);
 }
 
 .moreRow {

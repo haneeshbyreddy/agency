@@ -10,15 +10,9 @@
 
 /* New words fade in (quick); the first ones are simply there. */
 .arrived {
-  animation: wordsIn var(--dur-quick) var(--ease-settle);
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 .held {
   visibility: hidden;
-}
-
-@keyframes wordsIn {
-  from {
-    opacity: 0;
-  }
 }

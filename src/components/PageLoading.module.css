@@ -1,13 +1,7 @@
 /* Shown a beat after the page was asked for (a timer in PageLoading), so a page that arrives quickly never flashes this. Then it fades in. */
 .loading {
   padding-top: 64px;
-  animation: appear var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 .title {

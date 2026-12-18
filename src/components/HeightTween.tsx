@@ -12,6 +12,9 @@ import styles from "./HeightTween.module.css";
  * whatever changed it in between (an error line). Nothing moves on the first
  * render, and with Reduce Motion the new height is simply there.
  */
+/** Its height as laid out, not as drawn: inside a tilted card the box on screen is a little taller. */
+const heightOf = (el: HTMLElement) => parseFloat(getComputedStyle(el).height);
+
 export function HeightTween({ value, className, children }: { value: string; className?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const height = useRef<number | null>(null);
@@ -20,7 +23,7 @@ export function HeightTween({ value, className, children }: { value: string; cla
   useLayoutEffect(() => {
     const el = ref.current!;
     const measure = () => {
-      height.current = el.getBoundingClientRect().height;
+      height.current = heightOf(el);
     };
     measure();
     // Resize notes arrive after a commit is drawn, so during the commit that
@@ -35,7 +38,7 @@ export function HeightTween({ value, className, children }: { value: string; cla
     const from = height.current;
     running.current?.cancel();
     if (!el || from === null || prefersReducedMotion()) return;
-    const to = el.getBoundingClientRect().height;
+    const to = heightOf(el);
     if (Math.abs(to - from) < 1) return;
     el.classList.add(styles.tweening);
     const tween = el.animate([{ height: `${from}px` }, { height: `${to}px` }], {

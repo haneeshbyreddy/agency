@@ -1,13 +1,7 @@
 /* Still shapes where Me will be. Shown a beat late (a timer in MeLoading), then it fades in, and nothing moves after. */
 .loading {
   padding-top: 40px;
-  animation: appear var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* The bubble and the headline, as on a nav page's PageLoading. */

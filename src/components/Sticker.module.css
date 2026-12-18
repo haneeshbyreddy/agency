@@ -1,16 +1,8 @@
-/* Drawn objects at the edges. They land once and never loop. */
+/* Drawn objects at the edges. Each lands once as its page opens (drops 8px and turns into its tilt) and never loops. */
 .sticker {
   display: block;
   pointer-events: none;
   user-select: none;
   transform: rotate(var(--tilt, 0deg));
-  animation: land var(--dur-sticker) var(--ease-settle) var(--dur-quick) backwards;
-}
-
-/* Drops 8px and turns into its tilt, once. */
-@keyframes land {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) - 18deg));
-  }
+  animation: var(--anim-land) var(--dur-sticker) var(--ease-settle) var(--dur-quick) backwards;
 }

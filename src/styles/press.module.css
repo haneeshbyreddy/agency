@@ -1,0 +1,53 @@
+/*
+ * Press and lift, one way everywhere (CLAUDE.md §3, Motion board: "hover and
+ * press"). Compose one into anything you can press instead of writing it again:
+ *
+ *   .pill {
+ *     composes: press from "../styles/press.module.css";
+ *   }
+ *
+ * Both move with `translate`, not `transform`, so a tilted thing keeps its
+ * tilt and a FLIP slide (useFlip) still runs on top. Text links don't sink:
+ * they darken while pressed (globals.css, and LinkButton's look).
+ */
+
+/*
+ * Buttons, pills, tabs, cards you pick, a drawer, a day in the grid: pressing
+ * pushes it into the paper by a pixel, at once. Something that can't be
+ * pressed yet doesn't. With Reduce Motion it still sinks: being pressed is a
+ * state, not a movement.
+ */
+.press:active:not(:disabled, [aria-disabled="true"], :has(:disabled)) {
+  translate: 0 1px;
+}
+
+/*
+ * Something you pick up (a job chip, a client's card): pointing at it lifts it
+ * 2px with its shadow (quick, settle); pressing settles it to 1px at once, as
+ * the page opens. With Reduce Motion it doesn't lift: the shadow, and the
+ * darker step each card gives its press, still show.
+ */
+.lift {
+  transition:
+    translate var(--dur-quick) var(--ease-settle),
+    box-shadow var(--dur-quick) var(--ease-settle);
+}
+
+.lift:hover,
+.lift:focus-visible {
+  translate: 0 -2px;
+  box-shadow: var(--shadow-lifted);
+}
+
+.lift:active {
+  translate: 0 -1px;
+  transition-duration: var(--dur-instant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover,
+  .lift:focus-visible,
+  .lift:active {
+    translate: none;
+  }
+}

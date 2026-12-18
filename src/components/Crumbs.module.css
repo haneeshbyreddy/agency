@@ -19,12 +19,9 @@
   transition: color var(--dur-instant) var(--ease-settle), text-decoration-color var(--dur-instant) var(--ease-settle);
 }
 
+/* A step softer while pointed at, full ink while pressed (globals.css). */
 .crumbs a:hover {
   text-decoration-color: currentColor;
-}
-
-.crumbs a:active {
-  color: var(--ink);
 }
 
 .back {

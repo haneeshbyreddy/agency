@@ -5,6 +5,7 @@ import { markIn, type MarkInResult } from "@/app/(app)/actions";
 import { Bubble } from "@/components/Bubble";
 import { Button, LinkButton } from "@/components/Button";
 import { FormError } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { Highlight } from "@/components/Highlight";
 import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import type { MyLeave, YouToday } from "@/lib/home";
@@ -38,6 +39,8 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   const leaveOpener = useRef<HTMLButtonElement>(null);
   const leaveFormId = useId();
   const [linesAtLoad] = useState(() => new Set(leave.lines.map((line) => `${line.id}:${line.status}`)));
+  // Already in when Home opened: "In at 9:42" is simply there. Only marking in while you look drops it in.
+  const [inAtLoad] = useState(you.status === "in");
   const closeLeave = () => {
     setAsking(false);
     requestAnimationFrame(() => leaveOpener.current?.focus());
@@ -80,65 +83,68 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
 
   return (
     <>
-      <section className={pageHeadStyles.row} aria-label="Today">
-        <PageHead
-          name="Today"
-          tag={todayLabel}
-          // The star (today) lands beside the date.
-          sticker="star"
-          live
-          headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
-        >
-          {onLeave ? (
-            "You're on leave today."
-          ) : toMark ? (
-            <>
-              You haven&apos;t{" "}
-              <Highlight dot draw erased={phase !== "ask"}>
-                marked in
-              </Highlight>{" "}
-              yet.
-            </>
-          ) : (
-            `You marked in at ${markedAt}.`
-          )}
-        </PageHead>
+      {/* New words can take another line (on a phone): the page under them eases to its place rather than jumping. */}
+      <HeightTween value={onLeave ? "leave" : toMark ? "ask" : "in"}>
+        <section className={pageHeadStyles.row} aria-label="Today">
+          <PageHead
+            name="Today"
+            tag={todayLabel}
+            // The star (today) lands beside the date.
+            sticker="star"
+            live
+            headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
+          >
+            {onLeave ? (
+              "You're on leave today."
+            ) : toMark ? (
+              <>
+                You haven&apos;t{" "}
+                <Highlight dot draw erased={phase !== "ask"}>
+                  marked in
+                </Highlight>{" "}
+                yet.
+              </>
+            ) : (
+              `You marked in at ${markedAt}.`
+            )}
+          </PageHead>
 
-        <div className={pageHeadStyles.side}>
-          {onLeave ? (
-            <Bubble size="small">On leave today</Bubble>
-          ) : toMark ? (
-            <Button variant="primary" size="large" onClick={onMarkIn} disabled={phase !== "ask"} aria-busy={phase !== "ask"}>
-              Mark in
-            </Button>
-          ) : (
-            <Bubble size="small" className={styles.status}>
-              In at {markedAt}
-            </Bubble>
-          )}
-          <FormError>{error}</FormError>
-          <span className={pageHeadStyles.note}>{meta}</span>
-          {leave.lines.length > 0 && (
-            <ul className={styles.leaveLines} aria-label="Your leave" aria-live="polite">
-              {leave.lines.map((line) => {
-                const key = `${line.id}:${line.status}`;
-                // A request you just sent, or an answer that came while Home was open, fades in. Never on load.
-                return (
-                  <li key={key} className={linesAtLoad.has(key) ? undefined : styles.lineIn}>
-                    {line.words}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {leave.canAsk && (
-            <LinkButton ref={leaveOpener} aria-expanded={asking} aria-controls={leaveFormId} onClick={() => (asking ? closeLeave() : setAsking(true))}>
-              Ask for leave
-            </LinkButton>
-          )}
-        </div>
-      </section>
-      {asking && <AskLeaveForm id={leaveFormId} today={leave.today} ownerName={ownerName} onClose={closeLeave} />}
+          <div className={pageHeadStyles.side}>
+            {onLeave ? (
+              <Bubble size="small">On leave today</Bubble>
+            ) : toMark ? (
+              <Button variant="primary" size="large" onClick={onMarkIn} disabled={phase !== "ask"} aria-busy={phase !== "ask"}>
+                Mark in
+              </Button>
+            ) : (
+              <Bubble size="small" className={inAtLoad ? undefined : styles.status}>
+                In at {markedAt}
+              </Bubble>
+            )}
+            <FormError>{error}</FormError>
+            <span className={pageHeadStyles.note}>{meta}</span>
+            {leave.lines.length > 0 && (
+              <ul className={styles.leaveLines} aria-label="Your leave" aria-live="polite">
+                {leave.lines.map((line) => {
+                  const key = `${line.id}:${line.status}`;
+                  // A request you just sent, or an answer that came while Home was open, fades in. Never on load.
+                  return (
+                    <li key={key} className={linesAtLoad.has(key) ? undefined : styles.lineIn}>
+                      {line.words}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {leave.canAsk && (
+              <LinkButton ref={leaveOpener} aria-expanded={asking} aria-controls={leaveFormId} onClick={() => (asking ? closeLeave() : setAsking(true))}>
+                Ask for leave
+              </LinkButton>
+            )}
+          </div>
+        </section>
+      </HeightTween>
+      <HeightTween value={asking ? "asking" : "shut"}>{asking && <AskLeaveForm id={leaveFormId} today={leave.today} ownerName={ownerName} onClose={closeLeave} />}</HeightTween>
     </>
   );
 }

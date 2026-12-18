@@ -1,4 +1,5 @@
 @import "../styles/tokens.css";
+@import "../styles/motion.css";
 
 *,
 *::before,
@@ -23,12 +24,21 @@ body {
   background-size: var(--grid-size) var(--grid-size);
 }
 
+/*
+ * A text link goes a step softer while pointed at and back to full ink while
+ * pressed: it darkens as it is pressed, the way the black button does (Motion
+ * board). Links drawn as buttons, pills or cards set their own colours.
+ */
 a {
   color: var(--ink);
 }
 
 a:hover {
   color: var(--text-soft);
+}
+
+a:active {
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -65,8 +75,14 @@ p {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     animation: none !important;
+    transition: none !important;
+  }
+
+  /* A drawer's opening part. Its own rule: a browser that doesn't know this part would drop the whole rule above. */
+  ::details-content {
     transition: none !important;
   }
 }

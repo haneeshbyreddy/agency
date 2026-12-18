@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { recordPayment } from "@/app/(app)/jobs/[id]/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { useJobForm } from "@/components/job/useJobForm";
 import type { PaymentChoice } from "@/lib/client";
@@ -57,7 +58,8 @@ export function PaymentRecorder({ cards, choices, today }: Props) {
           )}
         </div>
       </div>
-      {open && <PaymentForm choices={choices} today={today} onClose={close} />}
+      {/* What's below makes room as the form opens in place, rather than jumping. */}
+      <HeightTween value={open ? "open" : "shut"}>{open && <PaymentForm choices={choices} today={today} onClose={close} />}</HeightTween>
     </>
   );
 }

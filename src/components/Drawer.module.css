@@ -10,6 +10,11 @@
  * fills faintly on hover and a step more on press, at once (Motion board:
  * colour on press is instant). Open, only its top line does.
  */
+
+/* Pressing its line sinks the whole drawer a pixel, as press.module.css sinks a button: the line alone would slip inside its dashed edge. */
+.drawer:has(> .summary:active) {
+  translate: 0 1px;
+}
 .summary {
   display: flex;
   flex-wrap: wrap;

@@ -4,6 +4,7 @@ import type { KeyboardEvent } from "react";
 import { saveClientDetails } from "@/app/(app)/clients/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { PageTitle } from "@/components/PageTitle";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { NewJobForm } from "@/components/home/NewJob";
@@ -52,12 +53,15 @@ export function ClientHero({ client, newJob, isOwner }: Props) {
         </div>
       </section>
 
-      {forms.open === "newJob" && (
-        <div className={styles.formSlot}>
-          <NewJobForm id={FORM_ID.newJob} choices={newJob} isOwner={isOwner} onClose={forms.close} fixedClient={{ id: client.id, name: client.name }} />
-        </div>
-      )}
-      {editing && <DetailsForm client={client} onClose={forms.close} />}
+      {/* What's below makes room as a form opens under the title, rather than jumping. */}
+      <HeightTween value={forms.open ?? "shut"}>
+        {forms.open === "newJob" && (
+          <div className={styles.formSlot}>
+            <NewJobForm id={FORM_ID.newJob} choices={newJob} isOwner={isOwner} onClose={forms.close} fixedClient={{ id: client.id, name: client.name }} />
+          </div>
+        )}
+        {editing && <DetailsForm client={client} onClose={forms.close} />}
+      </HeightTween>
     </>
   );
 }

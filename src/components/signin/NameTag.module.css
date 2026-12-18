@@ -112,28 +112,26 @@
  * are simply there (globals.css).
  */
 .arriving {
-  animation: tagDrop var(--dur-slow) var(--ease-settle) backwards;
+  animation: var(--anim-tag-drop) var(--dur-slow) var(--ease-settle) backwards;
 }
 
+/*
+ * The name is written by a strip of the tag's own paper over it, which slides
+ * away towards the name's end. Its edges reach past the letters, so nothing
+ * shows early; at rest it has no width, so the name is there without it.
+ */
 .arriving .name {
-  animation: write var(--dur-slow) var(--ease-settle) var(--dur-slow) backwards;
+  position: relative;
 }
 
-@keyframes tagDrop {
-  from {
-    opacity: 0;
-    transform: translateY(-36px) rotate(-16deg);
-  }
-}
-
-/* The edges reach past the letters, so nothing is cut off while it writes. */
-@keyframes write {
-  from {
-    clip-path: inset(-20% 100% -20% -10%);
-  }
-  to {
-    clip-path: inset(-20% -10% -20% -10%);
-  }
+.arriving .name::after {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  background: var(--paper);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: var(--anim-uncover) var(--dur-slow) var(--ease-settle) var(--dur-slow) backwards;
 }
 
 /* On a phone the tag sits under the words, smaller, so the words stay first. */

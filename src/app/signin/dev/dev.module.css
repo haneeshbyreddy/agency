@@ -19,7 +19,9 @@
   gap: 12px;
 }
 
+/* Picked up like a job chip (press.module.css). */
 .person {
+  composes: lift from "../../../styles/press.module.css";
   width: 100%;
   display: flex;
   align-items: center;
@@ -31,15 +33,10 @@
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition:
-    transform var(--dur-quick) var(--ease-settle),
-    box-shadow var(--dur-quick) var(--ease-settle);
 }
 
-.person:hover,
-.person:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lifted);
+.person:active {
+  background: var(--line-faint);
 }
 
 .names {

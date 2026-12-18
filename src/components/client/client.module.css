@@ -88,13 +88,7 @@
 
 /* The words that replace a cleared ask fade in once the pink has gone. */
 .settledIn {
-  animation: settledIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes settledIn {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* ── Jobs ─────────────────────────────────────────────── */

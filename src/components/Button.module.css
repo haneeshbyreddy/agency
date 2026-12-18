@@ -1,4 +1,5 @@
 .button {
+  composes: press from "../styles/press.module.css";
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -17,18 +18,12 @@
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  /* Colour on press and hover is instant (Motion board). */
+  /* Colour on press and hover is instant (Motion board). Pressing sinks it a pixel (press.module.css). */
   transition:
     background-color var(--dur-instant) var(--ease-settle),
     border-color var(--dur-instant) var(--ease-settle),
     color var(--dur-instant) var(--ease-settle),
-    opacity var(--dur-instant) var(--ease-settle),
-    transform var(--dur-instant) var(--ease-settle);
-}
-
-/* Pressing pushes it down into the paper by a pixel: you felt it go. */
-.button:active:not(:disabled) {
-  transform: translateY(1px);
+    opacity var(--dur-instant) var(--ease-settle);
 }
 
 /* Black is the only button colour. Hover lifts it to the soft ink; press brings it back. */
@@ -45,6 +40,7 @@
 
 .primary:active:not(:disabled) {
   background: var(--ink);
+  color: var(--paper);
 }
 
 .secondary:hover,
@@ -91,6 +87,12 @@
   background: var(--text-soft);
 }
 
+/* Pressed again, it goes back to the ink, as the black button does. */
+.button[aria-pressed="true"]:active {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
 .link {
   padding: 0;
   border: 0;
@@ -105,13 +107,15 @@
   transition: text-decoration-color var(--dur-instant) var(--ease-settle), color var(--dur-instant) var(--ease-settle);
 }
 
+/* A text action doesn't sink: like every text link, it goes a step softer while pointed at and darkens to full ink while pressed (globals.css). */
 .link:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
+  color: var(--text-soft);
+  text-decoration-color: currentColor;
 }
 
 .link:active {
-  color: var(--text-soft);
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 /*

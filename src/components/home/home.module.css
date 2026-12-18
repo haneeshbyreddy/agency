@@ -71,18 +71,12 @@
 
 /* What went wrong fades in under the buttons, quickly (Motion board: words fading). */
 .formError {
-  animation: wordsIn var(--dur-quick) var(--ease-settle);
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* Nothing wrong: no box, so the form keeps its height. */
 .formError:empty {
   display: none;
-}
-
-@keyframes wordsIn {
-  from {
-    opacity: 0;
-  }
 }
 
 .legend {
@@ -147,15 +141,10 @@
   text-decoration-color: var(--ink);
 }
 
+/* Like any text link: a step softer, underlined, while pointed at; full ink while pressed (globals.css). */
 .noteLink:hover {
-  color: var(--ink);
   text-decoration: underline;
-}
-
-/* Pressed: the words go a step softer, at once. */
-.noteLink:active {
-  color: var(--text-soft);
-  text-decoration-color: var(--text-soft);
+  text-decoration-color: currentColor;
 }
 
 /* A note whose ask was answered: after the pink erases, its words fade to the new ones. */

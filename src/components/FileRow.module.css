@@ -31,16 +31,11 @@
   transition: color var(--dur-instant) var(--ease-settle);
 }
 
+/* Like any text link: a step softer, underlined, while pointed at; full ink while pressed (globals.css). */
 a.name:hover {
-  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-}
-
-a.name:active {
-  color: var(--text-soft);
   text-decoration-color: currentColor;
+  text-underline-offset: 3px;
 }
 
 .opens {
@@ -89,11 +84,7 @@ a.name:active {
     text-decoration-color var(--dur-instant) var(--ease-settle);
 }
 
+/* Already soft: pointing at it darkens the underline; pressing takes it to full ink (globals.css). */
 .metaLink:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
-.metaLink:active {
-  color: var(--text-soft);
+  text-decoration-color: currentColor;
 }

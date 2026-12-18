@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HeightTween } from "@/components/HeightTween";
 import { Highlight } from "@/components/Highlight";
 import { durationToken, prefersReducedMotion } from "@/lib/motion";
 import styles from "./client.module.css";
@@ -36,16 +37,20 @@ export function OverdueNote({ overdue, settled }: { overdue: Overdue; settled: s
   }, [erasing]);
 
   const ask = erasing ?? overdue;
-  if (ask) {
-    // Same elements while it erases, so the swipe's width transitions to nothing.
-    return (
-      <>
-        <Highlight draw erased={!!erasing}>
-          {ask.amount} overdue
-        </Highlight>{" "}
-        on {ask.on}
-      </>
-    );
-  }
-  return <span className={cleared ? styles.settledIn : undefined}>{settled}</span>;
+  // The quiet words are often a line shorter than the ask: the card eases to its new height rather than the page under it jumping.
+  return (
+    <HeightTween value={ask ? "ask" : "settled"}>
+      {ask ? (
+        // Same elements while it erases, so the swipe's width transitions to nothing.
+        <>
+          <Highlight draw erased={!!erasing}>
+            {ask.amount} overdue
+          </Highlight>{" "}
+          on {ask.on}
+        </>
+      ) : (
+        <span className={cleared ? styles.settledIn : undefined}>{settled}</span>
+      )}
+    </HeightTween>
+  );
 }

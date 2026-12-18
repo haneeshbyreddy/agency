@@ -8,7 +8,9 @@
   gap: 12px;
 }
 
+/* A card you pick: its edge goes ink on hover, and pressing sinks it a pixel (press.module.css). */
 .choice {
+  composes: press from "../../styles/press.module.css";
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -70,7 +72,9 @@
   gap: 8px;
 }
 
+/* The pill sinks a pixel while pressed (press.module.css); one that can't be chosen yet doesn't. */
 .segment {
+  composes: press from "../../styles/press.module.css";
   position: relative;
   display: inline-flex;
 }
@@ -100,8 +104,7 @@
   transition:
     background-color var(--dur-instant) var(--ease-settle),
     border-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle),
-    transform var(--dur-instant) var(--ease-settle);
+    color var(--dur-instant) var(--ease-settle);
 }
 
 .segment:hover .segmentFace {
@@ -110,7 +113,7 @@
 }
 
 .segment:active .segmentFace {
-  transform: translateY(1px);
+  background: var(--line);
 }
 
 .segmentInput:checked + .segmentFace {
@@ -153,7 +156,7 @@
 }
 
 .sheet[open] {
-  animation: sheetIn var(--dur-base) var(--ease-settle);
+  animation: var(--anim-rise) var(--dur-base) var(--ease-settle);
 }
 
 .sheet::backdrop {
@@ -161,7 +164,7 @@
 }
 
 .sheet[open]::backdrop {
-  animation: fadeIn var(--dur-base) var(--ease-settle);
+  animation: var(--anim-fade-in) var(--dur-base) var(--ease-settle);
 }
 
 .sheetBody {
@@ -195,19 +198,6 @@
   color: var(--text-soft);
 }
 
-@keyframes sheetIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-}
-
 /* ── Saving ──────────────────────────────────────────── */
 
 .saveColumn {
@@ -227,7 +217,7 @@
 
 .saved {
   transform: rotate(-2deg);
-  animation: fadeIn var(--dur-quick) var(--ease-settle);
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* ── Someone else changed it ─────────────────────────── */

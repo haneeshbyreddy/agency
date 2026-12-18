@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState, ty
 import { createClient } from "@/app/(app)/clients/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { pageHeadStyles } from "@/components/PageHead";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { CONTACT_MAX, KIND_MAX } from "@/lib/clients";
@@ -54,7 +55,8 @@ export function NewClient({ title, hint, existing }: Props) {
           {hint && <span className={pageHeadStyles.note}>{hint}</span>}
         </div>
       </section>
-      {open && <NewClientForm id={formId} existing={existing} onClose={close} />}
+      {/* The cards make room as the form opens in place, rather than jumping. */}
+      <HeightTween value={open ? "open" : "shut"}>{open && <NewClientForm id={formId} existing={existing} onClose={close} />}</HeightTween>
     </>
   );
 }

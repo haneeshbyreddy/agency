@@ -259,3 +259,29 @@ One pass over every screen for hierarchy, rhythm, type, measure and alignment, a
 | The sheet's title and Invite's "Neha is on the list." | One style, `sheetStyles` from the form pieces | They were copies of each other. |
 | The space around "← People" and the crumbs | The line keeps it: 24px above and below (20px on a phone), on Job, a client, a person and Invite | Invite and a person each set their own, and the crumbs sat 4px nearer the header than "← People". |
 | Notes under a panel (Office's grid note, People's footnote) | Start at the panel's edge, 12px under it | People's was inset by 4px. |
+
+## Polish, depth and motion (19 December 2026)
+
+One pass over what lifts, what presses and what moves, on every screen, with motion on and with Reduce Motion. Nothing new is shown; the calls:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| Where keyframes live | Once, in `src/styles/motion.css`, named through `--anim-*` (`animation: var(--anim-rise) …`) | Twenty-two modules each kept their own copy of rise, fade and drop (31 keyframes). A keyframe name written in a CSS module is renamed per file, so the shared ones are reached through a variable. |
+| How a press looks | One rule, `press.module.css`: anything pressable sinks 1px while pressed (`translate`, so it never fights a tilt or a slide), and a disabled one doesn't. Chips, client cards and the development picker's people `lift` instead: 2px with the shadow on hover, 1px on press | Buttons, nav pills, tabs, sort pills, Segmented, ChoiceCards, the avatar, Files' clear and the grid's days each wrote their own press, and some forgot it. |
+| Press with Reduce Motion | The 1px sink stays; a chip's lift goes, its shadow stays | A press is a state the hand feels, not a journey; a lift is a movement. |
+| Text links (TextLink, LinkButton, a file's name, crumbs, People's names) | Soften to text-soft while pointed at, back to ink while pressed | §3's "links darken while pressed" needs somewhere lighter to start from. |
+| A client card and the development picker, pressed | A faint fill, as a chip's darker step | They lift like chips, so they press like them. |
+| The Parked and Closed logins drawers, pressed | The whole drawer sinks 1px, not only its summary line | The summary is the drawer's top edge; sinking it alone split the dashed box. |
+| The avatar | Points at softly (text-soft fill), presses to ink; menu items keep ink words | It had no hover at all, and link items in the menu went soft with every other link. |
+| The money bar catching up | Slides with `translateX` (base, settle), its rounded end kept | It eased its width. |
+| The welcome moment's name writing in | A strip of the tag's own paper slides away off the name (scaleX), after the tag lands | It was a clip-path. Same look, transform only. |
+| The highlighter | Stays a background swipe | On a phone "₹95,000 of it overdue" and "waiting for your answer" break over two lines; only a background follows words onto the next line. |
+| Titles and the sheet | Rise 10px, as rows do | The title rose 12px, the sheet 8px, rows 10px: one distance reads as one family. |
+| "In at 9:42" on Home | Drops in only when you mark in while looking; already in, it is simply there | It dropped in on every visit, so page load moved more than the opening. |
+| People's rows | Rise once per tab visit, like every other list | They rose on every return. |
+| Files' rows | Use RiseOnce, like every other list | Files kept its own copy of the rise. |
+| What eases its height | Also the in-place forms on Home (New job, Ask for leave), Clients (New client) and a client (Record payment, Edit details, New job), Office's leave panel and Agency's holidays, the Home and Office headlines when their sentence changes, a client's balance note when the overdue clears | Each made the page under it jump: Office's headline went from two lines to one and everything below leapt 74px. |
+| HeightTween's clipping | Clips only top and bottom while it eases, and measures the laid-out height | A table reaching into the panel's padding lost its sides for a moment; inside a tilted card the drawn box is taller than the laid-out one. |
+| Reduce Motion | Also stills the sheet's backdrop and the drawers' opening part | Both sat outside `*`, so the drawers still eased open. |
+| Closing the sheet and the avatar menu | Instant | Closing needs no ceremony; what's under it is already there. |
+| A sticker when a job is Done | None | The Done pill's pop is the reward; a sixth kind of sticker would wear out the five. |

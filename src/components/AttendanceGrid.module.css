@@ -109,8 +109,7 @@
     background-color var(--dur-base) var(--ease-settle),
     border-color var(--dur-base) var(--ease-settle),
     color var(--dur-base) var(--ease-settle),
-    outline-color var(--dur-instant) var(--ease-settle),
-    transform var(--dur-instant) var(--ease-settle);
+    outline-color var(--dur-instant) var(--ease-settle);
 }
 
 .in {
@@ -151,34 +150,24 @@
   outline-offset: 1px;
 }
 
-/* A day you can correct. */
-button.cell {
+/* A day you can correct: pointing at it rings it; pressing pushes it into the paper by a pixel (press.module.css). */
+.pick {
+  composes: press from "../styles/press.module.css";
   cursor: pointer;
 }
 
-button.cell:hover {
+.pick:hover {
   outline: 2px solid var(--text-soft);
   outline-offset: 1px;
 }
 
-button.cell.today:hover {
+.pick.today:hover {
   outline-color: var(--ink);
 }
 
-/* Pressing pushes it into the paper by a pixel. */
-button.cell:active {
-  transform: translateY(1px);
-}
-
 /* Its menu is open. */
-button.cell.picked,
-button.cell.picked:hover {
+.pick.picked,
+.pick.picked:hover {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  button.cell:active {
-    transform: none;
-  }
 }

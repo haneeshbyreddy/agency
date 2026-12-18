@@ -4,6 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import { createJob } from "@/app/(app)/jobs/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { useJobForm } from "@/components/job/useJobForm";
 import type { NewJobChoices } from "@/lib/home";
@@ -44,7 +45,8 @@ export function NewJob({ title, legend, choices, isOwner }: Props) {
           </Button>
         </div>
       </div>
-      {open && <NewJobForm id={formId} choices={choices} isOwner={isOwner} onClose={close} />}
+      {/* The rows make room as the form opens in place (and close up after), rather than jumping. */}
+      <HeightTween value={open ? "open" : "shut"}>{open && <NewJobForm id={formId} choices={choices} isOwner={isOwner} onClose={close} />}</HeightTween>
     </>
   );
 }

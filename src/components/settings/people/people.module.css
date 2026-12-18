@@ -16,10 +16,6 @@
   text-decoration: none;
 }
 
-.who:hover {
-  color: var(--ink);
-}
-
 .whoText {
   display: flex;
   flex-direction: column;
@@ -36,12 +32,9 @@
   transition: text-decoration-color var(--dur-instant) var(--ease-settle);
 }
 
+/* Like any text link: a step softer, underlined, while pointed at; full ink while pressed (globals.css). */
 .who:hover .name {
-  text-decoration-color: var(--control-line);
-}
-
-.who:active .name {
-  color: var(--text-soft);
+  text-decoration-color: currentColor;
 }
 
 .under {
@@ -117,7 +110,7 @@
 
 .loading {
   padding-top: 40px;
-  animation: appear var(--dur-quick) var(--ease-settle);
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 .loadTag {
@@ -180,12 +173,6 @@
   margin-left: auto;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
 /* ── Invite ───────────────────────────────────────────────── */
 
 .inviteGrid {
@@ -219,7 +206,7 @@
 /* ── After adding: the note to share ──────────────────────── */
 
 .added {
-  animation: arrive var(--dur-base) var(--ease-settle) backwards;
+  animation: var(--anim-rise) var(--dur-base) var(--ease-settle) backwards;
 }
 
 /* The note itself: a well in the page's tone, so it reads as the thing to copy. */
@@ -241,13 +228,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-@keyframes arrive {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
 }
 
 @media (max-width: 640px) {

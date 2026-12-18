@@ -197,7 +197,6 @@
   margin-top: 16px;
 }
 
-
 .clientLink {
   white-space: nowrap;
 }
@@ -333,14 +332,7 @@
 }
 
 .menu:popover-open {
-  animation: menuIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes menuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
+  animation: var(--anim-drop-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* The title, the hint and each choice's words start 12px in, one edge. */

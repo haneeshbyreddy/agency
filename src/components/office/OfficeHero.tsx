@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/Button";
+import { HeightTween } from "@/components/HeightTween";
 import { Highlight } from "@/components/Highlight";
 import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import { plural } from "@/lib/dates";
@@ -88,17 +89,20 @@ export function OfficeHero({ tag, needs, monthName, payNote }: Props) {
   }, [wanted, showing]);
 
   return (
-    <section className={pageHeadStyles.row} aria-label="Office">
-      <PageHead name="Office" tag={tag} live headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}>
-        <Sentence needs={shown} erased={phase !== "still"} />
-      </PageHead>
+    // The new sentence can be a line shorter or longer: the page under it eases to its place rather than jumping.
+    <HeightTween value={showing}>
+      <section className={pageHeadStyles.row} aria-label="Office">
+        <PageHead name="Office" tag={tag} live headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}>
+          <Sentence needs={shown} erased={phase !== "still"} />
+        </PageHead>
 
-      <div className={pageHeadStyles.side}>
-        <ButtonLink href="#payrun" variant="primary" size="large">
-          Open {monthName} pay
-        </ButtonLink>
-        <span className={`${pageHeadStyles.note} ${styles.heroNote}`}>{payNote}</span>
-      </div>
-    </section>
+        <div className={pageHeadStyles.side}>
+          <ButtonLink href="#payrun" variant="primary" size="large">
+            Open {monthName} pay
+          </ButtonLink>
+          <span className={`${pageHeadStyles.note} ${styles.heroNote}`}>{payNote}</span>
+        </div>
+      </section>
+    </HeightTween>
   );
 }

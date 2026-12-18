@@ -3,7 +3,7 @@
   display: flow-root;
 }
 
-/* Only while the height moves: what is outside the moving edge is hidden. */
+/* Only while the height moves: what is below the moving edge is hidden. Only that edge: a table reaching into the panel's padding, or a focus ring, still shows at the sides. */
 .tweening {
-  overflow: clip;
+  overflow: visible clip;
 }

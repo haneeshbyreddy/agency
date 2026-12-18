@@ -15,11 +15,5 @@
 
 /* Opening the fold: the earlier lines fade in where the link was (drawer, quick). */
 .fold[open] > :not(summary) {
-  animation: foldIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes foldIn {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }

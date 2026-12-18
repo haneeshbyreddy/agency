@@ -45,12 +45,5 @@
 /* The welcome moment: Open Home rises once the name is written, in case Home is slow to open itself. */
 .later {
   margin-top: 32px;
-  animation: rise var(--dur-base) var(--ease-settle) calc(var(--dur-slow) * 2) backwards;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+  animation: var(--anim-rise) var(--dur-base) var(--ease-settle) calc(var(--dur-slow) * 2) backwards;
 }

@@ -7,15 +7,9 @@
   opacity: 0;
 }
 
+/* "In at 9:42", once you've marked in while Home is open: it drops onto the row like a page's tag. */
 .status {
-  animation: statusIn var(--dur-base) var(--ease-settle) backwards;
-}
-
-@keyframes statusIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) rotate(-12deg);
-  }
+  animation: var(--anim-tag-in) var(--dur-base) var(--ease-settle) backwards;
 }
 
 /* The viewer's own leave, quietly, under Mark in: asked, approved, or not. */
@@ -34,13 +28,7 @@
 
 /* A line that wasn't there when Home loaded: the words fade in (Motion board: quick). */
 .lineIn {
-  animation: lineIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes lineIn {
-  from {
-    opacity: 0;
-  }
+  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
 }
 
 /* The Ask for leave form, opened in place under the title. */

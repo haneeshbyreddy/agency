@@ -5,8 +5,7 @@ import { Button, LinkButton } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { FileRow, MetaLink } from "@/components/FileRow";
 import { panelClass } from "@/components/Panel";
-import { RiseOnce } from "@/components/RiseOnce";
-import { seenAttr } from "@/components/Seen";
+import { RiseOnce, riseClass, riseStyle } from "@/components/RiseOnce";
 import { moreToShow, PAGE_SIZE, type FoundFile } from "@/lib/fileSearch";
 import { KIND_LABEL } from "@/lib/files";
 import { Matched } from "./Matched";
@@ -52,12 +51,12 @@ export function FileResults({ found, words, limit, onMore, onClear }: Props) {
   const blocks: FoundFile[][] = [];
   for (let i = 0; i < shown.length; i += PAGE_SIZE) blocks.push(shown.slice(i, i + PAGE_SIZE));
 
-  const rows = (files: FoundFile[]) => files.map((f) => <Row key={f.id} file={f} words={words} />);
+  const rows = (files: FoundFile[], rise?: boolean) => files.map((f, i) => <Row key={f.id} file={f} words={words} rise={rise ? i : undefined} />);
 
   return (
-    <section aria-label="Results" className={`${panelClass} ${styles.results}`} onAnimationEnd={markSeenWhenRisen}>
-      <RiseOnce name="files" className={`${styles.list} ${styles.rises}`}>
-        {rows(blocks[0])}
+    <section aria-label="Results" className={`${panelClass} ${styles.results}`}>
+      <RiseOnce name="files" className={styles.list}>
+        {rows(blocks[0], true)}
       </RiseOnce>
       {blocks.slice(1).map((block, i) => (
         <ul key={i} ref={i === blocks.length - 2 ? newest : undefined} className={`${styles.list} ${styles.added}`}>
@@ -82,9 +81,12 @@ export function FileResults({ found, words, limit, onMore, onClear }: Props) {
   );
 }
 
-function Row({ file, words }: { file: FoundFile; words: string[] }) {
+/** One file. In the first 50, `rise` is its place in the list: the rows rise once per tab visit. */
+function Row({ file, words, rise }: { file: FoundFile; words: string[]; rise?: number }) {
   return (
     <FileRow
+      className={rise === undefined ? undefined : riseClass}
+      style={rise === undefined ? undefined : riseStyle(rise)}
       name={file.name}
       nameLabel={
         <>
@@ -108,17 +110,4 @@ function Row({ file, words }: { file: FoundFile; words: string[] }) {
       ]}
     />
   );
-}
-
-/**
- * Rows rise once per tab visit. FileRow draws its own <li>, so the rise is
- * styled from here (files.module.css) rather than with riseClass; once the
- * tenth row (or the last, if fewer) has landed, the list is marked seen for
- * this tab, the same way RiseOnce marks its own lists.
- */
-function markSeenWhenRisen(event: React.AnimationEvent<HTMLElement>) {
-  const items = event.currentTarget.querySelector(`[data-rise="files"]`)?.children;
-  if (items && items.length > 0 && event.target === items[Math.min(items.length, 10) - 1]) {
-    document.documentElement.setAttribute(seenAttr("files"), "");
-  }
 }
