@@ -1,7 +1,10 @@
 # Decisions
 
+> History. Everything below was folded into `CLAUDE.md` on 18 December 2026,
+> after Home. `CLAUDE.md` is the source of truth; change the rules there.
+
 Calls made while building, where `design/source` and `CLAUDE.md` disagreed or
-said nothing. Later screens follow these unless you change them here.
+said nothing.
 
 ## Where the design and CLAUDE.md disagree
 
