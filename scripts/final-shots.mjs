@@ -25,6 +25,12 @@ const click = (name) => async (page) => {
   await page.waitForTimeout(400);
 };
 
+/** Opens a <details> by its summary's words (a summary isn't a button to the accessibility tree). */
+const openDetails = (text) => async (page) => {
+  await page.locator("summary", { hasText: text }).first().click();
+  await page.waitForTimeout(800);
+};
+
 /** [file name, path, who, viewport, optional step before the shot] */
 const SHOTS = [
   ["01-home-owner", "/", "Ravi", LAPTOP],
@@ -33,7 +39,7 @@ const SHOTS = [
   ["01-home-staff-phone", "/", "Karthik", PHONE],
   ["01-home-new-job", "/", "Ravi", LAPTOP, click(/^New job$/)],
   ["01-home-ask-for-leave", "/", "Karthik", LAPTOP, click(/^Ask for leave$/)],
-  ["01-home-parked-open", "/", "Ravi", LAPTOP, click(/^Parked/)],
+  ["01-home-parked-open", "/", "Ravi", LAPTOP, openDetails(/^Parked/)],
 
   ["02-job-owner", "/jobs/job-store-launch-video", "Ravi", LAPTOP],
   ["02-job-staff", "/jobs/job-store-launch-video", "Karthik", LAPTOP],
