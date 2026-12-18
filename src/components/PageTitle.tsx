@@ -16,6 +16,8 @@ type PageTitleProps = {
    * left. Placed by hand per page, near the end of the title; scales with it.
    */
   tagAt: number;
+  /** Stands in for the title while it is edited in place (a job's name). Style it with `titleFieldClass`. */
+  heading?: ReactNode;
   /** One sticker. Position it with `titleOffset()` so it scales with the title. */
   sticker?: ReactNode;
   /** The one sentence under the title. May hold at most one Highlight. */
@@ -26,20 +28,23 @@ type PageTitleProps = {
   className?: string;
 };
 
-export function PageTitle({ title, long, tag, tagStage, tagAt, sticker, children, live, sentenceClassName, className }: PageTitleProps) {
+export function PageTitle({ title, long, tag, tagStage, tagAt, heading, sticker, children, live, sentenceClassName, className }: PageTitleProps) {
   return (
     <div className={[styles.wrap, long && styles.long, className].filter(Boolean).join(" ")}>
       <Bubble size="small" stage={tagStage} className={styles.tag} style={titleOffset(tagAt)}>
         {tag}
       </Bubble>
       {sticker}
-      <h1 className={styles.title}>{title}</h1>
+      {heading ?? <h1 className={styles.title}>{title}</h1>}
       <p className={[styles.sentence, sentenceClassName].filter(Boolean).join(" ")} aria-live={live ? "polite" : undefined}>
         {children}
       </p>
     </div>
   );
 }
+
+/** For a field standing in for the title: the same type, size and place. */
+export const titleFieldClass = styles.field;
 
 /** Position inside a PageTitle, in fractions of the title's font size, so it keeps its place when the title scales down. */
 export function titleOffset(left: number, top?: number): CSSProperties {

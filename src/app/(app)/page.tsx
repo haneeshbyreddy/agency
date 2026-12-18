@@ -2,6 +2,7 @@ import { OwnerOnly } from "@/components/OwnerOnly";
 import { panelClass } from "@/components/Panel";
 import { ParkedDrawer } from "@/components/ParkedDrawer";
 import { PersonRow } from "@/components/PersonRow";
+import { NewJob } from "@/components/home/NewJob";
 import { OwnerStrip } from "@/components/home/OwnerStrip";
 import { RiseOnce } from "@/components/home/RiseOnce";
 import { TodayHero } from "@/components/home/TodayHero";
@@ -28,12 +29,16 @@ export default async function HomePage() {
       <OwnerOnly viewer={viewer}>{home.owner && <OwnerStrip summary={home.owner} />}</OwnerOnly>
 
       <section className={styles.who} aria-labelledby="who-title">
-        <div className={styles.whoHead}>
-          <h2 id="who-title" className={styles.whoTitle}>
-            Who&apos;s doing what
-          </h2>
-          <WhoLegend />
-        </div>
+        <NewJob
+          title={
+            <h2 id="who-title" className={styles.whoTitle}>
+              Who&apos;s doing what
+            </h2>
+          }
+          legend={<WhoLegend />}
+          choices={home.newJob}
+          isOwner={viewer.role === "owner"}
+        />
         <RiseOnce className={`${panelClass} ${styles.rows}`}>
           {home.rows.map((person, i) => (
             <PersonRow key={person.id} person={person} index={i} />

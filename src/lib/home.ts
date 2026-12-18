@@ -2,7 +2,7 @@ import "server-only";
 import type { JobChipData } from "@/components/JobChip";
 import type { PersonRowData } from "@/components/PersonRow";
 import { db } from "./db";
-import { agencyDateOf, agencyToday, dueWords, formatClock, formatDayMonth, formatLongDay, plural } from "./dates";
+import { agencyDateOf, agencyToday, dueWords, formatClock, formatDayMonth, formatLongDay, isoDay, plural } from "./dates";
 import { balance, daysWithClient, isOverdue, revisionRound } from "./derive";
 import { STAGE_LABEL } from "./stages";
 import type { Viewer } from "./viewer";
@@ -20,6 +20,14 @@ export type OwnerSummary = {
   pendingLeave: number;
 };
 
+/** What the New job form offers: every client by name, and everyone who can lead. */
+export type NewJobChoices = {
+  clients: string[];
+  team: { id: string; name: string; title: string; isYou: boolean }[];
+  /** "2026-12-18": the earliest deadline the date picker offers. */
+  today: string;
+};
+
 export type HomeData = {
   todayLabel: string;
   you: YouToday;
@@ -27,6 +35,7 @@ export type HomeData = {
   jobsMoving: number;
   rows: PersonRowData[];
   parked: JobChipData[];
+  newJob: NewJobChoices;
   /** Only ever set for the owner. Staff never receive these numbers. */
   owner: OwnerSummary | null;
 };
@@ -36,7 +45,7 @@ const andList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction
 export async function loadHome(viewer: Viewer): Promise<HomeData> {
   const today = agencyToday();
 
-  const [people, jobs, marks, approvedLeave] = await Promise.all([
+  const [people, jobs, marks, approvedLeave, clients] = await Promise.all([
     db.person.findMany({
       where: { active: true },
       orderBy: { createdAt: "asc" },
@@ -67,6 +76,7 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
       where: { status: "approved", from: { lte: today }, to: { gte: today } },
       select: { personId: true },
     }),
+    db.client.findMany({ orderBy: { name: "asc" }, select: { name: true } }),
   ]);
 
   const onLeave = new Set([
@@ -170,6 +180,12 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
     jobsMoving: active.length,
     rows,
     parked,
+    newJob: {
+      clients: clients.map((c) => c.name),
+      // You first, so you are the lead unless you pick someone else.
+      team: ordered.map((p) => ({ id: p.id, name: p.name, title: p.title, isYou: p.id === viewer.id })),
+      today: isoDay(today),
+    },
     owner:
       viewer.role === "owner"
         ? await loadOwnerSummary(today, waiting.length, Math.max(0, ...waiting.map((j) => waitDays.get(j.id) ?? 0)))

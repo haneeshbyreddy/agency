@@ -7,6 +7,7 @@ import { Sticker } from "@/components/Sticker";
 import { agencyToday, plural } from "@/lib/dates";
 import type { JobMoney } from "@/lib/job";
 import { formatRupees } from "@/lib/money";
+import { AgreedAmount } from "./AgreedAmount";
 import { RecordPayment } from "./RecordPayment";
 import styles from "./job.module.css";
 
@@ -31,6 +32,7 @@ export function MoneyPanel({ jobId, money }: { jobId: string; money: JobMoney })
       <div className={styles.moneyBody}>
         <MoneyFigure {...figure} percent={percent} foot={[`${formatRupees(received)} received`, `${percent}%`]} />
       </div>
+      <AgreedAmount jobId={jobId} agreed={agreed} />
 
       {overdueDays !== null && (
         <p className={styles.overdue}>

@@ -22,6 +22,32 @@
   animation: titleIn var(--dur-slow) var(--ease-settle) backwards;
 }
 
+/* The title, editable in place: same type and size, on a dashed line that says "you can type here". */
+.field {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1.5px dashed var(--control-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--title-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  overflow: hidden;
+  resize: none;
+  transition: border-color var(--dur-instant) var(--ease-settle);
+}
+
+.field:focus-visible {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
 /* The tilted white bubble: the date, or a count. */
 .tag {
   position: absolute;

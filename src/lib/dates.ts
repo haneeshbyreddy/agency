@@ -58,6 +58,18 @@ export function dueWords(deadline: Date, today: Date): string {
   return `${d < 0 ? "was due" : "due"} ${formatDeadline(deadline, today)}`;
 }
 
+/** A calendar date as "2026-12-19", the way date inputs and the history store it. */
+export function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+/** "2026-12-19" back to a calendar date, or null if it isn't a real one. */
+export function parseIsoDay(text: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+  const date = new Date(`${text}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || isoDay(date) !== text ? null : date;
+}
+
 /** "3 Nov" */
 export function formatDayMonth(date: Date): string {
   return dayMonth.format(date);

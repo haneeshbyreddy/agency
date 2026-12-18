@@ -22,10 +22,20 @@
   flex: 1 1 640px;
 }
 
+/* The hero's quiet actions: rename, change the deadline, park. Its edit forms open here too. */
 .heroSide {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
   padding-bottom: 4px;
+}
+
+.heroForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
 
 .clientLink {
@@ -282,6 +292,23 @@
   color: var(--text-soft);
 }
 
+/* A change that isn't a stage move: no stage colour, a plain white dot. */
+.editDot {
+  background: var(--paper);
+}
+
+.earlier .olderSummary {
+  padding: 14px 0 0;
+}
+
+.earlier[open] .olderSummary {
+  display: none;
+}
+
+.earlier + .history {
+  margin-top: 11px;
+}
+
 /* ── People ───────────────────────────────────────────── */
 
 .people {
@@ -430,7 +457,9 @@
     margin-top: 32px;
   }
 
-  .inlineForm {
+  .inlineForm,
+  .heroSide,
+  .heroForm {
     align-items: flex-start;
   }
 }

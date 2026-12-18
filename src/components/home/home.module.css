@@ -30,6 +30,45 @@
   letter-spacing: var(--tracking-section);
 }
 
+/* The legend, then the New job button, on the right of the section title. */
+.whoSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px 24px;
+}
+
+/* The quick New job form, opened in place above the rows. */
+.newJob {
+  margin-top: 18px;
+}
+
+.newJobForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Holds its line, so the buttons don't jump when the note comes and goes. */
+.newClient {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.newClient b {
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+
+.newJobHint {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -75,4 +114,10 @@
   margin: 18px 0 0;
   padding: 0;
   list-style: none;
+}
+
+@media (max-width: 640px) {
+  .whoSide {
+    justify-content: flex-start;
+  }
 }

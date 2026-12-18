@@ -67,6 +67,7 @@ model Person {
   leads       Job[]          @relation("JobLead")
   helping     JobHelper[]
   stageEvents StageEvent[]
+  jobChanges  JobChange[]
   files       File[]
   attendance  Attendance[]
   leave       LeaveRequest[]
@@ -98,6 +99,7 @@ model Job {
   lead        Person       @relation("JobLead", fields: [leadId], references: [id])
   helpers     JobHelper[]
   stageEvents StageEvent[]
+  changes     JobChange[]
   files       File[]
   payments    Payment[]
 
@@ -121,6 +123,42 @@ model StageEvent {
   jobId String
   from  Stage?
   to    Stage
+  at    DateTime @default(now())
+  byId  String
+  job   Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  by    Person   @relation(fields: [byId], references: [id])
+
+  @@index([jobId, at])
+}
+
+/// What a JobChange is about. Stage moves have their own history (StageEvent).
+enum JobField {
+  title
+  deadline
+  /// Owner only: never sent to staff.
+  amount
+  brief
+  lead
+  helpers
+  parked
+  final
+  file
+  /// Owner only: never sent to staff.
+  payment
+}
+
+/// The rest of the history: every change to a job that isn't a stage move.
+/// Never change a job without writing one of these. `from` and `to` hold the
+/// value before and after, as text: title and brief as written, deadline as
+/// YYYY-MM-DD, amount and payment in whole rupees, lead and final and file as
+/// an id, helpers as ids joined by commas, parked as the date it was parked.
+/// Empty (null) means there was none.
+model JobChange {
+  id    String   @id @default(cuid())
+  jobId String
+  field JobField
+  from  String?
+  to    String?
   at    DateTime @default(now())
   byId  String
   job   Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)

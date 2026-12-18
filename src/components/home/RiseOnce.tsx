@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-
-const KEY = "agency:seen-home";
+import { SEEN_HOME_ATTR, SEEN_HOME_KEY } from "./SeenHome";
 
 /**
  * Rows rise once per visit. After the last row has landed, remember it for
@@ -13,13 +12,13 @@ export function RiseOnce({ className, children }: { className?: string; children
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(KEY, "1");
+      sessionStorage.setItem(SEEN_HOME_KEY, "1");
     } catch {}
   }, []);
 
   function onAnimationEnd(event: React.AnimationEvent<HTMLUListElement>) {
     if (event.target === list.current?.lastElementChild) {
-      document.documentElement.setAttribute("data-seen-home", "");
+      document.documentElement.setAttribute(SEEN_HOME_ATTR, "");
     }
   }
 

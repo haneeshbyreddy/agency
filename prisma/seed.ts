@@ -8,8 +8,8 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import type { AttendanceStatus, FileKind, PaymentMethod, Stage } from "../src/generated/prisma/enums";
-import { addDays, agencyToday } from "../src/lib/dates";
+import type { AttendanceStatus, FileKind, JobField, PaymentMethod, Stage } from "../src/generated/prisma/enums";
+import { addDays, agencyToday, isoDay } from "../src/lib/dates";
 import { lossOfPay } from "../src/lib/derive";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
@@ -147,11 +147,17 @@ const FILES: { job: string; name: string; kind: FileKind; url: string; final?: b
   { job: "Navratri reels", name: "Navratri reels (all 9)", kind: "video", url: "https://drive.google.com/drive/folders/sample-navratri", final: true, by: "imran", daysAgo: 13 },
 ];
 
+/** A few changes besides stage moves, so "How it moved" shows them. Store launch video has none (it is compared with its design). */
+const CHANGES: { job: string; field: JobField; from: (ids: Record<PersonKey, string>) => string | null; to: (ids: Record<PersonKey, string>) => string | null; by: PersonKey; daysAgo: number }[] = [
+  { job: "Logo refresh", field: "deadline", from: () => isoDay(day(-3)), to: () => isoDay(day(2)), by: "ravi", daysAgo: 6 },
+  { job: "Admissions brochure", field: "helpers", from: () => null, to: (p) => p.sneha, by: "anjali", daysAgo: 11 },
+];
+
 async function main() {
   // Start from empty so the seed can be re-run.
   await db.$transaction([
     db.payLine.deleteMany(), db.payRun.deleteMany(), db.attendance.deleteMany(), db.leaveRequest.deleteMany(),
-    db.payment.deleteMany(), db.file.deleteMany(), db.stageEvent.deleteMany(), db.jobHelper.deleteMany(),
+    db.payment.deleteMany(), db.file.deleteMany(), db.stageEvent.deleteMany(), db.jobChange.deleteMany(), db.jobHelper.deleteMany(),
     db.job.deleteMany(), db.client.deleteMany(), db.person.deleteMany(),
   ]);
 
@@ -204,6 +210,12 @@ async function main() {
   for (const f of FILES) {
     await db.file.create({
       data: { jobId: jobId[f.job], name: f.name, kind: f.kind, url: f.url, isFinal: !!f.final, addedById: person[f.by], at: at(f.daysAgo, 17) },
+    });
+  }
+
+  for (const c of CHANGES) {
+    await db.jobChange.create({
+      data: { jobId: jobId[c.job], field: c.field, from: c.from(person), to: c.to(person), byId: person[c.by], at: at(c.daysAgo, 12) },
     });
   }
 

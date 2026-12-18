@@ -1,14 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { FileKind, PaymentMethod, Stage } from "@/generated/prisma/enums";
-import { agencyToday } from "@/lib/dates";
+import type { Prisma } from "@/generated/prisma/client";
+import { FileKind, PaymentMethod, Stage, type JobField } from "@/generated/prisma/enums";
+import { idList } from "@/lib/changes";
+import { agencyToday, parseIsoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { guessKind, parseLink } from "@/lib/files";
+import { deadlineText, parseDeadline, parseRupees, parseTitle } from "@/lib/jobFields";
 import { canMove } from "@/lib/stages";
 import { getViewer } from "@/lib/viewer";
 
 // Every action checks who is asking on the server, whatever the page showed.
+// Every change to a job writes its history in the same transaction: a
+// StageEvent for a stage move, a JobChange for anything else.
 
 export type ActionResult = { ok: true } | { ok: false; reason: string } | null;
 
@@ -17,12 +22,71 @@ const oneOf = <T extends string>(values: Record<string, T>, raw: string): T | nu
   (Object.values(values) as string[]).includes(raw) ? (raw as T) : null;
 const fail = (reason: string): ActionResult => ({ ok: false, reason });
 const GONE = "This job isn't here any more.";
+const RACED = "Someone changed this a moment ago. This is what it says now.";
 
 /** The job's page and Home both show what changed. */
 function changed(jobId: string): ActionResult {
   revalidatePath(`/jobs/${jobId}`);
   revalidatePath("/");
   return { ok: true };
+}
+
+type Tx = Prisma.TransactionClient;
+type Change = { field: JobField; from: string | null; to: string | null };
+
+/** The history entry for one change. Call it in the same transaction as the change. */
+const logChange = (tx: Tx, jobId: string, byId: string, change: Change) =>
+  tx.jobChange.create({ data: { jobId, byId, ...change } });
+
+/** Why an edit didn't happen, or that it did. */
+type Outcome = "done" | "same" | "gone" | "raced";
+
+function settle(jobId: string, outcome: Outcome): ActionResult {
+  if (outcome === "gone") return fail(GONE);
+  if (outcome === "raced") {
+    changed(jobId);
+    return fail(RACED);
+  }
+  return changed(jobId);
+}
+
+/** A job's own text, date and number fields, and how each is kept in the history. */
+type Editable = {
+  title: string;
+  deadline: Date | null;
+  agreedAmount: number;
+  brief: string;
+};
+const AS_TEXT: { [K in keyof Editable]: { field: JobField; text: (value: Editable[K]) => string | null } } = {
+  title: { field: "title", text: (v) => v },
+  deadline: { field: "deadline", text: deadlineText },
+  agreedAmount: { field: "amount", text: (v) => String(v) },
+  brief: { field: "brief", text: (v) => v || null },
+};
+
+/**
+ * Change one of a job's own fields and write its history entry. Compare and
+ * set: if someone changed the same field a moment ago, say so instead of
+ * writing over it.
+ */
+async function editJob<K extends keyof Editable>(jobId: string, byId: string, key: K, next: Editable[K]): Promise<ActionResult> {
+  const { field: historyField, text } = AS_TEXT[key];
+  const outcome = await db.$transaction(async (tx): Promise<Outcome> => {
+    const job = await tx.job.findUnique({ where: { id: jobId }, select: { [key]: true } as Record<K, true> });
+    if (!job) return "gone";
+    const current = (job as unknown as Editable)[key];
+    const before = text(current);
+    const after = text(next);
+    if (before === after) return "same";
+    const { count } = await tx.job.updateMany({
+      where: { id: jobId, [key]: current } as Prisma.JobWhereInput,
+      data: { [key]: next } as Prisma.JobUpdateManyMutationInput,
+    });
+    if (count === 0) return "raced";
+    await logChange(tx, jobId, byId, { field: historyField, from: before, to: after });
+    return "done";
+  });
+  return settle(jobId, outcome);
 }
 
 /** The one next action. Never changes the stage without writing a StageEvent. */
@@ -51,22 +115,57 @@ export async function moveStage(_: ActionResult, form: FormData): Promise<Action
   return changed(jobId);
 }
 
+export async function renameJob(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const viewer = await getViewer();
+  const title = parseTitle(field(form, "title"));
+  if (!title.ok) return fail(title.reason);
+  return editJob(field(form, "jobId"), viewer.id, "title", title.value);
+}
+
+/** A new date, or none ("No deadline"). */
+export async function changeDeadline(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const viewer = await getViewer();
+  const deadline = field(form, "clear") === "1" ? ({ ok: true, value: null } as const) : parseDeadline(field(form, "deadline"));
+  if (!deadline.ok) return fail(deadline.reason);
+  return editJob(field(form, "jobId"), viewer.id, "deadline", deadline.value);
+}
+
+/** Owner only, checked here and not just hidden. */
+export async function changeAgreedAmount(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const viewer = await getViewer();
+  if (viewer.role !== "owner") return fail("Only the owner changes the agreed amount.");
+  const amount = parseRupees(field(form, "amount"));
+  if (!amount.ok) return fail(amount.reason);
+  return editJob(field(form, "jobId"), viewer.id, "agreedAmount", amount.value);
+}
+
+export async function saveBrief(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const viewer = await getViewer();
+  const brief = field(form, "brief");
+  if (brief.length > 4000) return fail("Keep the brief under 4,000 characters. Long documents go in Files.");
+  return editJob(field(form, "jobId"), viewer.id, "brief", brief);
+}
+
 /** Only one Final per job: the database refuses a second, so swap in one transaction. */
 export async function makeFinal(_: ActionResult, form: FormData): Promise<ActionResult> {
-  await getViewer();
+  const viewer = await getViewer();
   const jobId = field(form, "jobId");
   const fileId = field(form, "fileId");
   const file = await db.file.findFirst({ where: { id: fileId, jobId }, select: { id: true } });
   if (!file) return fail("That file isn't on this job any more.");
   try {
-    await db.$transaction([
-      db.file.updateMany({ where: { jobId, isFinal: true, NOT: { id: fileId } }, data: { isFinal: false } }),
-      db.file.update({ where: { id: fileId }, data: { isFinal: true } }),
-    ]);
+    const outcome = await db.$transaction(async (tx): Promise<Outcome> => {
+      const was = await tx.file.findFirst({ where: { jobId, isFinal: true }, select: { id: true } });
+      if (was?.id === fileId) return "same";
+      await tx.file.updateMany({ where: { jobId, isFinal: true }, data: { isFinal: false } });
+      await tx.file.update({ where: { id: fileId }, data: { isFinal: true } });
+      await logChange(tx, jobId, viewer.id, { field: "final", from: was?.id ?? null, to: fileId });
+      return "done";
+    });
+    return settle(jobId, outcome);
   } catch {
     return fail("Someone else picked a Final just now. Try again.");
   }
-  return changed(jobId);
 }
 
 /** A pasted Drive, Figma or other link. Uploads come later. */
@@ -82,23 +181,16 @@ export async function addFileLink(_: ActionResult, form: FormData): Promise<Acti
 
   const job = await db.job.findUnique({ where: { id: jobId }, select: { id: true } });
   if (!job) return fail(GONE);
-  await db.file.create({ data: { jobId, name, kind, url, addedById: viewer.id } });
-  return changed(jobId);
-}
-
-export async function saveBrief(_: ActionResult, form: FormData): Promise<ActionResult> {
-  await getViewer();
-  const jobId = field(form, "jobId");
-  const brief = field(form, "brief");
-  if (brief.length > 4000) return fail("Keep the brief under 4,000 characters. Long documents go in Files.");
-  const { count } = await db.job.updateMany({ where: { id: jobId }, data: { brief } });
-  if (count === 0) return fail(GONE);
+  await db.$transaction(async (tx) => {
+    const file = await tx.file.create({ data: { jobId, name, kind, url, addedById: viewer.id } });
+    await logChange(tx, jobId, viewer.id, { field: "file", from: null, to: file.id });
+  });
   return changed(jobId);
 }
 
 /** One lead, any number of helpers. The lead is never also a helper. */
 export async function savePeople(_: ActionResult, form: FormData): Promise<ActionResult> {
-  await getViewer();
+  const viewer = await getViewer();
   const jobId = field(form, "jobId");
   const leadId = field(form, "leadId");
   const helperIds = [...new Set(form.getAll("helpers").map(String))].filter((id) => id !== leadId);
@@ -108,26 +200,47 @@ export async function savePeople(_: ActionResult, form: FormData): Promise<Actio
   if (!known.has(leadId)) return fail("Pick someone to lead it.");
   if (helperIds.some((id) => !known.has(id))) return fail("Someone on that list has left. Refresh and try again.");
 
-  const job = await db.job.findUnique({ where: { id: jobId }, select: { id: true } });
-  if (!job) return fail(GONE);
-  await db.$transaction([
-    db.job.update({ where: { id: jobId }, data: { leadId } }),
-    db.jobHelper.deleteMany({ where: { jobId, personId: { notIn: helperIds } } }),
-    db.jobHelper.createMany({ data: helperIds.map((personId) => ({ jobId, personId })), skipDuplicates: true }),
-  ]);
-  return changed(jobId);
+  const outcome = await db.$transaction(async (tx): Promise<Outcome> => {
+    const job = await tx.job.findUnique({ where: { id: jobId }, select: { leadId: true, helpers: { select: { personId: true } } } });
+    if (!job) return "gone";
+    const helpersBefore = idList(job.helpers.map((h) => h.personId));
+    const helpersAfter = idList(helperIds);
+    if (job.leadId === leadId && helpersBefore === helpersAfter) return "same";
+
+    await tx.job.update({ where: { id: jobId }, data: { leadId } });
+    await tx.jobHelper.deleteMany({ where: { jobId, personId: { notIn: helperIds } } });
+    await tx.jobHelper.createMany({ data: helperIds.map((personId) => ({ jobId, personId })), skipDuplicates: true });
+    if (job.leadId !== leadId) await logChange(tx, jobId, viewer.id, { field: "lead", from: job.leadId, to: leadId });
+    if (helpersBefore !== helpersAfter) {
+      await logChange(tx, jobId, viewer.id, { field: "helpers", from: helpersBefore, to: helpersAfter });
+    }
+    return "done";
+  });
+  return settle(jobId, outcome);
 }
 
 /** Parking takes a job out of everyone's rows without changing its stage. */
 export async function setParked(_: ActionResult, form: FormData): Promise<ActionResult> {
-  await getViewer();
+  const viewer = await getViewer();
   const jobId = field(form, "jobId");
   const park = field(form, "park") === "1";
-  const job = await db.job.findUnique({ where: { id: jobId }, select: { stage: true } });
-  if (!job) return fail(GONE);
-  if (park && job.stage === "done") return fail("A Done job doesn't need parking.");
-  await db.job.update({ where: { id: jobId }, data: { parkedAt: park ? new Date() : null } });
-  return changed(jobId);
+  const outcome = await db.$transaction(async (tx): Promise<Outcome | "done-job"> => {
+    const job = await tx.job.findUnique({ where: { id: jobId }, select: { stage: true, parkedAt: true } });
+    if (!job) return "gone";
+    if (park && job.stage === "done") return "done-job";
+    if (park === !!job.parkedAt) return "same";
+    const parkedAt = park ? new Date() : null;
+    const { count } = await tx.job.updateMany({ where: { id: jobId, parkedAt: job.parkedAt }, data: { parkedAt } });
+    if (count === 0) return "raced";
+    await logChange(tx, jobId, viewer.id, {
+      field: "parked",
+      from: job.parkedAt?.toISOString() ?? null,
+      to: parkedAt?.toISOString() ?? null,
+    });
+    return "done";
+  });
+  if (outcome === "done-job") return fail("A Done job doesn't need parking.");
+  return settle(jobId, outcome);
 }
 
 /** Owner only, checked here and not just hidden: amount, date and mode. */
@@ -136,21 +249,22 @@ export async function recordPayment(_: ActionResult, form: FormData): Promise<Ac
   if (viewer.role !== "owner") return fail("Only the owner records payments.");
 
   const jobId = field(form, "jobId");
-  const digits = field(form, "amount").replace(/[₹,\s]/g, "");
-  const amount = /^\d+$/.test(digits) ? Number(digits) : NaN;
+  const amount = parseRupees(field(form, "amount"));
   const method = oneOf(PaymentMethod, field(form, "method"));
-  const dateText = field(form, "date");
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(dateText) ? new Date(`${dateText}T00:00:00Z`) : null;
+  const date = parseIsoDay(field(form, "date"));
   const note = field(form, "note").slice(0, 200);
 
-  if (!Number.isSafeInteger(amount) || amount <= 0) return fail("Write the amount in whole rupees.");
-  if (amount > 100_000_000) return fail("That amount looks too big. Check the zeros.");
+  if (!amount.ok) return fail(amount.reason);
+  if (amount.value <= 0) return fail("Write the amount in whole rupees.");
   if (!method) return fail("Pick how it was paid.");
-  if (!date || Number.isNaN(date.getTime())) return fail("Pick the date it came in.");
+  if (!date) return fail("Pick the date it came in.");
   if (date > agencyToday()) return fail("That date hasn't happened yet.");
 
   const job = await db.job.findUnique({ where: { id: jobId }, select: { clientId: true } });
   if (!job) return fail(GONE);
-  await db.payment.create({ data: { jobId, clientId: job.clientId, amount, method, date, note } });
+  await db.$transaction(async (tx) => {
+    await tx.payment.create({ data: { jobId, clientId: job.clientId, amount: amount.value, method, date, note } });
+    await logChange(tx, jobId, viewer.id, { field: "payment", from: null, to: String(amount.value) });
+  });
   return changed(jobId);
 }

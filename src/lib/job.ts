@@ -2,8 +2,9 @@ import "server-only";
 import { cache } from "react";
 import type { TrackStep } from "@/components/StageTrack";
 import type { FileKind, PaymentMethod } from "@/generated/prisma/enums";
+import { describeChange, OWNER_ONLY_FIELDS } from "./changes";
 import { db } from "./db";
-import { agencyDateOf, agencyToday, daysBetween, dueWords, formatDayMonth, plural } from "./dates";
+import { agencyDateOf, agencyToday, daysBetween, dueWords, formatDayMonth, isoDay, plural } from "./dates";
 import { balance, daysWithClient, isOverdue, revisionRound } from "./derive";
 import { KIND_LABEL, sourceOf } from "./files";
 import { describeMoves, NEXT_MOVES, STAGE_LABEL, STAGE_ORDER, type Move, type Stage, type StageTone } from "./stages";
@@ -39,9 +40,14 @@ export type JobMoney = {
   payments: { id: string; on: string; method: string; amount: number; note: string }[];
 };
 
+/** One line of "How it moved". A stage move carries its stage's pastel; any other change doesn't. */
+export type HistoryLine = { id: string; on: string; stage: Stage | null; words: string };
+
 export type JobData = {
   id: string;
   title: string;
+  /** "2026-12-19", for the date input; null when there's no deadline. */
+  deadline: string | null;
   clientId: string;
   clientName: string;
   stage: Stage;
@@ -55,7 +61,8 @@ export type JobData = {
   files: JobFile[];
   hasFinal: boolean;
   brief: string;
-  history: { id: string; on: string; stage: Stage; words: string }[];
+  /** Stage moves and every other change, oldest first. Money changes only for the owner. */
+  history: HistoryLine[];
   lead: JobPerson;
   helpers: JobPerson[];
   /** Everyone who can be put on the job. */
@@ -75,8 +82,9 @@ export const findJobTitle = cache(async (id: string) => {
 export async function loadJob(viewer: Viewer, id: string): Promise<JobData | null> {
   const today = agencyToday();
 
-  // No money here: the agreed amount and payments are read only for the owner, below.
-  const [job, team] = await Promise.all([
+  // No money here: the agreed amount and payments are read only for the owner,
+  // below, and so are the history entries about money.
+  const [job, people] = await Promise.all([
     db.job.findUnique({
       where: { id },
       select: {
@@ -92,6 +100,11 @@ export async function loadJob(viewer: Viewer, id: string): Promise<JobData | nul
           select: { person: { select: { id: true, name: true, initials: true, title: true, createdAt: true } } },
         },
         stageEvents: { orderBy: { at: "asc" }, select: { id: true, from: true, to: true, at: true } },
+        changes: {
+          where: viewer.role === "owner" ? {} : { field: { notIn: OWNER_ONLY_FIELDS } },
+          orderBy: { at: "asc" },
+          select: { id: true, field: true, from: true, to: true, at: true, byId: true },
+        },
         files: {
           orderBy: { at: "desc" },
           select: {
@@ -107,9 +120,11 @@ export async function loadJob(viewer: Viewer, id: string): Promise<JobData | nul
         },
       },
     }),
-    db.person.findMany({ where: { active: true }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true } }),
+    // Everyone, including people who have left, so old history still has their names.
+    db.person.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true, active: true } }),
   ]);
   if (!job) return null;
+  const team = people.filter((p) => p.active).map(({ id, name, title }) => ({ id, name, title }));
 
   const events = job.stageEvents;
   const day = (at: Date) => formatDayMonth(agencyDateOf(at));
@@ -195,7 +210,15 @@ export async function loadJob(viewer: Viewer, id: string): Promise<JobData | nul
     }));
 
   const words = describeMoves(events);
-  const history = events.map((e, i) => ({ id: e.id, on: day(e.at), stage: e.to, words: words[i] }));
+  const names = new Map(people.map((p) => [p.id, p.name]));
+  const fileNames = new Map(job.files.map((f) => [f.id, f.name]));
+  const context = { viewerId: viewer.id, today, personName: (id: string) => names.get(id), fileName: (id: string) => fileNames.get(id) };
+  const history: HistoryLine[] = [
+    ...events.map((e, i) => ({ at: e.at, line: { id: e.id, on: day(e.at), stage: e.to, words: words[i] } })),
+    ...job.changes.map((c) => ({ at: c.at, line: { id: c.id, on: day(c.at), stage: null, words: describeChange(c, context) } })),
+  ]
+    .sort((a, b) => a.at.getTime() - b.at.getTime())
+    .map((h) => h.line);
 
   const person = (p: { id: string; name: string; initials: string; title: string }): JobPerson => ({
     id: p.id,
@@ -212,6 +235,7 @@ export async function loadJob(viewer: Viewer, id: string): Promise<JobData | nul
   return {
     id: job.id,
     title: job.title,
+    deadline: job.deadline ? isoDay(job.deadline) : null,
     clientId: job.client.id,
     clientName: job.client.name,
     stage: job.stage,
