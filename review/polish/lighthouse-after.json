@@ -1,0 +1,1731 @@
+[
+  {
+    "name": "home-owner",
+    "form": "phone",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 608,
+    "cls": 0,
+    "tbt": 20,
+    "fcp": 608,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 440 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "home-owner",
+    "form": "laptop",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 168,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 168,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "home-staff",
+    "form": "phone",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 624,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 624,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "home-staff",
+    "form": "laptop",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 167,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 167,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "job-owner",
+    "form": "phone",
+    "path": "/jobs/job-store-launch-video",
+    "url": "http://localhost:3200/jobs/job-store-launch-video",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 623,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 623,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "job-owner",
+    "form": "laptop",
+    "path": "/jobs/job-store-launch-video",
+    "url": "http://localhost:3200/jobs/job-store-launch-video",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 167,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 167,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "job-staff",
+    "form": "phone",
+    "path": "/jobs/job-admissions-brochure",
+    "url": "http://localhost:3200/jobs/job-admissions-brochure",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "job-staff",
+    "form": "laptop",
+    "path": "/jobs/job-admissions-brochure",
+    "url": "http://localhost:3200/jobs/job-admissions-brochure",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 167,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 167,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "clients-owner",
+    "form": "phone",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 602,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 602,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "clients-owner",
+    "form": "laptop",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "clients-staff",
+    "form": "phone",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 8,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "clients-staff",
+    "form": "laptop",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "client-owner",
+    "form": "phone",
+    "path": "/clients/client-lakshmi",
+    "url": "http://localhost:3200/clients/client-lakshmi",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 777,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 777,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "client-owner",
+    "form": "laptop",
+    "path": "/clients/client-lakshmi",
+    "url": "http://localhost:3200/clients/client-lakshmi",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 207,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 207,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "files",
+    "form": "phone",
+    "path": "/files",
+    "url": "http://localhost:3200/files",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 624,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 624,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "files",
+    "form": "laptop",
+    "path": "/files",
+    "url": "http://localhost:3200/files",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 167,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 167,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "office",
+    "form": "phone",
+    "path": "/office",
+    "url": "http://localhost:3200/office",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 780,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 780,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 420 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "office",
+    "form": "laptop",
+    "path": "/office",
+    "url": "http://localhost:3200/office",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 209,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 209,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "signin",
+    "form": "phone",
+    "path": "/signin",
+    "url": "http://localhost:3200/signin",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 8,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 54 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js",
+            "http://localhost:3200/_next/static/chunks/1ib9wa53olj9k.js"
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "signin",
+    "form": "laptop",
+    "path": "/signin",
+    "url": "http://localhost:3200/signin",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 164,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 164,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 54 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js",
+            "http://localhost:3200/_next/static/chunks/1ib9wa53olj9k.js"
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "me-staff",
+    "form": "phone",
+    "path": "/settings/me",
+    "url": "http://localhost:3200/settings/me",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "me-staff",
+    "form": "laptop",
+    "path": "/settings/me",
+    "url": "http://localhost:3200/settings/me",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "people",
+    "form": "phone",
+    "path": "/settings/people",
+    "url": "http://localhost:3200/settings/people",
+    "performance": 94,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 3067,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 603,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.76,
+          "value": "3.1 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "people",
+    "form": "laptop",
+    "path": "/settings/people",
+    "url": "http://localhost:3200/settings/people",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 26 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "person",
+    "form": "phone",
+    "path": "/settings/people/person-anjali",
+    "url": "http://localhost:3200/settings/people/person-anjali",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 623,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 623,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "person",
+    "form": "laptop",
+    "path": "/settings/people/person-anjali",
+    "url": "http://localhost:3200/settings/people/person-anjali",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "invite",
+    "form": "phone",
+    "path": "/settings/people/new",
+    "url": "http://localhost:3200/settings/people/new",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "invite",
+    "form": "laptop",
+    "path": "/settings/people/new",
+    "url": "http://localhost:3200/settings/people/new",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 166,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "agency",
+    "form": "phone",
+    "path": "/settings/agency",
+    "url": "http://localhost:3200/settings/agency",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  },
+  {
+    "name": "agency",
+    "form": "laptop",
+    "path": "/settings/agency",
+    "url": "http://localhost:3200/settings/agency",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 165,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 165,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/3_sspe7tnl51y.css",
+            "http://localhost:3200/_next/static/chunks/2g36-8cukwvue.css",
+            "http://localhost:3200/_next/static/chunks/44yao2ld7__px.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": []
+    }
+  }
+]

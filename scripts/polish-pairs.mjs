@@ -18,7 +18,23 @@ const filter = process.argv[2] ?? "";
 
 const shots = (await readdir(AFTER)).filter((f) => f.endsWith(".png") && f.includes(filter)).sort();
 await mkdir(OUT, { recursive: true });
-const browser = await chromium.launch();
+// Like final-shots: fall back to an installed headless shell or the full browser.
+async function launch() {
+  try {
+    return await chromium.launch();
+  } catch (error) {
+    const { homedir } = await import("node:os");
+    const cache = join(homedir(), "Library/Caches/ms-playwright");
+    const shells = (await readdir(cache).catch(() => []))
+      .filter((d) => d.startsWith("chromium_headless_shell-"))
+      .sort((x, y) => Number(y.split("-")[1]) - Number(x.split("-")[1]));
+    const executablePath =
+      process.env.CHROMIUM_PATH ?? (shells[0] ? join(cache, shells[0], "chrome-headless-shell-mac-arm64/chrome-headless-shell") : chromium.executablePath());
+    if (!executablePath) throw error;
+    return chromium.launch({ executablePath });
+  }
+}
+const browser = await launch();
 const page = await browser.newPage({ deviceScaleFactor: 1 });
 
 const dataUrl = async (file) => `data:image/png;base64,${(await readFile(file)).toString("base64")}`;

@@ -1,0 +1,32 @@
+| Screen | Form | Performance | Accessibility | Best practices | LCP | CLS | TBT |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| home-owner | phone | 100 | 100 | 100 | 0.6 s | 0 | 20 ms |
+| home-owner | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| home-staff | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| home-staff | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| job-owner | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| job-owner | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| job-staff | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| job-staff | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| clients-owner | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| clients-owner | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| clients-staff | phone | 100 | 100 | 100 | 0.6 s | 0 | 8 ms |
+| clients-staff | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| client-owner | phone | 100 | 100 | 100 | 0.8 s | 0 | 2 ms |
+| client-owner | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| files | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| files | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| office | phone | 100 | 100 | 100 | 0.8 s | 0 | 2 ms |
+| office | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| signin | phone | 100 | 100 | 100 | 0.6 s | 0 | 8 ms |
+| signin | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| me-staff | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| me-staff | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| people | phone | 94 | 100 | 100 | 3.1 s | 0 | 2 ms |
+| people | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| person | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| person | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| invite | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| invite | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |
+| agency | phone | 100 | 100 | 100 | 0.6 s | 0 | 2 ms |
+| agency | laptop | 100 | 100 | 100 | 0.2 s | 0 | 0 ms |

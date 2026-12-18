@@ -95,7 +95,7 @@ const SHOTS = [
   ["09-person-closed", "/settings/people/person-rahul", "Ravi", LAPTOP],
   ["09-agency", "/settings/agency", "Ravi", LAPTOP],
   ["09-agency-phone", "/settings/agency", "Ravi", PHONE],
-  ["09-avatar-menu", "/", "Ravi", LAPTOP, click(/^Your profile and settings$/)],
+  ["09-avatar-menu", "/", "Ravi", LAPTOP, click(/your profile and settings$/i)],
 ];
 
 async function launch() {
