@@ -1,37 +1,46 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { KIND_LABEL, type FileKind } from "@/lib/files";
 import styles from "./FileRow.module.css";
 
 type FileRowProps = {
   name: string;
+  /** How the name is drawn, when it isn't plain text: the part matching a search, underlined. */
+  nameLabel?: ReactNode;
   /** Where it opens (a Drive or Figma link). */
   href: string | null;
   kind: FileKind;
   isFinal: boolean;
-  /** The quiet second line, joined with dots: kind, where, when, who; and job and client where the page needs them. */
-  meta: string[];
+  /** The quiet second line, joined with dots: kind, where, when, who; and job and client (as links) where the page needs them. */
+  meta: ReactNode[];
   /** The row's one action, like "Make Final". The Final shows its pill instead. */
   action?: ReactNode;
 };
 
 /** One file. The Final carries a black "Final" pill. */
-export function FileRow({ name, href, kind, isFinal, meta, action }: FileRowProps) {
+export function FileRow({ name, nameLabel, href, kind, isFinal, meta, action }: FileRowProps) {
   return (
     <li className={[styles.row, isFinal && styles.final].filter(Boolean).join(" ")}>
       <KindIcon kind={kind} />
       <span className={styles.text}>
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" className={styles.name}>
-            {name}
+            {nameLabel ?? name}
             <svg aria-hidden="true" className={styles.opens} width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4.5 2h5.5v5.5M10 2 3 9" />
             </svg>
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
         ) : (
-          <span className={styles.name}>{name}</span>
+          <span className={styles.name}>{nameLabel ?? name}</span>
         )}
-        <span className={styles.meta}>{meta.join(" · ")}</span>
+        <span className={styles.meta}>
+          {meta.map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 && " · "}
+              {part}
+            </Fragment>
+          ))}
+        </span>
       </span>
       {isFinal ? <FinalPill /> : action}
     </li>
