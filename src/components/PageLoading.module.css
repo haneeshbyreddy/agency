@@ -22,6 +22,18 @@
   font-size: var(--display-name);
 }
 
+/* Stands in for a title that isn't known yet: as tall as one line of it. */
+.titleBar {
+  width: min(720px, 90%);
+  height: calc(var(--display-word) * 0.86);
+  border-radius: var(--radius-panel);
+  background: var(--line-faint);
+}
+
+.titleBar.long {
+  height: calc(var(--display-name) * 0.86);
+}
+
 .sentence {
   margin-top: 26px;
   width: min(520px, 80%);

@@ -2,7 +2,7 @@ import "server-only";
 import type { JobChipData } from "@/components/JobChip";
 import type { PersonRowData } from "@/components/PersonRow";
 import { db } from "./db";
-import { agencyDateOf, agencyToday, dueWords, formatClock, formatDayMonth, formatLongDay, isoDay, plural } from "./dates";
+import { agencyDateOf, agencyToday, dueWords, formatClock, formatDayMonth, formatDayRange, formatLongDay, isoDay, plural } from "./dates";
 import { balance, daysWithClient, isOverdue, revisionRound } from "./derive";
 import { STAGE_LABEL } from "./stages";
 import type { Viewer } from "./viewer";
@@ -28,9 +28,21 @@ export type NewJobChoices = {
   today: string;
 };
 
+/** The viewer's own leave, as Home shows it under Mark in. Staff only: the owner doesn't ask. */
+export type MyLeave = {
+  canAsk: boolean;
+  /** "2026-12-18": the earliest day the form offers. */
+  today: string;
+  /** Upcoming requests, soonest first, in words: "You asked for 2 to 3 Jan. Waiting for Ravi." */
+  lines: { id: string; status: "pending" | "approved" | "declined"; words: string }[];
+};
+
 export type HomeData = {
   todayLabel: string;
   you: YouToday;
+  leave: MyLeave;
+  /** Who answers leave requests: "Ravi". */
+  ownerName: string;
   peopleCount: number;
   jobsMoving: number;
   rows: PersonRowData[];
@@ -45,7 +57,7 @@ const andList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction
 export async function loadHome(viewer: Viewer): Promise<HomeData> {
   const today = agencyToday();
 
-  const [people, jobs, marks, approvedLeave, clients] = await Promise.all([
+  const [people, jobs, marks, approvedLeave, clients, myLeave, owners] = await Promise.all([
     db.person.findMany({
       where: { active: true },
       orderBy: { createdAt: "asc" },
@@ -77,7 +89,33 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
       select: { personId: true },
     }),
     db.client.findMany({ orderBy: { name: "asc" }, select: { name: true } }),
+    // The viewer's own requests that haven't ended yet, answered or not.
+    db.leaveRequest.findMany({
+      where: { personId: viewer.id, to: { gte: today } },
+      orderBy: { from: "asc" },
+      select: { id: true, from: true, to: true, status: true },
+    }),
+    db.person.findMany({ where: { role: "owner", active: true }, orderBy: { createdAt: "asc" }, select: { name: true } }),
   ]);
+
+  const ownerName = owners[0]?.name ?? "the owner";
+  const leave: MyLeave = {
+    canAsk: viewer.role === "staff",
+    today: isoDay(today),
+    lines: myLeave
+      // Today's leave already reads "You're on leave today" in the title.
+      .filter((l) => !(l.status === "approved" && l.from <= today))
+      .map((l) => {
+        const when = formatDayRange(l.from, l.to);
+        const words =
+          l.status === "pending"
+            ? `You asked for ${when}. Waiting for ${ownerName}.`
+            : l.status === "approved"
+              ? `You're off ${when}.`
+              : `${ownerName} said no to ${when}.`;
+        return { id: l.id, status: l.status, words };
+      }),
+  };
 
   const onLeave = new Set([
     ...approvedLeave.map((l) => l.personId),
@@ -176,6 +214,8 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
   return {
     todayLabel: formatLongDay(today),
     you,
+    leave,
+    ownerName,
     peopleCount: people.length,
     jobsMoving: active.length,
     rows,

@@ -1,19 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { markIn, type MarkInResult } from "@/app/(app)/actions";
 import { Bubble } from "@/components/Bubble";
-import { Button } from "@/components/Button";
+import { Button, LinkButton } from "@/components/Button";
 import { Highlight } from "@/components/Highlight";
 import { PageTitle, titleOffset } from "@/components/PageTitle";
 import { Sticker } from "@/components/Sticker";
-import type { YouToday } from "@/lib/home";
+import type { MyLeave, YouToday } from "@/lib/home";
+import { AskLeaveForm } from "./AskLeave";
 import styles from "./TodayHero.module.css";
 
 type Props = {
   todayLabel: string;
   you: YouToday;
   meta: string;
+  leave: MyLeave;
+  ownerName: string;
 };
 
 /**
@@ -33,11 +36,18 @@ function tokenMs(name: string): number {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function TodayHero({ todayLabel, you, meta }: Props) {
+export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   const [phase, setPhase] = useState<Phase>(you.status === "not_marked" ? "ask" : "done");
   const [markedAt, setMarkedAt] = useState(you.status === "in" ? you.at : null);
   const [error, setError] = useState<string | null>(null);
   const busy = useRef(false);
+  const [asking, setAsking] = useState(false);
+  const leaveOpener = useRef<HTMLButtonElement>(null);
+  const leaveFormId = useId();
+  const closeLeave = () => {
+    setAsking(false);
+    requestAnimationFrame(() => leaveOpener.current?.focus());
+  };
 
   // Marked in somewhere else (another tab): follow the server.
   useEffect(() => {
@@ -71,53 +81,68 @@ export function TodayHero({ todayLabel, you, meta }: Props) {
   }
 
   const onLeave = you.status === "on_leave";
-  const asking = !onLeave && phase !== "done";
+  const toMark = !onLeave && phase !== "done";
 
   return (
-    <section className={styles.hero} aria-label="Today">
-      <PageTitle
-        title="Today."
-        tag={todayLabel}
-        tagAt={1.667}
-        // The star sits on the title, between the d and the y; it scales with it.
-        sticker={<Sticker name="star" className={styles.star} style={titleOffset(1.547, 0.267)} />}
-        live
-        sentenceClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
-      >
-        {onLeave ? (
-          "You're on leave today."
-        ) : asking ? (
-          <>
-            You haven&apos;t{" "}
-            <Highlight dot draw erased={phase !== "ask"}>
-              marked in
-            </Highlight>{" "}
-            yet.
-          </>
-        ) : (
-          `You marked in at ${markedAt}.`
-        )}
-      </PageTitle>
+    <>
+      <section className={styles.hero} aria-label="Today">
+        <PageTitle
+          title="Today."
+          tag={todayLabel}
+          tagAt={1.667}
+          // The star sits on the title, between the d and the y; it scales with it.
+          sticker={<Sticker name="star" className={styles.star} style={titleOffset(1.547, 0.267)} />}
+          live
+          sentenceClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
+        >
+          {onLeave ? (
+            "You're on leave today."
+          ) : toMark ? (
+            <>
+              You haven&apos;t{" "}
+              <Highlight dot draw erased={phase !== "ask"}>
+                marked in
+              </Highlight>{" "}
+              yet.
+            </>
+          ) : (
+            `You marked in at ${markedAt}.`
+          )}
+        </PageTitle>
 
-      <div className={styles.side}>
-        {onLeave ? (
-          <Bubble size="small">On leave today</Bubble>
-        ) : asking ? (
-          <Button variant="primary" size="large" onClick={onMarkIn} disabled={phase !== "ask"} aria-busy={phase !== "ask"}>
-            Mark in
-          </Button>
-        ) : (
-          <Bubble size="small" className={styles.status}>
-            In at {markedAt}
-          </Bubble>
-        )}
-        {error && (
-          <span className={styles.error} role="alert">
-            {error}
-          </span>
-        )}
-        <span className={styles.meta}>{meta}</span>
-      </div>
-    </section>
+        <div className={styles.side}>
+          {onLeave ? (
+            <Bubble size="small">On leave today</Bubble>
+          ) : toMark ? (
+            <Button variant="primary" size="large" onClick={onMarkIn} disabled={phase !== "ask"} aria-busy={phase !== "ask"}>
+              Mark in
+            </Button>
+          ) : (
+            <Bubble size="small" className={styles.status}>
+              In at {markedAt}
+            </Bubble>
+          )}
+          {error && (
+            <span className={styles.error} role="alert">
+              {error}
+            </span>
+          )}
+          <span className={styles.meta}>{meta}</span>
+          {leave.lines.length > 0 && (
+            <ul className={styles.leaveLines} aria-label="Your leave">
+              {leave.lines.map((line) => (
+                <li key={line.id}>{line.words}</li>
+              ))}
+            </ul>
+          )}
+          {leave.canAsk && (
+            <LinkButton ref={leaveOpener} aria-expanded={asking} aria-controls={leaveFormId} onClick={() => (asking ? closeLeave() : setAsking(true))}>
+              Ask for leave
+            </LinkButton>
+          )}
+        </div>
+      </section>
+      {asking && <AskLeaveForm id={leaveFormId} today={leave.today} ownerName={ownerName} onClose={closeLeave} />}
+    </>
   );
 }

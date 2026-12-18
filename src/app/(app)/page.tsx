@@ -24,6 +24,8 @@ export default async function HomePage() {
         todayLabel={home.todayLabel}
         you={home.you}
         meta={`${plural(home.peopleCount, "person", "people")} · ${home.jobsMoving} ${home.jobsMoving === 1 ? "job" : "jobs"} moving`}
+        leave={home.leave}
+        ownerName={home.ownerName}
       />
 
       <OwnerOnly viewer={viewer}>{home.owner && <OwnerStrip summary={home.owner} />}</OwnerOnly>

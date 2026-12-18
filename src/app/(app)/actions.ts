@@ -2,8 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { agencyToday, formatClock } from "@/lib/dates";
+import { agencyToday, formatClock, formatDayRange } from "@/lib/dates";
+import { overlaps, parseLeaveDates, REASON_MAX } from "@/lib/leave";
 import { getViewer } from "@/lib/viewer";
+import type { ActionResult } from "./jobs/[id]/actions";
 
 export type MarkInResult = { ok: true; at: string } | { ok: false; reason: string };
 
@@ -30,4 +32,31 @@ export async function markIn(): Promise<MarkInResult> {
   });
   revalidatePath("/");
   return { ok: true, at: formatClock(now) };
+}
+
+/**
+ * Ask the owner for days off. It waits on Office until the owner answers;
+ * approved leave shows on Home as "On leave today" and fills the attendance
+ * grid. Only the dates and a short reason: nothing a report needs.
+ */
+export async function askForLeave(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const viewer = await getViewer();
+  if (viewer.role === "owner") return { ok: false, reason: "You're the owner: just take the days." };
+  const dates = parseLeaveDates(String(form.get("from") ?? ""), String(form.get("to") ?? ""), agencyToday());
+  if (!dates.ok) return { ok: false, reason: dates.reason };
+  const reason = String(form.get("reason") ?? "").trim().replace(/\s+/g, " ").slice(0, REASON_MAX);
+
+  const mine = await db.leaveRequest.findMany({
+    where: { personId: viewer.id, status: { in: ["pending", "approved"] }, to: { gte: dates.from } },
+    select: { from: true, to: true, status: true },
+  });
+  const clash = mine.find((l) => overlaps(l, dates));
+  if (clash) {
+    const when = formatDayRange(clash.from, clash.to);
+    return { ok: false, reason: clash.status === "approved" ? `You're already off ${when}.` : `You've already asked for ${when}.` };
+  }
+
+  await db.leaveRequest.create({ data: { personId: viewer.id, from: dates.from, to: dates.to, reason } });
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

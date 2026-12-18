@@ -87,3 +87,10 @@ export function formatClock(moment: Date): string {
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** "2 to 3 Jan", "31 Dec to 2 Jan", or "2 Jan" for one day. */
+export function formatDayRange(from: Date, to: Date): string {
+  if (from.getTime() === to.getTime()) return dayMonth.format(from);
+  const sameMonth = from.getUTCMonth() === to.getUTCMonth() && from.getUTCFullYear() === to.getUTCFullYear();
+  return `${sameMonth ? dayOfMonth.format(from) : dayMonth.format(from)} to ${dayMonth.format(to)}`;
+}

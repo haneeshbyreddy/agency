@@ -121,3 +121,16 @@
     justify-content: flex-start;
   }
 }
+
+/* An owner-strip note that opens where it's answered (Office). Reads as text until pointed at. */
+.noteLink {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--ink);
+}
+
+.noteLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

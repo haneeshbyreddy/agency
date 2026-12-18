@@ -50,3 +50,34 @@
   font-size: var(--text-small);
   color: var(--ink);
 }
+
+/* The viewer's own leave, quietly, under Mark in: asked, approved, or not. */
+.leaveLines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+  text-align: right;
+}
+
+/* The Ask for leave form, opened in place under the title. */
+.leaveForm {
+  margin-top: 28px;
+}
+
+.leaveFields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.leaveHint {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}

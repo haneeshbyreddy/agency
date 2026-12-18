@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { agencyToday, dueWords, formatClock, formatLongDay } from "./dates";
+import { agencyToday, dueWords, formatClock, formatDayRange, formatLongDay } from "./dates";
 import { formatRupees } from "./money";
 
 const today = new Date("2026-12-18T00:00:00Z"); // a Friday
@@ -25,4 +25,10 @@ describe("formats", () => {
   it("writes a morning time plainly", () => assert.equal(formatClock(new Date("2026-12-18T04:12:00Z")), "9:42"));
   it("marks the afternoon", () => assert.equal(formatClock(new Date("2026-12-18T08:35:00Z")), "2:05 pm"));
   it("writes rupees the Indian way", () => assert.equal(formatRupees(310000), "₹3,10,000"));
+});
+
+describe("day ranges", () => {
+  it("names the month once inside one month", () => assert.equal(formatDayRange(day(15), day(16)), "2 to 3 Jan"));
+  it("names both months across a month end", () => assert.equal(formatDayRange(day(13), day(15)), "31 Dec to 2 Jan"));
+  it("is just the day for one day", () => assert.equal(formatDayRange(day(1), day(1)), "19 Dec"));
 });

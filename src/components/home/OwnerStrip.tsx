@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Bubble } from "@/components/Bubble";
 import { Highlight } from "@/components/Highlight";
 import { SummaryCard } from "@/components/SummaryCard";
@@ -17,7 +18,15 @@ export function OwnerStrip({ summary }: { summary: OwnerSummary }) {
           tilt={-0.8}
           figure={formatRupees(due)}
           caption="due from clients"
-          note={overdue > 0 ? <Highlight>{formatRupees(overdue)} overdue</Highlight> : "Nothing overdue"}
+          note={
+            overdue > 0 ? (
+              <Link href="/office#money" className={styles.noteLink}>
+                <Highlight>{formatRupees(overdue)} overdue</Highlight>
+              </Link>
+            ) : (
+              "Nothing overdue"
+            )
+          }
           sticker={{ name: "money", at: { right: -14, top: -24 } }}
         />
         <SummaryCard
@@ -39,7 +48,15 @@ export function OwnerStrip({ summary }: { summary: OwnerSummary }) {
           tilt={-0.4}
           figure={pendingLeave > 0 ? plural(pendingLeave, "request") : "No requests"}
           caption="for leave"
-          note={pendingLeave > 0 ? <Highlight>Waiting for your answer</Highlight> : "Nothing to answer"}
+          note={
+            pendingLeave > 0 ? (
+              <Link href="/office#leave" className={styles.noteLink}>
+                <Highlight>Waiting for your answer</Highlight>
+              </Link>
+            ) : (
+              "Nothing to answer"
+            )
+          }
           sticker={pendingLeave > 0 ? { name: "envelope", tilt: -9, at: { right: -12, top: -22 } } : undefined}
         />
       </div>

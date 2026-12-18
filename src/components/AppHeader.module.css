@@ -10,6 +10,7 @@
 
 /* A stand-in wordmark. */
 .wordmark {
+  transition: color var(--dur-instant) var(--ease-settle);
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   font-size: var(--display-wordmark);
@@ -33,6 +34,15 @@
   transition:
     background-color var(--dur-instant) var(--ease-settle),
     color var(--dur-instant) var(--ease-settle);
+}
+
+.navLink:hover {
+  background: var(--line-faint);
+  color: var(--ink);
+}
+
+.navLink:active {
+  background: var(--line);
 }
 
 .navLink[aria-current="page"],
@@ -59,6 +69,15 @@
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: var(--text-body);
+  transition: border-color var(--dur-instant) var(--ease-settle);
+}
+
+.searchInput:hover {
+  border-color: var(--text-soft);
+}
+
+.searchInput:focus {
+  border-color: var(--ink);
 }
 
 .searchInput::placeholder {
