@@ -1,7 +1,9 @@
-import Link from "next/link";
 import { signOut, signOutEverywhere } from "@/app/signin/actions";
-import { Button, LinkButton } from "@/components/Button";
+import { Button, LinkButton, TextLink } from "@/components/Button";
+import { fieldStyles } from "@/components/Field";
+import { Bar } from "@/components/MoneyFigure";
 import { Panel, PanelLabel } from "@/components/Panel";
+import { RolePill } from "@/components/RolePill";
 import type { LeaveYear } from "@/lib/leaveBalance";
 import { joinedWords, leaveWords, roleWords } from "./meRules";
 import styles from "./me.module.css";
@@ -32,13 +34,13 @@ export function AccountPanel({ email, role, title, joinedOn, leave }: Props) {
           <dt>Signs in with</dt>
           <dd>
             <span className={styles.email}>{email ?? "No address yet"}</span>
-            <span className={styles.hint}>{owner ? "Google. Change it from your own page on People." : "Google. Only an owner can change this address."}</span>
+            <span className={fieldStyles.hint}>{owner ? "Google. Change it from your own page on People." : "Google. Only an owner can change this address."}</span>
           </dd>
         </div>
         <div className={styles.fact}>
           <dt>Role</dt>
           <dd>
-            <span className={styles.rolePill}>{r.pill}</span>
+            <RolePill role={role} />
             {r.title && <> {r.title}</>}
           </dd>
         </div>
@@ -51,13 +53,11 @@ export function AccountPanel({ email, role, title, joinedOn, leave }: Props) {
             <dt>Paid leave</dt>
             <dd>
               <span className={styles.leaveFigure}>{days.figure}</span> <span className={styles.soft}>{days.caption}</span>
-              <div className={styles.bar} aria-hidden="true">
-                <div className={styles.fill} style={{ width: `${days.percent}%` }} />
-              </div>
+              <Bar percent={days.percent} className={styles.bar} />
               {!owner && (
-                <Link href="/" className={styles.quietLink}>
+                <TextLink href="/" className={styles.askLeave}>
                   Ask for leave
-                </Link>
+                </TextLink>
               )}
             </dd>
           </div>

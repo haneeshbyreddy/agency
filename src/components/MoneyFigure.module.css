@@ -12,8 +12,11 @@
   color: var(--text-soft);
 }
 
-.bar {
+.barSpace {
   margin-top: 16px;
+}
+
+.bar {
   height: 8px;
   overflow: hidden;
   border-radius: var(--radius-pill);

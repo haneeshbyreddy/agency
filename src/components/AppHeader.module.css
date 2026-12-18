@@ -30,6 +30,11 @@
   gap: 8px;
 }
 
+/* Me · People · Agency, under a settings headline. */
+.settingsTabs {
+  margin-top: 28px;
+}
+
 /*
  * Each place is a pill you can press, drawn like the sort pills and the
  * Final-only toggle: an outline at rest, the faint fill and an ink edge on

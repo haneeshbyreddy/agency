@@ -25,3 +25,14 @@
 .crumbs a:active {
   color: var(--ink);
 }
+
+.back {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .back {
+    margin-top: 20px;
+  }
+}

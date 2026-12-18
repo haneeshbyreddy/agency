@@ -21,6 +21,14 @@ export function LinkButton({ className, type = "button", ...rest }: ComponentPro
   return <button type={type} className={[styles.link, className].filter(Boolean).join(" ")} {...rest} />;
 }
 
+/** A link that looks like LinkButton: "← People", "Ask for leave", "See all". */
+export function TextLink({ className, ...rest }: ComponentPropsWithoutRef<typeof Link>) {
+  return <Link className={[styles.link, className].filter(Boolean).join(" ")} {...rest} />;
+}
+
+/** LinkButton's look, for a <summary> that folds older lines away (Fold). */
+export const linkClass = styles.link;
+
 /**
  * A small pill that is on or off: a sort ("A to Z") or a filter ("Video",
  * "Final only"). On reads as a filled black pill.

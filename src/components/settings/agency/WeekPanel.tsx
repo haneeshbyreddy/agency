@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { fieldStyles, FormError } from "@/components/Field";
 import { ConflictNote, fieldProblem, SaveButton, Segmented } from "@/components/form";
-import { HeightTween } from "@/components/job/Changing";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { AppliesFrom, type MonthChoice } from "./AppliesFrom";
 import { PlannedNote } from "./PlannedNote";
@@ -71,10 +71,10 @@ export function WeekPanel({ workingDays, was, days, months, planned }: Props) {
               onApply={() => form.save(months[0].value, { only: "workingDays", onSaved: saved })}
             />
           )}
-          <p className={styles.hint}>Days that are off show as stripes in the attendance grid and never count as absent.</p>
+          <p className={`${fieldStyles.hint} ${styles.below}`}>Days that are off show as stripes in the attendance grid and never count as absent.</p>
           {open && (
             <div className={`${styles.saveLine} ${fieldStyles.reveal}`}>
-              <SaveButton state={form.state} unchanged={!form.changed} onRetry={form.retry} size="small">
+              <SaveButton state={form.state} unchanged={!form.changed} onRetry={form.retry}>
                 Save working week
               </SaveButton>
               <AppliesFrom months={months} value={month} onChange={setMonth} problem={fieldProblem(form.state, "month")} />

@@ -2,7 +2,7 @@
 
 import { Field, fieldStyles, FormError } from "@/components/Field";
 import { ConflictNote, fieldProblem, SaveButton } from "@/components/form";
-import { HeightTween } from "@/components/job/Changing";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { useRulesForm } from "./useRulesForm";
 import styles from "./agency.module.css";
@@ -49,10 +49,10 @@ export function NamePanel({ name, was, max }: { name: string; was: string; max: 
             </div>
           </div>
           <FormError>{fieldProblem(form.state, "name")}</FormError>
-          <p className={styles.hint}>The header shows the name with a full stop after it.</p>
+          <p className={`${fieldStyles.hint} ${styles.below}`}>The header shows the name with a full stop after it.</p>
           {open && (
             <div className={`${styles.saveLine} ${fieldStyles.reveal}`}>
-              <SaveButton state={form.state} unchanged={!form.changed} onRetry={form.retry} size="small">
+              <SaveButton state={form.state} unchanged={!form.changed} onRetry={form.retry}>
                 Save name
               </SaveButton>
               <span className={styles.applies}>Changes the header at once.</span>

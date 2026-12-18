@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Crumbs } from "@/components/Crumbs";
+import { BackLink } from "@/components/Crumbs";
 import { PageHead } from "@/components/PageHead";
 import { InviteForm } from "@/components/settings/people/InviteForm";
 import styles from "@/components/settings/people/people.module.css";
@@ -17,7 +17,7 @@ export default async function InvitePage() {
   await requireOwner();
   return (
     <>
-      <Crumbs trail={[{ href: "/settings/people", label: "People" }]} here="Add someone" />
+      <BackLink href="/settings/people">People</BackLink>
       <section className={styles.inviteHead} aria-label="Add someone">
         <PageHead name="Add someone" tag="Settings · only owners">
           Add someone to the list.

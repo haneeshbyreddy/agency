@@ -1,24 +1,5 @@
 /* People (/settings/people) and Invite (/settings/people/new). Settings stay calm: plain rows, one Highlight in the headline. */
 
-/* ── The headline, and Invite someone on its right ─────────── */
-
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  padding-top: 40px;
-}
-
-.heroAction {
-  padding-bottom: 4px;
-}
-
-.tabs {
-  margin-top: 28px;
-}
-
 /* ── The table ────────────────────────────────────────────── */
 
 .table {
@@ -69,25 +50,6 @@
   color: var(--text-soft);
 }
 
-/* Owner or Staff: a flat pill in ink, never a stage pastel. */
-.role {
-  display: inline-block;
-  padding: 2px 8px;
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius-tag-small);
-  background: var(--paper);
-  font-size: var(--text-label);
-  font-weight: var(--weight-semibold);
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
-.owner {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .status {
   font-size: var(--text-small);
   white-space: nowrap;
@@ -105,79 +67,12 @@
   margin-top: 20px;
 }
 
-/* ── Closed logins: a dashed drawer, folded by default, like Parked on Home ── */
-
-.drawer {
-  margin-top: 20px;
-  background: var(--paper);
-  border: 1.5px dashed var(--parked-dash);
-  border-radius: var(--radius-panel);
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: var(--radius-panel);
-  font-size: var(--text-name);
-  font-weight: var(--weight-semibold);
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-  transition: background-color var(--dur-instant) var(--ease-settle);
-}
-
-.drawer[open] .summary {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.summary:hover {
-  background: var(--line-faint);
-}
-
-.summary:active {
-  background: var(--line);
-}
-
-.summary::-webkit-details-marker {
-  display: none;
-}
-
-.summaryHint {
-  font-weight: var(--weight-regular);
-  color: var(--text-soft);
-}
-
-/* Opens like the Parked drawer: the height grows, then the lines fade in. */
-.drawer::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition:
-    block-size var(--dur-base) var(--ease-move),
-    content-visibility var(--dur-base) allow-discrete;
-}
-
-.drawer[open]::details-content {
-  block-size: auto;
-  transition:
-    block-size var(--dur-base) var(--ease-settle),
-    content-visibility var(--dur-base) allow-discrete;
-}
+/* ── Closed logins, in the dashed Drawer, folded by default like Parked on Home ── */
 
 .closedList {
   margin: 0;
-  padding: 0 20px 14px;
+  padding: 0;
   list-style: none;
-  opacity: 0;
-  transition: opacity var(--dur-quick) var(--ease-move);
-}
-
-.drawer[open] .closedList {
-  opacity: 1;
-  transition: opacity var(--dur-quick) var(--ease-settle) var(--dur-base);
 }
 
 .closedLine {
@@ -216,13 +111,6 @@
   align-items: center;
   gap: 10px;
   margin-left: auto;
-}
-
-/* Errors are ink and bold, never red. */
-.problem {
-  margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
 }
 
 /* ── Loading: still rows, no shimmer ──────────────────────── */
@@ -300,8 +188,9 @@
 
 /* ── Invite ───────────────────────────────────────────────── */
 
+/* Under ← People, at the same distance as a person's page. */
 .inviteHead {
-  padding-top: 24px;
+  padding-top: 18px;
 }
 
 .inviteGrid {
@@ -314,24 +203,6 @@
 
 .fields {
   margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.wide {
-  grid-column: 1 / -1;
-}
-
-.hint {
-  font-size: var(--text-small);
-  line-height: 1.45;
-  color: var(--text-soft);
-}
-
-/* A refused field takes an ink edge; the words under it say what to do. (Scoped, so it wins over the shared input's own edge.) */
-.fields .invalid {
-  border-color: var(--ink);
 }
 
 /* Staff or Owner, side by side on a laptop. */
@@ -403,10 +274,6 @@
 }
 
 @media (max-width: 640px) {
-  .fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .roles > [role="radiogroup"] {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -83,14 +83,6 @@
   color: var(--text-soft);
 }
 
-/* An empty state inside a panel: one plain sentence, in the soft ink. */
-.quiet {
-  margin: 14px 0 0;
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--text-soft);
-}
-
 .after {
   margin-top: 14px;
 }
@@ -102,20 +94,9 @@
   margin-top: 14px;
 }
 
-/* A block that eases to its new height (HeightTween): it holds its children's margins, so wrapping changes nothing at rest. */
-.tween {
-  display: flow-root;
-}
-
-/* Only while the height moves: what is outside the moving edge is hidden. */
-.tweening {
+/* A line closing up as it goes (GoesAway): what is outside the moving edge is hidden. */
+.goingAway {
   overflow: clip;
-}
-
-/* A quiet text action waiting on the server. */
-.busyLink:disabled {
-  color: var(--text-soft);
-  cursor: progress;
 }
 
 .inlineForm {
@@ -159,39 +140,14 @@
   gap: 4px;
 }
 
+/* "Show 2 older files" (Fold), under a line like the one between rows. */
 .older {
   border-top: 1px solid var(--line-faint);
 }
 
-.olderSummary {
-  padding: 12px 0 2px;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  list-style: none;
-  cursor: pointer;
-  transition:
-    text-decoration-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle);
-}
-
-/* Like a link button: the underline darkens on hover, the words soften on press. */
-.olderSummary:hover {
-  text-decoration-color: var(--ink);
-}
-
-.olderSummary:active {
-  color: var(--text-soft);
-}
-
-.olderSummary::-webkit-details-marker {
-  display: none;
-}
-
-.older[open] .olderSummary {
-  display: none;
+/* The older files fade in through FileFlip, so the fold's own fade stays out of it. */
+.older[open] > .fileList {
+  animation: none;
 }
 
 /* Where a new file comes in: a dashed edge, like a place to drop something. */
@@ -339,25 +295,7 @@
   background: var(--paper);
 }
 
-.earlier .olderSummary {
-  padding: 14px 0 0;
-}
-
-.earlier[open] .olderSummary {
-  display: none;
-}
-
-/* Opening the fold: the earlier lines fade in where the link was (drawer, quick). Files do the same through FileFlip. */
-.earlier[open] > .history {
-  animation: foldIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes foldIn {
-  from {
-    opacity: 0;
-  }
-}
-
+/* "Show 4 earlier changes" (Fold) sits above the latest lines; open, the earlier ones lead into them. */
 .earlier + .history {
   margin-top: 11px;
 }

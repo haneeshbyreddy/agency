@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { saveBrief } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
 import { FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
-import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
 
@@ -82,7 +83,7 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
             {brief ? (
               <p className={styles.briefText}>{brief}</p>
             ) : (
-              <p className={styles.quiet}>No brief yet. A few lines on what the client asked for is enough.</p>
+              <EmptyState inline>No brief yet. A few lines on what the client asked for is enough.</EmptyState>
             )}
             <LinkButton ref={editButton} onClick={() => {
                 setWas(brief);

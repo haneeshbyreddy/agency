@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
-import { PageHead } from "@/components/PageHead";
+import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import { FileSearch } from "@/components/files/FileSearch";
 import styles from "@/components/files/files.module.css";
 import { kindsOnOffer, readFilters, tagWords } from "@/lib/fileSearch";
@@ -28,7 +28,7 @@ export default async function FilesPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className={styles.hero} aria-label="Files">
+      <section className={pageHeadStyles.row} aria-label="Files">
         <PageHead name="Files" tag={tagWords(files.length, finals)} sticker="folder">
           Every file on every job, in one search.
         </PageHead>

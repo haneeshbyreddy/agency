@@ -5,7 +5,8 @@ type AvatarProps = {
   you?: boolean;
   /** Helps on the job: a dashed edge, like the chip of a job you help on. */
   helper?: boolean;
-  size?: "sm" | "md" | "lg";
+  /** sm stacked on a client card, md in rows, lg in the avatar menu, xl on Me. */
+  size?: "sm" | "md" | "lg" | "xl";
   /** Accessible name. Leave out when the name is written next to it. */
   label?: string;
   /** Their Google photo, when they chose it on Me. Initials otherwise. */

@@ -6,6 +6,7 @@ import { monthOf, salaryFor, type SalaryEntry } from "./history";
 import { parseRupees, tidy } from "./jobFields";
 import type { LeaveYear } from "./leaveBalance";
 import { formatRupees } from "./money";
+import { halves } from "./numbers";
 import type { Viewer } from "./viewer";
 
 // People, the owner's list of everyone (/settings/people), and Invite
@@ -105,11 +106,8 @@ export function joinedWords(joinedOn: Date, today: Date): string {
   return `starts ${ahead < 183 ? formatDayMonth(joinedOn) : dayMonthYear(joinedOn)}`;
 }
 
-/** Half days are written as halves: "6.5". */
-const days = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
-
-/** "7 of 12": what's left of the year's paid leave. */
-export const leaveWords = (balance: Pick<LeaveYear, "left" | "total">) => `${days(balance.left)} of ${days(balance.total)}`;
+/** "7 of 12", "6½ of 12": what's left of the year's paid leave. */
+export const leaveWords = (balance: Pick<LeaveYear, "left" | "total">) => `${halves(balance.left)} of ${halves(balance.total)}`;
 
 /** "Active", or "Invited 16 Dec · not signed in". */
 export function statusWords(p: Pick<PersonFacts, "status" | "invitedAt">): string {

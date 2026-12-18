@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
+import { EmptyState } from "@/components/EmptyState";
 import { Flip } from "@/components/Flip";
+import { Fold } from "@/components/Fold";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { plural } from "@/lib/dates";
 import type { HistoryLine } from "@/lib/job";
@@ -35,14 +37,13 @@ export function HistoryPanel({ history }: { history: HistoryLine[] }) {
     <Panel as="section" padded aria-labelledby="history-title">
       <PanelLabel id="history-title">How it moved</PanelLabel>
       {history.length === 0 ? (
-        <p className={styles.quiet}>It hasn&apos;t moved yet.</p>
+        <EmptyState inline>It hasn&apos;t moved yet.</EmptyState>
       ) : (
         <Flip as="div">
           {earlier.length > 0 && (
-            <details className={styles.earlier}>
-              <summary className={styles.olderSummary}>Show {plural(earlier.length, "earlier change")}</summary>
+            <Fold label={`Show ${plural(earlier.length, "earlier change")}`} className={styles.earlier}>
               <ol className={styles.history}>{earlier.map((h) => line(h, false))}</ol>
-            </details>
+            </Fold>
           )}
           <ol className={styles.history}>{latest.map((h) => line(h, true))}</ol>
         </Flip>

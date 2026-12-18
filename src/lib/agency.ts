@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { SettingKey } from "@/generated/prisma/enums";
-import { agencyDateOf, daysBetween, formatDayMonth, isoDay, parseIsoDay, plural } from "./dates";
+import { agencyDateOf, daysBetween, formatDayMonthYear, isoDay, parseIsoDay, plural } from "./dates";
 import { lopDivisor, monthOf, monthWords, nextMonth, readRule, RULE_KEYS, rulesFor, writeRule, type RuleKey, type Rules, type SettingEntry } from "./history";
 import { formatRupees } from "./money";
 
@@ -282,11 +282,6 @@ export function readHoliday(text: string | null): { date: Date; name: string } |
   return date ? { date, name: text!.slice(11) } : null;
 }
 
-/** "14 Jan", or "14 Jan 2027" outside this year. */
-export function dayWords(date: Date, today: Date): string {
-  return date.getUTCFullYear() === today.getUTCFullYear() ? formatDayMonth(date) : `${formatDayMonth(date)} ${date.getUTCFullYear()}`;
-}
-
 /** A new holiday checked: a real day this year or next, and a name. The database says if it's taken or settled. */
 export function readHolidayInput(raw: { date?: unknown; name?: unknown }, today: Date): { date: Date; name: string } | Refusal {
   const date = typeof raw.date === "string" ? parseIsoDay(raw.date) : null;
@@ -320,14 +315,14 @@ export function whenWords(moment: Date, today: Date): string {
   const ago = daysBetween(day, today);
   if (ago === 0) return "today";
   if (ago === 1) return "yesterday";
-  return dayWords(day, today);
+  return formatDayMonthYear(day, today);
 }
 
 /** What a change did, after the name of who did it: "moved pay day to the 5th of the next month". */
 export function changeWords(key: SettingKey, oldValue: string | null, newValue: string | null, today: Date): string {
   if (key === "holidayAdded" || key === "holidayRemoved") {
     const h = readHoliday(key === "holidayAdded" ? newValue : (oldValue ?? newValue));
-    const what = h ? `${h.name} on ${dayWords(h.date, today)}` : "one";
+    const what = h ? `${h.name} on ${formatDayMonthYear(h.date, today)}` : "one";
     return key === "holidayAdded" ? `added a holiday: ${what}` : `removed a holiday: ${what}`;
   }
   const was = oldValue === null ? undefined : readRule(key, oldValue);

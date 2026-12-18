@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { devLoginEnabled } from "@/auth";
-import { Button } from "@/components/Button";
+import { Button, TextLink } from "@/components/Button";
 import { PageTitle } from "@/components/PageTitle";
 import { CopyNote } from "@/components/signin/CopyNote";
 import { Door } from "@/components/signin/Door";
@@ -137,9 +136,7 @@ function DevSignIn() {
   if (!devLoginEnabled) return null;
   return (
     <p className={styles.dev}>
-      <Link href="/signin/dev" className={styles.devLink}>
-        Development sign-in
-      </Link>
+      <TextLink href="/signin/dev">Development sign-in</TextLink>
     </p>
   );
 }

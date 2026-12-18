@@ -1,0 +1,35 @@
+/* A dated history, newest first (ChangeList): plain lines with faint rules, as on the identity boards. */
+
+.label {
+  margin-top: 20px;
+}
+
+.list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-faint);
+}
+
+.lead {
+  font-weight: var(--weight-bold);
+}
+
+.when {
+  color: var(--text-soft);
+}
+
+/* Closed, the fold's link sits under a rule like the lines above it; open, the lines bring their own. */
+.earlier > summary {
+  border-top: 1px solid var(--line-faint);
+}
+
+.earlier .list {
+  margin-top: 0;
+}

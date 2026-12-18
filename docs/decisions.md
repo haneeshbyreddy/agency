@@ -213,3 +213,23 @@ Six screens were built in parallel against their boards; these are the calls mad
 | A confirmed month's grid | Drawn from its stored rules | It must look the way it was paid. |
 | The seed's November pay run | Worked out by the same code Office uses | Stored lines and Office's own sums must agree. |
 | Proving money stays on the server | `src/app/staffMoney.e2e.test.ts` reads every page staff can reach and looks for every amount in the database, written any way the app writes money; a control first finds them on an owner's pages | A test that can't see money would pass for the wrong reason. |
+
+## Polish, consistency (19 December 2026)
+
+One pass over every screen for the same thing drawn or said the same way. Each copy of a §4 component was replaced by the component, keeping its look; the calls that changed something a person sees:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| Half days | Written with ½ everywhere a person reads: "6½ of 12", "Add 1½ days", "half a day" (one helper, `src/lib/numbers.ts`) | People and a person's page wrote "6.5" while Office and the grid wrote "6½". |
+| A button that can't be pressed yet | Fades to 0.4 and answers neither hover nor press, "Saving…" included; a link button goes soft. New token `--fade-disabled` (the identity boards' value) | There were three looks: soft text, a progress cursor, and a job-only class. |
+| Save buttons on Agency | Name and Working week at the full size, like Pay | The board draws every settings save at one size. |
+| A person's profile button | "Save changes", as on Me | Same action, same words. |
+| Invite's way back | "← People", as on a person's page, at the same distance | The board draws it so; two pages under People went back two ways. |
+| Owner pill on Me | Ink, as on People (RolePill) | Owner is ink and Staff outlined, wherever a role shows. |
+| A client card's lead avatars | The small Avatar (32px) | The card overrode it to 35px; the board's are 32px. |
+| Dates in histories | "28 Mar" this year, "4 Mar 2024" otherwise, on Agency, a person and Office (`formatDayMonthYear`) | Three copies wrote it three ways. |
+| Empty lines inside a panel | `EmptyState inline`: one quiet sentence | Five panels had their own `.quiet` paragraph. |
+| Hint, note, refusal and the field grid on forms | One set in `Field.module.css`; a refused field gets the ink edge from there | The settings modules and Home's two forms each kept a copy; New client's name clash had no edge at all. |
+| The head row on nav and settings pages | One row (`pageHeadStyles`), with the side note under the headline on a phone | Seven pages each had a copy with gaps of 16 to 24px and three bottom paddings. |
+| The Office month links, a client's "See all files", the door's development link | TextLink: ink, underlined, small and semibold | Each was hand-drawn; the door's was soft, the rest ink. |
+| Closed logins and Parked | One Drawer | The same dashed drawer was written twice. |

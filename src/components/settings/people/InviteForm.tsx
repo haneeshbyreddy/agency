@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { invite, type InviteResult } from "@/app/(app)/settings/people/actions";
 import { Button, ButtonLink } from "@/components/Button";
-import { fieldStyles } from "@/components/Field";
+import { FormError, fieldStyles } from "@/components/Field";
+import { ChoiceCards, SaveButton, TextField, fieldProblem, useSave } from "@/components/form";
 import { Panel, PanelLabel } from "@/components/Panel";
-import { ChoiceCards, SaveButton, fieldProblem, useSave, type SaveState } from "@/components/form";
 import styles from "./people.module.css";
 
 type Added = Extract<InviteResult, { ok: true }>["added"];
-type FieldName = "fullName" | "title" | "email" | "joinedOn" | "salary" | "role";
 
 /** How long "Copied" stays on the button: as long as "Saved" does. */
 const COPIED_FOR_MS = 2000;
@@ -53,36 +52,30 @@ export function InviteForm({ today }: { today: string }) {
   }
 
   const first = firstName(name);
-  const f = {
-    fullName: describe(ids, "fullName", state),
-    title: describe(ids, "title", state),
-    email: describe(ids, "email", state, "A Gmail or a Google Workspace address. It must match exactly, or the door stays shut."),
-    joinedOn: describe(ids, "joinedOn", state),
-    salary: describe(ids, "salary", state, "Leave empty if they're not on the pay run."),
-    role: describe(ids, "role", state),
-  };
+  const problem = (field: string) => fieldProblem(state, field);
 
   return (
     <div className={styles.inviteGrid}>
       <Panel as="section" padded aria-labelledby={`${ids}-who`}>
         <PanelLabel id={`${ids}-who`}>Who are they</PanelLabel>
         <form ref={form} onSubmit={submit} noValidate>
-          <div className={styles.fields}>
-            <Line field={f.fullName} label="Full name">
-              <input {...inputProps(f.fullName)} autoComplete="off" onChange={(e) => setName(e.target.value)} />
-            </Line>
-            <Line field={f.title} label="Title">
-              <input {...inputProps(f.title)} autoComplete="off" />
-            </Line>
-            <Line field={f.email} label="Google address they'll sign in with" wide>
-              <input {...inputProps(f.email)} type="email" inputMode="email" autoComplete="off" autoCapitalize="none" spellCheck={false} />
-            </Line>
-            <Line field={f.joinedOn} label="Joins on">
-              <input {...inputProps(f.joinedOn)} type="date" defaultValue={today} />
-            </Line>
-            <Line field={f.salary} label="Monthly salary">
-              <input {...inputProps(f.salary)} inputMode="numeric" autoComplete="off" />
-            </Line>
+          <div className={`${fieldStyles.grid} ${styles.fields}`}>
+            <TextField label="Full name" name="fullName" autoComplete="off" onChange={(e) => setName(e.currentTarget.value)} problem={problem("fullName")} />
+            <TextField label="Title" name="title" autoComplete="off" problem={problem("title")} />
+            <TextField
+              wide
+              label="Google address they'll sign in with"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              hint="A Gmail or a Google Workspace address. It must match exactly, or the door stays shut."
+              problem={problem("email")}
+            />
+            <TextField label="Joins on" name="joinedOn" type="date" defaultValue={today} problem={problem("joinedOn")} />
+            <TextField label="Monthly salary" name="salary" inputMode="numeric" autoComplete="off" hint="Leave empty if they're not on the pay run." problem={problem("salary")} />
           </div>
 
           <div className={styles.roles}>
@@ -95,11 +88,11 @@ export function InviteForm({ today }: { today: string }) {
                 { value: "owner", label: "Owner", hint: "Sees and changes everything" },
               ]}
             />
-            <Problem field={f.role} />
+            <FormError>{problem("role")}</FormError>
           </div>
 
           <div className={styles.submit}>
-            <SaveButton state={state} onRetry={() => retry()} beside={<span className={styles.hint}>Nothing is sent. You share the note yourself.</span>}>
+            <SaveButton state={state} onRetry={() => retry()} beside={<span className={fieldStyles.hint}>Nothing is sent. You share the note yourself.</span>}>
               {first ? `Add ${first} to the list` : "Add them to the list"}
             </SaveButton>
           </div>
@@ -108,55 +101,6 @@ export function InviteForm({ today }: { today: string }) {
 
       {added && <AddedNote key={added.email} added={added} />}
     </div>
-  );
-}
-
-// ── Fields ────────────────────────────────────────────────
-
-type Described = { id: string; name: FieldName; problem: string | null; problemId: string; hint?: string; hintId: string };
-
-function describe(ids: string, name: FieldName, state: SaveState, hint?: string): Described {
-  return { id: `${ids}-${name}`, name, problem: fieldProblem(state, name), problemId: `${ids}-${name}-problem`, hint, hintId: `${ids}-${name}-hint` };
-}
-
-/** The input's own attributes: its label, its hint or its problem, and an ink edge when refused. */
-function inputProps(f: Described) {
-  return {
-    id: f.id,
-    name: f.name,
-    "aria-invalid": f.problem ? true : undefined,
-    "aria-describedby": f.problem ? f.problemId : f.hint ? f.hintId : undefined,
-    className: [fieldStyles.input, f.problem && styles.invalid].filter(Boolean).join(" "),
-  };
-}
-
-function Line({ field, label, wide, children }: { field: Described; label: string; wide?: boolean; children: ReactNode }) {
-  return (
-    <div className={[fieldStyles.field, wide && styles.wide].filter(Boolean).join(" ")}>
-      <label htmlFor={field.id} className={fieldStyles.label}>
-        {label}
-      </label>
-      {children}
-      {field.problem ? (
-        <Problem field={field} />
-      ) : (
-        field.hint && (
-          <span id={field.hintId} className={styles.hint}>
-            {field.hint}
-          </span>
-        )
-      )}
-    </div>
-  );
-}
-
-/** What's wrong with a field, under it: ink and bold, never red. */
-function Problem({ field }: { field: Described }) {
-  if (!field.problem) return null;
-  return (
-    <p id={field.problemId} className={fieldStyles.error} role="alert">
-      {field.problem}
-    </p>
   );
 }
 
@@ -232,9 +176,7 @@ function CopyButton({ note, noteId }: { note: string; noteId: string }) {
         {shown === "copied" ? "Copied the note." : ""}
       </span>
       {shown === "select" && (
-        <p className={styles.problem} role="alert">
-          Couldn&apos;t copy it. The note is selected: copy it from there.
-        </p>
+        <FormError>Couldn&apos;t copy it. The note is selected: copy it from there.</FormError>
       )}
     </>
   );

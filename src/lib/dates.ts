@@ -77,6 +77,12 @@ export function formatDayMonth(date: Date): string {
   return dayMonth.format(date);
 }
 
+/** "28 Mar" in today's year, "4 Mar 2024" in any other. */
+export function formatDayMonthYear(date: Date, today: Date): string {
+  const words = dayMonth.format(date);
+  return date.getUTCFullYear() === today.getUTCFullYear() ? words : `${words} ${date.getUTCFullYear()}`;
+}
+
 /** "9:42", or "2:05 pm" in the afternoon. */
 export function formatClock(moment: Date): string {
   const parts = fmt({ hour: "numeric", minute: "2-digit", hour12: true }, AGENCY_TZ).formatToParts(moment);

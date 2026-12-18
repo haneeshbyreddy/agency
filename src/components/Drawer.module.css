@@ -1,0 +1,88 @@
+.drawer {
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1.5px dashed var(--parked-dash);
+  border-radius: var(--radius-panel);
+}
+
+/*
+ * The whole closed drawer is the thing you press, like a quiet button: it
+ * fills faintly on hover and a step more on press, at once (Motion board:
+ * colour on press is instant). Open, only its top line does.
+ */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  /* The drawer's own radius: a summary inherits from its slot, not from <details>. */
+  border-radius: var(--radius-panel);
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-instant) var(--ease-settle);
+}
+
+.drawer[open] .summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.summary:hover {
+  background: var(--line-faint);
+}
+
+.summary:active {
+  background: var(--line);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.hint {
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+}
+
+/*
+ * Drawer opens (Motion board): the height grows, then what's inside fades in,
+ * so you stay where you are on the page. Closing folds it away at once: the
+ * contents fade as the height goes (move: it is going somewhere).
+ */
+.drawer::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--dur-base) var(--ease-move),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+/* Open, nothing is clipped: a lifted chip's shadow can spill over the edge. */
+.drawer[open]::details-content {
+  block-size: auto;
+  overflow: visible;
+  transition:
+    block-size var(--dur-base) var(--ease-settle),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.body {
+  padding: 0 20px 14px;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-move);
+}
+
+.drawer[open] .body {
+  opacity: 1;
+  transition: opacity var(--dur-quick) var(--ease-settle) var(--dur-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    opacity: 1;
+  }
+}

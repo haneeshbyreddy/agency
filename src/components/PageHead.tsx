@@ -39,3 +39,6 @@ export function PageHead({ name, tag, sticker, children, live, headlineClassName
     </div>
   );
 }
+
+/** The row PageHead sits in (`row`), its side column for the page's one button (`side`), and a quiet line there (`note`). */
+export const pageHeadStyles = { row: styles.row, side: styles.side, note: styles.note };

@@ -3,7 +3,7 @@ import { ChangingFigure } from "@/components/ChangingFigure";
 import { EmptyState } from "@/components/EmptyState";
 import { panelClass } from "@/components/Panel";
 import { PayRunTable } from "@/components/PayRunTable";
-import { halves } from "@/lib/attendance";
+import { halves } from "@/lib/numbers";
 import { plural } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 import type { OfficeData } from "@/lib/office";

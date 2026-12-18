@@ -9,12 +9,15 @@ export function Panel<T extends ElementType = "div">({ as, padded, className, ..
   return <Tag className={[styles.panel, padded && styles.padded, className].filter(Boolean).join(" ")} {...rest} />;
 }
 
-/** A panel's small uppercase label: "FILES", "STAGE". */
-export function PanelLabel({ id, children }: { id?: string; children: React.ReactNode }) {
+/**
+ * A panel's small uppercase label: "FILES", "STAGE". The same label heads a
+ * part inside a panel ("HISTORY" under Pay), as an h3.
+ */
+export function PanelLabel({ id, as: Tag = "h2", className, children }: { id?: string; as?: "h2" | "h3"; className?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className={styles.label}>
+    <Tag id={id} className={[styles.label, className].filter(Boolean).join(" ")}>
       {children}
-    </h2>
+    </Tag>
   );
 }
 

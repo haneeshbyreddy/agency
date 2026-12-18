@@ -4,6 +4,7 @@
 
 import { addDays, agencyDateOf, daysBetween, dueWords, formatDayMonth, isoDay } from "./dates";
 import { isWorkingDay } from "./history";
+import { daysWord, halves } from "./numbers";
 
 export type Mark = "in" | "half" | "leave" | "absent";
 
@@ -57,20 +58,6 @@ export function monthLabel(month: Date): string {
 /** "Wed 9 Dec": a day in the grid, said in full for a screen reader or a tooltip. */
 export function dayName(date: Date): string {
   return `${weekday.format(date)} ${date.getUTCDate()} ${monthName(date).slice(0, 3)}`;
-}
-
-/** 15.5 → "15½", 0.5 → "½", 3 → "3". Half days are counted in halves, never as decimals. */
-export function halves(n: number): string {
-  if (n < 0) return `−${halves(-n)}`;
-  const whole = Math.floor(n);
-  const half = n - whole >= 0.5;
-  if (!half) return String(whole);
-  return whole === 0 ? "½" : `${whole}½`;
-}
-
-/** "1 day", "½ day", "6½ days". */
-export function daysWord(n: number): string {
-  return `${halves(n)} ${n === 1 || n === 0.5 ? "day" : "days"}`;
 }
 
 // ── Who was with the agency ───────────────────────────────

@@ -1,8 +1,9 @@
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { StageTrack } from "@/components/StageTrack";
 import { Sticker } from "@/components/Sticker";
 import type { JobData } from "@/lib/job";
-import { FadeOnChange, HeightTween } from "./Changing";
+import { FadeOnChange } from "./Changing";
 import { ParkForm } from "./ParkForm";
 import { StageMoves } from "./StageMoves";
 import styles from "./job.module.css";

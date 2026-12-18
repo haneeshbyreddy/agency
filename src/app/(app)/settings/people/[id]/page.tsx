@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/Crumbs";
 import { PageTitle } from "@/components/PageTitle";
 import { LeavePanel } from "@/components/settings/person/LeavePanel";
 import { LoginPanel } from "@/components/settings/person/LoginPanel";
@@ -40,9 +40,7 @@ export default async function PersonPage({ params }: Props) {
 
   return (
     <OwnWrites>
-      <Link href="/settings/people" className={`${styles.link} ${styles.back}`}>
-        ← People
-      </Link>
+      <BackLink href="/settings/people">People</BackLink>
 
       <section className={styles.hero} aria-label="This person">
         <PageTitle

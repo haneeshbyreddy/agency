@@ -42,28 +42,6 @@
   margin: 28px 0 0;
 }
 
-/* Quiet: an underlined small link, like Rename on a job. */
-.devLink {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  color: var(--text-soft);
-  text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  transition:
-    color var(--dur-instant) var(--ease-settle),
-    text-decoration-color var(--dur-instant) var(--ease-settle);
-}
-
-.devLink:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
-.devLink:active {
-  color: var(--text-soft);
-}
-
 /* The welcome moment: Open Home rises once the name is written, in case Home is slow to open itself. */
 .later {
   margin-top: 30px;

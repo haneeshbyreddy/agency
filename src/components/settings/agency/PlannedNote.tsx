@@ -1,6 +1,7 @@
 "use client";
 
 import { LinkButton } from "@/components/Button";
+import { fieldStyles } from "@/components/Field";
 import styles from "./agency.module.css";
 
 type Props = {
@@ -19,7 +20,7 @@ type Props = {
  */
 export function PlannedNote({ words, first, onApply, busy }: Props) {
   return (
-    <p className={styles.planned}>
+    <p className={`${fieldStyles.note} ${styles.planned}`}>
       {words}{" "}
       <LinkButton onClick={onApply} disabled={busy}>
         Apply it from {first} instead

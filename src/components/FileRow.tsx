@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { KIND_LABEL, type FileKind } from "@/lib/files";
 import styles from "./FileRow.module.css";
@@ -19,6 +20,15 @@ type FileRowProps = {
   style?: CSSProperties;
   flipKey?: string;
 };
+
+/** The job or client in a file's second line: a quiet link in the line's own colour. */
+export function MetaLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className={styles.metaLink}>
+      {children}
+    </Link>
+  );
+}
 
 /** One file. The Final carries a black "Final" pill. */
 export function FileRow({ name, nameLabel, href, kind, isFinal, meta, action, className, style, flipKey }: FileRowProps) {

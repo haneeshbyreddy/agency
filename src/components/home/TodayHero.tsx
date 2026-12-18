@@ -4,8 +4,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import { markIn, type MarkInResult } from "@/app/(app)/actions";
 import { Bubble } from "@/components/Bubble";
 import { Button, LinkButton } from "@/components/Button";
+import { FormError } from "@/components/Field";
 import { Highlight } from "@/components/Highlight";
-import { PageHead } from "@/components/PageHead";
+import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import type { MyLeave, YouToday } from "@/lib/home";
 import { durationToken, prefersReducedMotion } from "@/lib/motion";
 import { AskLeaveForm } from "./AskLeave";
@@ -79,7 +80,7 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
 
   return (
     <>
-      <section className={styles.hero} aria-label="Today">
+      <section className={pageHeadStyles.row} aria-label="Today">
         <PageHead
           name="Today"
           tag={todayLabel}
@@ -103,7 +104,7 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
           )}
         </PageHead>
 
-        <div className={styles.side}>
+        <div className={pageHeadStyles.side}>
           {onLeave ? (
             <Bubble size="small">On leave today</Bubble>
           ) : toMark ? (
@@ -115,12 +116,8 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
               In at {markedAt}
             </Bubble>
           )}
-          {error && (
-            <span className={styles.error} role="alert">
-              {error}
-            </span>
-          )}
-          <span className={styles.meta}>{meta}</span>
+          <FormError>{error}</FormError>
+          <span className={pageHeadStyles.note}>{meta}</span>
           {leave.lines.length > 0 && (
             <ul className={styles.leaveLines} aria-label="Your leave" aria-live="polite">
               {leave.lines.map((line) => {

@@ -6,11 +6,12 @@
 
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Role } from "@/generated/prisma/enums";
-import { agencyDateOf, daysBetween, formatClock, formatDayMonth, formatDeadline, plural } from "./dates";
+import { agencyDateOf, daysBetween, formatClock, formatDayMonthYear, formatDeadline, plural } from "./dates";
 import { monthOf, monthWords, nextMonth, salaryFor } from "./history";
 import { parseRupees } from "./jobFields";
-import { toHalves, type LeaveYear } from "./leaveBalance";
+import type { LeaveYear } from "./leaveBalance";
 import { formatRupees } from "./money";
+import { daysWord, halves } from "./numbers";
 
 type Db = Pick<PrismaClient, "$transaction">;
 
@@ -22,12 +23,8 @@ const no = (problem: string, field?: string): Outcome => ({ ok: false, problem, 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const monthName = (month: Date) => MONTHS[month.getUTCMonth()];
 
-/** "28 Mar" this year, "4 Mar 2024" before it. */
-export function dayWords(moment: Date, today: Date): string {
-  const day = agencyDateOf(moment);
-  const words = formatDayMonth(day);
-  return day.getUTCFullYear() === today.getUTCFullYear() ? words : `${words} ${day.getUTCFullYear()}`;
-}
+/** The agency's day a moment fell on: "28 Mar" this year, "4 Mar 2024" before it. */
+const dayWords = (moment: Date, today: Date) => formatDayMonthYear(agencyDateOf(moment), today);
 
 /** Who did something, as the person reading says it: "you", "Ravi", or nobody (the app, when it started). */
 export const whoWords = (by: { id: string; name: string } | null, viewerId: string) => (by ? (by.id === viewerId ? "you" : by.name) : null);
@@ -258,21 +255,11 @@ export async function addSalaryChange(db: Db, by: { id: string }, personId: stri
 
 // ── Paid leave ───────────────────────────────────────────
 
-/** "7", "6.5": days are counted in halves. */
-export const daysFigure = (n: number) => String(toHalves(n));
-
-/** "half a day", "1 day", "1.5 days". */
-export function dayCount(n: number): string {
-  const d = Math.abs(toHalves(n));
-  if (d === 0.5) return "half a day";
-  return d === 1 ? "1 day" : `${daysFigure(d)} days`;
-}
-
 /** "7 of 12" and "days left · 5 taken · 2 booked". */
 export function leaveHeadline(y: LeaveYear): { figure: string; caption: string } {
   return {
-    figure: `${daysFigure(y.left)} of ${daysFigure(y.total)}`,
-    caption: [`${y.left === 1 ? "day" : "days"} left`, `${daysFigure(y.taken)} taken`, y.booked ? `${daysFigure(y.booked)} booked` : null].filter(Boolean).join(" · "),
+    figure: `${halves(y.left)} of ${halves(y.total)}`,
+    caption: [`${y.left === 1 ? "day" : "days"} left`, `${halves(y.taken)} taken`, y.booked ? `${halves(y.booked)} booked` : null].filter(Boolean).join(" · "),
   };
 }
 
@@ -284,9 +271,9 @@ export function leaveHint(y: LeaveYear, perYear: number, p: { name: string; join
   const joinYear = p.joinedOn.getUTCFullYear();
   if (joinYear > y.year) return `${p.name} starts in ${joinYear}, so paid leave starts then.`;
   const parts = [`${perYear} a year comes from Agency settings.`];
-  if (joinYear === y.year) parts.push(`${p.name} joined in ${monthName(p.joinedOn)}, so ${y.year}'s share is ${daysFigure(y.entitlement)}.`);
+  if (joinYear === y.year) parts.push(`${p.name} joined in ${monthName(p.joinedOn)}, so ${y.year}'s share is ${halves(y.entitlement)}.`);
   else parts.push("Someone who joins mid-year gets a share.");
-  if (y.carried > 0) parts.push(`${capital(dayCount(y.carried))} carried over from ${y.year - 1}.`);
+  if (y.carried > 0) parts.push(`${capital(daysWord(y.carried))} carried over from ${y.year - 1}.`);
   return parts.join(" ");
 }
 
@@ -310,11 +297,11 @@ export function parseAdjustReason(text: string): { ok: true; value: string } | {
   return { ok: true, value: reason };
 }
 
-/** "Add 1.5 days", "Take away half a day": the save button says what it will do. */
+/** "Add 1½ days", "Take away half a day": the save button says what it will do. */
 export function adjustButtonWords(text: string, direction: "add" | "take"): string {
   const parsed = parseAdjustDays(text, direction);
   const verb = direction === "take" ? "Take away" : "Add";
-  return parsed.ok ? `${verb} ${dayCount(parsed.value)}` : `${verb} days`;
+  return parsed.ok ? `${verb} ${daysWord(parsed.value)}` : `${verb} days`;
 }
 
 export type AdjustmentRow = { id: string; days: number; reason: string; createdAt: Date; createdBy: { id: string; name: string } | null };
@@ -325,7 +312,7 @@ export function adjustmentLines(rows: AdjustmentRow[], viewerId: string, today: 
     const who = whoWords(r.createdBy, viewerId);
     return {
       id: r.id,
-      lead: `${r.days < 0 ? "Took away" : "Added"} ${dayCount(r.days)}`,
+      lead: `${r.days < 0 ? "Took away" : "Added"} ${daysWord(r.days)}`,
       rest: `· ${r.reason}`,
       who: who ? `${who} on ${dayWords(r.createdAt, today)}` : "When the app started",
     };

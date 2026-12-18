@@ -2,10 +2,12 @@
 
 import { useRef, useState } from "react";
 import { Button, LinkButton } from "@/components/Button";
+import { DataTable, tableStyles } from "@/components/DataTable";
+import { EmptyState } from "@/components/EmptyState";
 import { Field, fieldStyles, FormError } from "@/components/Field";
 import { fieldProblem, Segmented, useSave } from "@/components/form";
 import { Flip } from "@/components/Flip";
-import { Panel } from "@/components/Panel";
+import { Panel, PanelLabel } from "@/components/Panel";
 import { addHoliday, removeHoliday } from "@/app/(app)/settings/agency/actions";
 import styles from "./agency.module.css";
 
@@ -69,9 +71,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
   return (
     <Panel as="section" padded aria-labelledby="agency-holidays">
       <div className={styles.holidayHead}>
-        <h2 id="agency-holidays" className={styles.label}>
-          Holidays in {shown.year}
-        </h2>
+        <PanelLabel id="agency-holidays">Holidays in {shown.year}</PanelLabel>
         <Segmented
           name="holidayYear"
           legend="Which year"
@@ -85,14 +85,13 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
       </div>
 
       {shown.holidays.length === 0 ? (
-        <p className={styles.quiet}>No holidays in {shown.year} yet.</p>
+        <EmptyState inline>No holidays in {shown.year} yet.</EmptyState>
       ) : (
-        <table className={styles.holidays}>
-          <caption className="visually-hidden">Holidays in {shown.year}</caption>
+        <DataTable label={`Holidays in ${shown.year}`} className={styles.holidays}>
           <Flip as="tbody" key={shown.year}>
             {shown.holidays.map((h) => (
               <tr key={h.id} data-flip={h.id}>
-                <td className={styles.holidayDay}>
+                <td className={`${tableStyles.strong} ${styles.holidayDay}`}>
                   <time dateTime={h.date}>{h.day}</time>
                 </td>
                 <td>{h.name}</td>
@@ -108,7 +107,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
               </tr>
             ))}
           </Flip>
-        </table>
+        </DataTable>
       )}
       <FormError>{removeProblem}</FormError>
 
@@ -142,7 +141,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
         </Button>
       </form>
       <FormError>{fieldProblem(adding.state, "date") ?? fieldProblem(adding.state, "name") ?? addProblem}</FormError>
-      <p className={styles.hint}>Festival dates move each year, so add them yourself.</p>
+      <p className={`${fieldStyles.hint} ${styles.below}`}>Festival dates move each year, so add them yourself.</p>
     </Panel>
   );
 }

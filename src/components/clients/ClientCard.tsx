@@ -29,9 +29,9 @@ export function ClientCard({ card }: { card: ClientCardData }) {
         {shown.length > 0 && (
           <span className={styles.leads} title={card.ledBy ?? undefined}>
             {shown.map((l) => (
-              <Avatar key={l.id} initials={l.initials} you={l.isYou} />
+              <Avatar key={l.id} initials={l.initials} you={l.isYou} size="sm" />
             ))}
-            {fold && <Avatar initials={`+${card.leads.length - shown.length}`} />}
+            {fold && <Avatar initials={`+${card.leads.length - shown.length}`} size="sm" />}
           </span>
         )}
       </div>

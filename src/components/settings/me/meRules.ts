@@ -2,7 +2,7 @@
 // may change about themselves, and how their account reads. The page and its
 // action (src/app/(app)/settings/me) use these.
 
-import { halves } from "@/lib/attendance";
+import { halves } from "@/lib/numbers";
 
 export type AvatarMode = "initials" | "google";
 

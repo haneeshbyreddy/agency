@@ -1,6 +1,7 @@
 "use client";
 
-import { halves, type CellKind, type GridCell, type GridDay, type GridRow } from "@/lib/attendance";
+import type { CellKind, GridCell, GridDay, GridRow } from "@/lib/attendance";
+import { halves } from "@/lib/numbers";
 import { Bubble } from "./Bubble";
 import { RiseOnce, riseClass, riseStyle } from "./RiseOnce";
 import type { RiseList } from "./Seen";

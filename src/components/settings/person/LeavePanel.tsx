@@ -1,18 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { saveLeaveAdjustment } from "@/app/(app)/settings/people/[id]/actions";
-import { Bubble } from "@/components/Bubble";
-import { Button, LinkButton } from "@/components/Button";
+import { Button, LinkButton, TextLink } from "@/components/Button";
 import { ChangingFigure } from "@/components/ChangingFigure";
 import { fieldStyles } from "@/components/Field";
+import { ConflictNote, SaveButton, Saved, Segmented, TextField, fieldProblem, useSave } from "@/components/form";
+import { Bar } from "@/components/MoneyFigure";
 import { Panel, PanelLabel } from "@/components/Panel";
-import { ConflictNote, SaveButton, Segmented, fieldProblem, useSave } from "@/components/form";
 import { ADJUST_REASON_MAX, adjustButtonWords, type HistoryLine } from "@/lib/person";
 import { HistoryList } from "./HistoryList";
-import { TextField } from "./TextField";
 import styles from "./person.module.css";
 
 export type Leave = {
@@ -59,12 +57,8 @@ export function LeavePanel({ personId, name, isYou, leave }: { personId: string;
           <span className={styles.none}>{leave.caption}</span>
         )}
       </div>
-      {leave.hasBar && (
-        <div className={styles.bar} aria-hidden="true">
-          <div className={styles.fill} style={{ width: `${leave.percent}%` }} />
-        </div>
-      )}
-      {leave.hint && <p className={`${styles.hint} ${styles.leaveHint}`}>{leave.hint}</p>}
+      {leave.hasBar && <Bar percent={leave.percent} className={styles.bar} />}
+      {leave.hint && <p className={`${fieldStyles.hint} ${styles.leaveHint}`}>{leave.hint}</p>}
 
       {open ? (
         <AdjustBox
@@ -92,10 +86,8 @@ export function LeavePanel({ personId, name, isYou, leave }: { personId: string;
           >
             Add or take away days
           </LinkButton>
-          <Link href="/office" className={styles.link}>
-            {isYou ? "See your attendance" : "See their attendance"}
-          </Link>
-          <span aria-live="polite">{save.state.kind === "saved" && <Bubble className={styles.saved}>Saved</Bubble>}</span>
+          <TextLink href="/office">{isYou ? "See your attendance" : "See their attendance"}</TextLink>
+          <span aria-live="polite">{save.state.kind === "saved" && <Saved />}</span>
         </div>
       )}
 
@@ -161,7 +153,7 @@ function AdjustBox({ personId, year, possessive, was: openedWith, save, onClose,
           problem={fieldProblem(save.state, "days")}
         />
       </div>
-      <div className={styles.boxFields}>
+      <div className={`${fieldStyles.grid} ${styles.boxFields}`}>
         <TextField
           wide
           label="Why"

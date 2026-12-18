@@ -111,7 +111,7 @@ describe("the words in a row", () => {
 
   it("writes paid leave as what's left of the year, in halves", () => {
     assert.equal(leaveWords({ left: 7, total: 12 }), "7 of 12");
-    assert.equal(leaveWords({ left: 6.5, total: 12 }), "6.5 of 12");
+    assert.equal(leaveWords({ left: 6.5, total: 12 }), "6½ of 12");
     assert.equal(leaveWords({ left: 1, total: 2 }), "1 of 2");
   });
 

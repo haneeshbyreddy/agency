@@ -11,11 +11,11 @@ export function Field({ label, children, grow }: { label: string; children: Reac
   );
 }
 
-/** What went wrong, said plainly, next to the thing it is about. */
-export function FormError({ children }: { children: ReactNode }) {
+/** What went wrong, said plainly, next to the thing it is about. Ink and bold, never red. */
+export function FormError({ children, id }: { children: ReactNode; id?: string }) {
   if (!children) return null;
   return (
-    <p className={styles.error} role="alert">
+    <p id={id} className={styles.error} role="alert">
       {children}
     </p>
   );

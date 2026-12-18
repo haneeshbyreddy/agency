@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Button, LinkButton } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
-import { FileRow } from "@/components/FileRow";
+import { FileRow, MetaLink } from "@/components/FileRow";
 import { panelClass } from "@/components/Panel";
 import { RiseOnce } from "@/components/RiseOnce";
 import { seenAttr } from "@/components/Seen";
@@ -98,12 +97,12 @@ function Row({ file, words }: { file: FoundFile; words: string[] }) {
       kind={file.kind}
       isFinal={file.isFinal}
       meta={[
-        <Link key="job" href={`/jobs/${file.jobId}`} className={styles.metaLink}>
+        <MetaLink key="job" href={`/jobs/${file.jobId}`}>
           <Matched text={file.jobTitle} words={words} quiet />
-        </Link>,
-        <Link key="client" href={`/clients/${file.clientId}`} className={styles.metaLink}>
+        </MetaLink>,
+        <MetaLink key="client" href={`/clients/${file.clientId}`}>
           <Matched text={file.clientName} words={words} quiet />
-        </Link>,
+        </MetaLink>,
         file.on,
         file.by,
       ]}

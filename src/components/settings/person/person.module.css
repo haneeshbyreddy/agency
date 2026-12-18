@@ -1,31 +1,5 @@
 /* One person's page (Settings board: one person). Calm forms on white panels; the name and the two big figures are the only display type. */
 
-/* An underlined text link, like LinkButton: "← People", "See their attendance". */
-.link {
-  color: var(--ink);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  transition:
-    text-decoration-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle);
-}
-
-.link:hover {
-  text-decoration-color: var(--ink);
-}
-
-.link:active {
-  color: var(--text-soft);
-}
-
-.back {
-  display: inline-block;
-  margin-top: 28px;
-}
-
 /* ── The top ─────────────────────────────────────────── */
 
 .hero {
@@ -75,56 +49,10 @@
   position: absolute;
 }
 
-.label {
-  margin: 20px 0 0;
-  font-size: var(--text-label);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--text-soft);
-}
-
-.hint {
-  display: block;
-  margin: 0;
-  font-size: var(--text-small);
-  line-height: 1.45;
-  color: var(--text-soft);
-}
-
-/* Something to know before saving. Ink, not pink: it doesn't need you, it tells you. */
-.note {
-  display: block;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: 1.45;
-}
-
-/* Errors and rules are ink and bold, never red. */
-.problem,
-.rule {
-  display: block;
-  margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
-  line-height: 1.45;
-}
-
-.soft {
-  color: var(--text-soft);
-}
-
 /* ── Profile ─────────────────────────────────────────── */
 
 .fields {
   margin-top: 18px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.wide {
-  grid-column: 1 / -1;
 }
 
 .formEnd {
@@ -168,24 +96,12 @@
   font-weight: var(--weight-semibold);
 }
 
-.figureRow + .hint {
+.figureNote {
   margin-top: 8px;
 }
 
 .bar {
   margin-top: 12px;
-  height: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--line-faint);
-}
-
-/* The bar catches up after the number has moved. */
-.fill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-  transition: width var(--dur-slow) var(--ease-settle) var(--dur-base);
 }
 
 .leaveHint {
@@ -199,17 +115,6 @@
   align-items: center;
   gap: 10px 16px;
   min-height: 28px;
-}
-
-.saved {
-  transform: rotate(-2deg);
-  animation: fadeIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
 }
 
 /* A form opened in place: an ink edge says "you're changing this now". */
@@ -228,8 +133,6 @@
 
 .boxFields {
   margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -257,19 +160,6 @@
 .daysField {
   flex: 1 1 160px;
   max-width: 220px;
-}
-
-.history {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.history li {
-  padding: 10px 0;
-  border-top: 1px solid var(--line-faint);
 }
 
 /* ── Closing a login ─────────────────────────────────── */
@@ -349,10 +239,6 @@
 }
 
 @media (max-width: 640px) {
-  .back {
-    margin-top: 20px;
-  }
-
   /* A long tag tilts down over a 64px name: give it a few more pixels so the letters stay whole. */
   .hero .heroTitle {
     --title-top: 32px;
@@ -360,11 +246,6 @@
 
   .grid {
     margin-top: 32px;
-  }
-
-  .fields,
-  .boxFields {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .handover {

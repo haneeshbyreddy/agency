@@ -1,4 +1,5 @@
 import { Avatar } from "@/components/Avatar";
+import { Drawer } from "@/components/Drawer";
 import type { ClosedLine } from "@/lib/people";
 import { ReopenButton } from "./ReopenButton";
 import styles from "./people.module.css";
@@ -11,10 +12,7 @@ import styles from "./people.module.css";
 export function ClosedLogins({ lines }: { lines: ClosedLine[] }) {
   if (lines.length === 0) return null;
   return (
-    <details className={styles.drawer}>
-      <summary className={styles.summary}>
-        Closed logins ({lines.length})<span className={styles.summaryHint}>their work and pay history stay</span>
-      </summary>
+    <Drawer title={`Closed logins (${lines.length})`} hint="their work and pay history stay">
       <ul className={styles.closedList}>
         {lines.map((line) => (
           <li key={line.id} className={styles.closedLine}>
@@ -28,6 +26,6 @@ export function ClosedLogins({ lines }: { lines: ClosedLine[] }) {
           </li>
         ))}
       </ul>
-    </details>
+    </Drawer>
   );
 }

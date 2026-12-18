@@ -1,4 +1,6 @@
+import { EmptyState } from "@/components/EmptyState";
 import { FileRow } from "@/components/FileRow";
+import { Fold } from "@/components/Fold";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { Sticker } from "@/components/Sticker";
 import { plural } from "@/lib/dates";
@@ -41,16 +43,15 @@ export function FilesPanel({ job }: { job: JobData }) {
       {/* Always there, so the first file in fades in like any other. */}
       <FileFlip order={[...shown, ...older].map((f) => f.id)} finalId={final?.id ?? null}>
         {job.files.length === 0 ? (
-          <p className={styles.quiet}>No files yet. Links you paste below land here, newest first.</p>
+          <EmptyState inline>No files yet. Links you paste below land here, newest first.</EmptyState>
         ) : (
           <ul className={styles.fileList}>{shown.map(row)}</ul>
         )}
 
         {older.length > 0 && (
-          <details className={styles.older}>
-            <summary className={styles.olderSummary}>Show {plural(older.length, "older file")}</summary>
+          <Fold label={`Show ${plural(older.length, "older file")}`} className={styles.older}>
             <ul className={styles.fileList}>{older.map(row)}</ul>
-          </details>
+          </Fold>
         )}
       </FileFlip>
 

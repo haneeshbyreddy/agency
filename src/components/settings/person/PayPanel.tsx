@@ -3,16 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { saveSalary } from "@/app/(app)/settings/people/[id]/actions";
-import { Bubble } from "@/components/Bubble";
 import { Button, LinkButton } from "@/components/Button";
 import { ChangingFigure } from "@/components/ChangingFigure";
-import { fieldStyles } from "@/components/Field";
+import { FormError, fieldStyles } from "@/components/Field";
+import { ConflictNote, SaveButton, Saved, TextField, fieldProblem, useSave } from "@/components/form";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { Sticker } from "@/components/Sticker";
-import { ConflictNote, SaveButton, fieldProblem, useSave } from "@/components/form";
 import { startHint, type HistoryLine } from "@/lib/person";
 import { HistoryList } from "./HistoryList";
-import { TextField } from "./TextField";
 import styles from "./person.module.css";
 
 export type Pay = {
@@ -62,7 +60,7 @@ export function PayPanel({ personId, name, isYou, pay }: { personId: string; nam
           <span className={styles.none}>{pay.caption}</span>
         )}
       </div>
-      {pay.next && <p className={styles.hint}>{pay.next}</p>}
+      {pay.next && <p className={`${fieldStyles.hint} ${styles.figureNote}`}>{pay.next}</p>}
 
       {open ? (
         <SalaryBox
@@ -91,7 +89,7 @@ export function PayPanel({ personId, name, isYou, pay }: { personId: string; nam
           >
             Change the salary
           </LinkButton>
-          <span aria-live="polite">{save.state.kind === "saved" && <Bubble className={styles.saved}>Saved</Bubble>}</span>
+          <span aria-live="polite">{save.state.kind === "saved" && <Saved />}</span>
         </div>
       )}
 
@@ -135,7 +133,7 @@ function SalaryBox({ id, personId, name, possessive, pay, save, onClose, onShowL
   return (
     <form id={id} className={`${styles.box} ${fieldStyles.reveal}`} onSubmit={submit} onKeyDown={(e) => e.key === "Escape" && onClose()} noValidate>
       <p className={styles.boxTitle}>Change {possessive} salary</p>
-      <div className={styles.boxFields}>
+      <div className={`${fieldStyles.grid} ${styles.boxFields}`}>
         <TextField
           label="New monthly salary"
           inputMode="numeric"
@@ -167,14 +165,10 @@ function SalaryBox({ id, personId, name, possessive, pay, save, onClose, onShowL
               </option>
             ))}
           </select>
-          {monthProblem && (
-            <span className={styles.problem} role="alert">
-              {monthProblem}
-            </span>
-          )}
+          <FormError>{monthProblem}</FormError>
         </div>
       </div>
-      <p id={`${selectId}-hint`} className={`${styles.hint} ${styles.boxHint}`}>
+      <p id={`${selectId}-hint`} className={`${fieldStyles.hint} ${styles.boxHint}`}>
         {hint}
       </p>
       <div className={styles.boxEnd}>

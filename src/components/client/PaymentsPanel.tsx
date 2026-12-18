@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ClientPayment } from "@/app/(app)/clients/[id]/load";
 import { Bubble } from "@/components/Bubble";
 import { DataTable, tableStyles } from "@/components/DataTable";
+import { EmptyState } from "@/components/EmptyState";
 import { Flip } from "@/components/Flip";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { plural } from "@/lib/dates";
@@ -26,7 +27,7 @@ export function PaymentsPanel({ payments }: { payments: ClientPayment[] }) {
       <Bubble className={styles.onlyYou}>Only you see this</Bubble>
       <PanelLabel id="client-payments-title">Payments</PanelLabel>
       {payments.length === 0 ? (
-        <p className={styles.quiet}>No payments from them yet. Record one above when it comes in.</p>
+        <EmptyState inline>No payments from them yet. Record one above when it comes in.</EmptyState>
       ) : (
         <div className={styles.paymentsTable}>
           <DataTable label="Payments, newest first">

@@ -49,6 +49,43 @@
   color: var(--text-soft);
 }
 
+/* A field the form couldn't take: its edge goes to ink. No pink: pink only means "needs you". */
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--ink);
+}
+
+/* What a field is for, in a quiet line under it. */
+.hint {
+  display: block;
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* Something to know before saving ("the old address stops working"), in ink: it doesn't need you, it tells you. */
+.note {
+  display: block;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Fields two to a row on a laptop, one on a phone. A wide one takes the whole row. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
 /* A row of fields that wraps on a phone. */
 .row {
   display: flex;
@@ -64,10 +101,12 @@
   gap: 10px;
 }
 
+/* Errors are ink and bold, never red. */
 .error {
   margin: 0;
   font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
+  line-height: 1.45;
   color: var(--ink);
 }
 
@@ -80,5 +119,11 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

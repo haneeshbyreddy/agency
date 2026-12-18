@@ -30,6 +30,13 @@
   height: 44px;
 }
 
+/* At its largest, on Me: 96px across with its edge, as on the board. */
+.xl {
+  width: 93px;
+  height: 93px;
+  font-size: var(--display-sentence);
+}
+
 .helper {
   border-style: dashed;
   border-color: var(--helper-dash);

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { fieldStyles } from "@/components/Field";
 import styles from "./form.module.css";
 
 export type Choice<V extends string> = { value: V; label: ReactNode; hint?: ReactNode; disabled?: boolean };
@@ -34,7 +35,7 @@ export function ChoiceCards<V extends string>({ name, legend, options, value, de
           />
           <span>
             <span className={styles.choiceLabel}>{o.label}</span>
-            {o.hint && <span className={styles.hint}>{o.hint}</span>}
+            {o.hint && <span className={`${fieldStyles.hint} ${styles.choiceHint}`}>{o.hint}</span>}
           </span>
         </label>
       ))}

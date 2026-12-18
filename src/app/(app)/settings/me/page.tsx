@@ -1,4 +1,4 @@
-import { PageHead } from "@/components/PageHead";
+import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import { SettingsTabs } from "@/components/SettingsTabs";
 import { AccountPanel } from "@/components/settings/me/AccountPanel";
 import { ProfilePanel } from "@/components/settings/me/ProfilePanel";
@@ -27,18 +27,16 @@ export default async function MePage() {
 
   return (
     <>
-      <div className={styles.hero}>
+      <section className={pageHeadStyles.row} aria-label="Your profile">
         <PageHead name="Your profile" tag="Your profile">
           This is how the team sees you.
         </PageHead>
-        <p className={styles.heroNote}>{whoChanges(owner, otherOwners)}</p>
-      </div>
-
-      {owner && (
-        <div className={styles.tabs}>
-          <SettingsTabs />
+        <div className={pageHeadStyles.side}>
+          <p className={pageHeadStyles.note}>{whoChanges(owner, otherOwners)}</p>
         </div>
-      )}
+      </section>
+
+      {owner && <SettingsTabs />}
 
       <div className={styles.panels}>
         <ProfilePanel form={form} />

@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { reopen, type ReopenState } from "@/app/(app)/settings/people/actions";
 import { Button } from "@/components/Button";
+import { FormError } from "@/components/Field";
 import styles from "./people.module.css";
 
 /**
@@ -15,11 +16,7 @@ export function ReopenButton({ personId, name }: { personId: string; name: strin
   return (
     <form action={action} className={styles.closedAction}>
       <input type="hidden" name="personId" value={personId} />
-      {state?.problem && (
-        <p className={styles.problem} role="alert">
-          {state.problem}
-        </p>
-      )}
+      <FormError>{state?.problem}</FormError>
       <Button type="submit" variant="ghost" disabled={pending}>
         {pending ? "Reopening…" : "Reopen login"}
         <span className="visually-hidden"> for {name}</span>

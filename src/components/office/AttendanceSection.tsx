@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TextLink } from "@/components/Button";
 import { panelClass } from "@/components/Panel";
 import type { OfficeData } from "@/lib/office";
 import { AttendanceEditor } from "./AttendanceEditor";
@@ -34,16 +34,16 @@ function MonthNav({ month }: { month: OfficeData["month"] }) {
   return (
     <nav aria-label="Other months" className={styles.monthNav}>
       {month.prev && (
-        <Link href={`/office?month=${month.prev.key}`} scroll={false} className={styles.monthLink}>
+        <TextLink href={`/office?month=${month.prev.key}`} scroll={false}>
           <span aria-hidden="true">← </span>
           {month.prev.name}
-        </Link>
+        </TextLink>
       )}
       {month.next && (
-        <Link href={`/office?month=${month.next.key}`} scroll={false} className={styles.monthLink}>
+        <TextLink href={`/office?month=${month.next.key}`} scroll={false}>
           {month.next.name}
           <span aria-hidden="true"> →</span>
-        </Link>
+        </TextLink>
       )}
     </nav>
   );

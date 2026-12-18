@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { STAGE_LABEL, STAGE_TONE_VAR, type Stage } from "@/lib/stages";
-import { fadeIn, popIn, useOnChange } from "./job/Changing";
+import { fadeIn, popIn, useOnChange } from "@/lib/motion";
 import styles from "./StageTrack.module.css";
 
 export type TrackStep = {

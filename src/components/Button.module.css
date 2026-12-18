@@ -22,6 +22,7 @@
     background-color var(--dur-instant) var(--ease-settle),
     border-color var(--dur-instant) var(--ease-settle),
     color var(--dur-instant) var(--ease-settle),
+    opacity var(--dur-instant) var(--ease-settle),
     transform var(--dur-instant) var(--ease-settle);
 }
 
@@ -90,16 +91,6 @@
   background: var(--text-soft);
 }
 
-.button:disabled {
-  cursor: progress;
-}
-
-.button[aria-disabled="true"] {
-  cursor: not-allowed;
-  border-color: var(--control-line);
-  color: var(--text-soft);
-}
-
 .link {
   padding: 0;
   border: 0;
@@ -121,4 +112,22 @@
 
 .link:active {
   color: var(--text-soft);
+}
+
+/*
+ * A button that can't be pressed yet ("Save changes" before anything has
+ * changed, "Saving…" while it works) fades back, whatever its kind, as on the
+ * identity boards; a text action goes soft. Either answers no hover or press,
+ * so nothing suggests it will do something.
+ */
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: var(--fade-disabled);
+  pointer-events: none;
+}
+
+.link:disabled,
+.link[aria-disabled="true"] {
+  color: var(--text-soft);
+  pointer-events: none;
 }

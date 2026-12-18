@@ -50,7 +50,7 @@ export function LoginPanel({ personId, name, isYou, closed, login }: Props) {
         </p>
       </div>
       {login.cantClose ? (
-        <p className={styles.rule}>{login.cantClose}</p>
+        <p className={fieldStyles.note}>{login.cantClose}</p>
       ) : (
         <>
           <Button variant="secondary" aria-haspopup="dialog" onClick={() => setOpen(true)}>
@@ -103,7 +103,7 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
             <li key={job.id} className={styles.handover}>
               <span>
                 <b className={styles.jobTitle}>{job.title}</b>
-                <span className={styles.hint}>{job.about}</span>
+                <span className={fieldStyles.hint}>{job.about}</span>
               </span>
               <label>
                 <span className="visually-hidden">New lead for {job.title}</span>
@@ -147,14 +147,10 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
           aria-invalid={dayProblem ? true : undefined}
           required
         />
-        <span id={`${dayId}-hint`} className={styles.hint}>
+        <span id={`${dayId}-hint`} className={fieldStyles.hint}>
           {lastDayHint(name, parseIsoDay(lastDay))}
         </span>
-        {dayProblem && (
-          <span id={`${dayId}-problem`} className={styles.problem} role="alert">
-            {dayProblem}
-          </span>
-        )}
+        <FormError id={`${dayId}-problem`}>{dayProblem}</FormError>
       </div>
 
       <div className={styles.sheetActions}>
@@ -167,7 +163,7 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
               <Button variant="ghost" onClick={onClose}>
                 Keep it open
               </Button>
-              {waiting && <span className={styles.hint}>{waiting}</span>}
+              {waiting && <span className={fieldStyles.hint}>{waiting}</span>}
             </>
           }
         >

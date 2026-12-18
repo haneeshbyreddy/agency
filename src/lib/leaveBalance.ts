@@ -4,9 +4,7 @@
 // facts, so this is tested on its own.
 
 import { addDays, isoDay } from "./dates";
-
-/** Paid leave is counted in halves: 6.5 days, never 6.4. */
-export const toHalves = (n: number) => Math.round(n * 2) / 2;
+import { toHalves } from "./numbers";
 
 /**
  * The year's days. Someone who joins mid-year gets a share by whole months,

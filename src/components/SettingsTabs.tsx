@@ -18,7 +18,7 @@ const TABS = [
 export function SettingsTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Settings" className={styles.nav}>
+    <nav aria-label="Settings" className={`${styles.nav} ${styles.settingsTabs}`}>
       {TABS.map((tab) => (
         <Link
           key={tab.href}

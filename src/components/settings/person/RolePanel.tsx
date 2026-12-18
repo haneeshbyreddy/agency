@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { saveRole } from "@/app/(app)/settings/people/[id]/actions";
 import { Button } from "@/components/Button";
+import { FormError, fieldStyles } from "@/components/Field";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { ChoiceCards, SaveButton, fieldProblem, useSave } from "@/components/form";
 import { useOwnWrites } from "./OwnWrites";
@@ -72,15 +73,11 @@ export function RolePanel({ personId, name, isYou, closed, role, problem }: Prop
           ]}
         />
         {problem ? (
-          <p className={styles.rule}>{problem}</p>
+          <p className={fieldStyles.note}>{problem}</p>
         ) : (
-          <p className={styles.hint}>A change works on their next click. There must always be at least one owner.</p>
+          <p className={fieldStyles.hint}>A change works on their next click. There must always be at least one owner.</p>
         )}
-        {refusal && (
-          <p className={styles.rule} role="alert">
-            {refusal}
-          </p>
-        )}
+        <FormError>{refusal}</FormError>
         {(changed || save.state.kind !== "idle") && (
           <SaveButton
             state={save.state}

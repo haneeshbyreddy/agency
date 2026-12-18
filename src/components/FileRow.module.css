@@ -77,3 +77,23 @@ a.name:active {
   line-height: 1.4;
   white-space: nowrap;
 }
+
+/* The job and the client under a file's name: quiet links. */
+.metaLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition:
+    color var(--dur-instant) var(--ease-settle),
+    text-decoration-color var(--dur-instant) var(--ease-settle);
+}
+
+.metaLink:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.metaLink:active {
+  color: var(--text-soft);
+}

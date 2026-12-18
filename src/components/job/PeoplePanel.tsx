@@ -5,10 +5,10 @@ import { savePeople } from "@/app/(app)/jobs/[id]/actions";
 import { Avatar } from "@/components/Avatar";
 import { Button, LinkButton } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import type { JobData, JobPerson } from "@/lib/job";
 import { useFlip } from "@/lib/motion";
-import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
 

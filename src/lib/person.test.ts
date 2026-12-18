@@ -8,7 +8,6 @@ import type { LeaveYear } from "./leaveBalance";
 import {
   adjustButtonWords,
   adjustmentLines,
-  dayCount,
   handoverHint,
   handoverSentence,
   lastDayHint,
@@ -192,7 +191,7 @@ describe("paid leave", () => {
       "12 a year comes from Agency settings. Pooja joined in November, so 2026's share is 2.",
     );
     assert.equal(leaveHint(year({ entitlement: 0, total: 0 }), 12, { name: "Neha", joinedOn: day("2027-01-02") }), "Neha starts in 2027, so paid leave starts then.");
-    assert.match(leaveHint(year({ carried: 1.5 }), 12, { name: "Anjali", joinedOn: day("2024-03-04") }), /1\.5 days carried over from 2025\.$/);
+    assert.match(leaveHint(year({ carried: 1.5 }), 12, { name: "Anjali", joinedOn: day("2024-03-04") }), /1½ days carried over from 2025\.$/);
   });
 
   it("counts days in halves, added or taken away", () => {
@@ -203,10 +202,7 @@ describe("paid leave", () => {
     assert.equal(parseAdjustDays("-2", "add").ok, false);
     assert.equal(parseAdjustDays("61", "add").ok, false);
     assert.equal(parseAdjustDays("", "add").ok, false);
-    assert.equal(dayCount(0.5), "half a day");
-    assert.equal(dayCount(-1), "1 day");
-    assert.equal(dayCount(2.5), "2.5 days");
-    assert.equal(adjustButtonWords("1.5", "add"), "Add 1.5 days");
+    assert.equal(adjustButtonWords("1.5", "add"), "Add 1½ days");
     assert.equal(adjustButtonWords("0.5", "take"), "Take away half a day");
     assert.equal(adjustButtonWords("", "take"), "Take away days");
   });

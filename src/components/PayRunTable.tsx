@@ -1,6 +1,6 @@
 "use client";
 
-import { halves } from "@/lib/attendance";
+import { halves } from "@/lib/numbers";
 import { formatRupees } from "@/lib/money";
 import type { PayLineView, PayTotals } from "@/lib/payrun";
 import { DataTable, tableStyles } from "./DataTable";

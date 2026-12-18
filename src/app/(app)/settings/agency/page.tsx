@@ -1,4 +1,4 @@
-import { PageHead } from "@/components/PageHead";
+import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import { SettingsTabs } from "@/components/SettingsTabs";
 import { ChangeLog } from "@/components/settings/agency/ChangeLog";
 import { HolidaysPanel } from "@/components/settings/agency/HolidaysPanel";
@@ -71,15 +71,15 @@ export default async function AgencySettingsPage() {
 
   return (
     <>
-      <section className={styles.hero} aria-label="Agency settings">
+      <section className={pageHeadStyles.row} aria-label="Agency settings">
         <PageHead name="Agency" tag="Settings · only owners">
           How the studio runs.
         </PageHead>
-        <p className={styles.heroNote}>Pay rules apply from the first month that isn&apos;t confirmed yet</p>
+        <div className={pageHeadStyles.side}>
+          <p className={pageHeadStyles.note}>Pay rules apply from the first month that isn&apos;t confirmed yet</p>
+        </div>
       </section>
-      <div className={styles.tabs}>
-        <SettingsTabs />
-      </div>
+      <SettingsTabs />
 
       <div className={styles.columns}>
         <div className={styles.column}>

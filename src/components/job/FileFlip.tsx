@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
-import { useFlip } from "@/lib/motion";
-import { popIn, useOnChange } from "./Changing";
+import { popIn, useFlip, useOnChange } from "@/lib/motion";
 import styles from "./job.module.css";
 
 type FileFlipProps = {

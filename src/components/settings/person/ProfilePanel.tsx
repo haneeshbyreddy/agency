@@ -5,9 +5,8 @@ import { latestProfile, saveProfile, type ProfileValues } from "@/app/(app)/sett
 import { Button } from "@/components/Button";
 import { fieldStyles } from "@/components/Field";
 import { Panel, PanelLabel } from "@/components/Panel";
-import { ConflictNote, SaveButton, fieldProblem, useSave } from "@/components/form";
+import { ConflictNote, SaveButton, TextField, fieldProblem, useSave } from "@/components/form";
 import { useOwnWrites } from "./OwnWrites";
-import { TextField } from "./TextField";
 import styles from "./person.module.css";
 
 type Profile = ProfileValues & { updatedAt: string };
@@ -80,7 +79,7 @@ export function ProfilePanel({ personId, name, isYou, profile }: { personId: str
     <Panel as="section" padded aria-labelledby="profile-title">
       <PanelLabel id="profile-title">Profile</PanelLabel>
       <form onSubmit={submit} noValidate>
-        <div className={styles.fields}>
+        <div className={`${fieldStyles.grid} ${styles.fields}`}>
           <TextField label="Full name" value={values.fullName} onChange={set("fullName")} autoComplete="off" required problem={problem("fullName")} />
           <TextField
             label="Name on chips"
@@ -139,7 +138,7 @@ export function ProfilePanel({ personId, name, isYou, profile }: { personId: str
                   ) : null
                 }
               >
-                {newAddress ? "Save, and change the address" : "Save profile"}
+                {newAddress ? "Save, and change the address" : "Save changes"}
               </SaveButton>
             )}
           </div>

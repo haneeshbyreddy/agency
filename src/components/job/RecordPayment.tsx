@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { recordPayment } from "@/app/(app)/jobs/[id]/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
-import { HeightTween } from "./Changing";
+import { HeightTween } from "@/components/HeightTween";
 import styles from "./job.module.css";
 import { useJobForm } from "./useJobForm";
 

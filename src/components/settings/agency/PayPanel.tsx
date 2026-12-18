@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field, fieldStyles, FormError } from "@/components/Field";
 import { ChoiceCards, ConflictNote, fieldProblem, SaveButton } from "@/components/form";
-import { HeightTween } from "@/components/job/Changing";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { Sticker } from "@/components/Sticker";
 import { AppliesFrom, type MonthChoice } from "./AppliesFrom";

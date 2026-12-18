@@ -13,6 +13,18 @@ type MoneyFigureProps = {
 };
 
 /**
+ * How full something is, 0–100: money in of what was agreed, paid leave left
+ * of the year's days. When it changes it catches up after the figure has moved.
+ */
+export function Bar({ percent, className }: { percent: number; className?: string }) {
+  return (
+    <div className={[styles.bar, className].filter(Boolean).join(" ")} aria-hidden="true">
+      <div className={styles.fill} style={{ width: `${percent}%` }} />
+    </div>
+  );
+}
+
+/**
  * A big figure, what it is out of, and a bar. When the figure changes (a
  * payment is recorded) the new one rises into place and the bar catches up.
  * Never on page load: that would be decoration.
@@ -26,9 +38,7 @@ export function MoneyFigure({ figure, caption, percent, foot }: MoneyFigureProps
       <div className={styles.caption}>{caption}</div>
       {foot && (
         <>
-          <div className={styles.bar} aria-hidden="true">
-            <div className={styles.fill} style={{ width: `${percent}%` }} />
-          </div>
+          <Bar percent={percent} className={styles.barSpace} />
           <div className={styles.foot}>
             <span>{foot[0]}</span>
             <span>{foot[1]}</span>

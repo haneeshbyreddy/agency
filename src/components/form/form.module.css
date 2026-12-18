@@ -1,12 +1,4 @@
-/* Shared settings form pieces (Settings boards: .choice, .seg, .sheet, saving states). */
-
-.hint {
-  display: block;
-  margin-top: 2px;
-  color: var(--text-soft);
-  font-size: var(--text-small);
-  line-height: 1.45;
-}
+/* Shared settings form pieces (Settings boards: .choice, .seg, .sheet, saving states). A field's hint, note and error are in Field.module.css. */
 
 /* ── Choice cards ─────────────────────────────────────── */
 
@@ -64,6 +56,10 @@
   display: block;
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
+}
+
+.choiceHint {
+  margin-top: 2px;
 }
 
 /* ── Segmented pills ─────────────────────────────────── */
@@ -205,13 +201,6 @@
 .saved {
   transform: rotate(-2deg);
   animation: fadeIn var(--dur-quick) var(--ease-settle);
-}
-
-/* Errors are ink and bold, never red. */
-.stuck {
-  margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
 }
 
 /* ── Someone else changed it ─────────────────────────── */

@@ -32,16 +32,14 @@ export function SaveButton({ state, children, unchanged, onRetry, beside, varian
   if (state.kind === "saved") {
     return (
       <div className={styles.saveRow} aria-live="polite">
-        <Bubble className={styles.saved}>Saved</Bubble>
+        <Saved />
       </div>
     );
   }
   if (state.kind === "stuck") {
     return (
       <div className={styles.saveRow}>
-        <p className={styles.stuck} role="alert">
-          Stuck. That didn&apos;t save. Your change is still here.
-        </p>
+        <FormError>Stuck. That didn&apos;t save. Your change is still here.</FormError>
         <Button variant="secondary" size={size} onClick={onRetry}>
           Try again
         </Button>
@@ -61,6 +59,11 @@ export function SaveButton({ state, children, unchanged, onRetry, beside, varian
       {state.kind === "refused" && !state.field && <FormError>{state.problem}</FormError>}
     </div>
   );
+}
+
+/** The "Saved" bubble, slightly tilted: where the button was, or beside the link that opened a form that has closed. */
+export function Saved() {
+  return <Bubble className={styles.saved}>Saved</Bubble>;
 }
 
 /** The refusal for one field, under that field. */

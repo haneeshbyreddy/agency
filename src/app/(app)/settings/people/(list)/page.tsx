@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { Highlight } from "@/components/Highlight";
-import { PageHead } from "@/components/PageHead";
+import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import { SettingsTabs } from "@/components/SettingsTabs";
 import { ClosedLogins } from "@/components/settings/people/ClosedLogins";
 import { PeopleTable } from "@/components/settings/people/PeopleTable";
@@ -24,20 +24,18 @@ export default async function PeoplePage() {
 
   return (
     <>
-      <section className={styles.hero} aria-label="People">
+      <section className={pageHeadStyles.row} aria-label="People">
         <PageHead name="People" tag="Settings · only owners">
           <Sentence sentence={page.sentence} />
         </PageHead>
-        <div className={styles.heroAction}>
+        <div className={pageHeadStyles.side}>
           <ButtonLink href="/settings/people/new" variant="primary" size="large">
             Invite someone
           </ButtonLink>
         </div>
       </section>
 
-      <div className={styles.tabs}>
-        <SettingsTabs />
-      </div>
+      <SettingsTabs />
 
       <PeopleTable rows={page.rows} />
       {page.sentence.kind === "just-you" ? (

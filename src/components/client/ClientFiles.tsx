@@ -1,9 +1,9 @@
 import Form from "next/form";
-import Link from "next/link";
 import type { ClientPageData } from "@/app/(app)/clients/[id]/load";
+import { TextLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { fieldStyles } from "@/components/Field";
-import { FileRow } from "@/components/FileRow";
+import { FileRow, MetaLink } from "@/components/FileRow";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { Sticker } from "@/components/Sticker";
 import { KIND_LABEL } from "@/lib/files";
@@ -57,9 +57,9 @@ export function ClientFiles({ clientId, name, files }: { clientId: string; name:
                 kind={f.kind}
                 isFinal={f.isFinal}
                 meta={[
-                  <Link key="job" href={`/jobs/${f.jobId}`} className={styles.metaLink}>
+                  <MetaLink key="job" href={`/jobs/${f.jobId}`}>
                     {f.jobTitle}
-                  </Link>,
+                  </MetaLink>,
                   KIND_LABEL[f.kind],
                   f.on,
                 ]}
@@ -68,14 +68,8 @@ export function ClientFiles({ clientId, name, files }: { clientId: string; name:
           </ul>
 
           <div className={styles.filesFoot}>
-            <Link href={all} className={styles.footLink}>
-              {files.total === 1 ? "See it in Files" : `See all ${files.total} files`}
-            </Link>
-            {files.moreFinals > 0 && (
-              <Link href={`${all}&final=1`} className={styles.footLink}>
-                Every Final ({files.moreFinals} more)
-              </Link>
-            )}
+            <TextLink href={all}>{files.total === 1 ? "See it in Files" : `See all ${files.total} files`}</TextLink>
+            {files.moreFinals > 0 && <TextLink href={`${all}&final=1`}>Every Final ({files.moreFinals} more)</TextLink>}
           </div>
         </>
       )}

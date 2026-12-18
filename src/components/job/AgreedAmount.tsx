@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { changeAgreedAmount } from "@/app/(app)/jobs/[id]/actions";
 import { Button, LinkButton } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { HeightTween } from "@/components/HeightTween";
 import { formatIndian } from "@/lib/money";
-import { HeightTween } from "./Changing";
 import styles from "./job.module.css";
 import { useJobForm, useOpenedWith } from "./useJobForm";
 

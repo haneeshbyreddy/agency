@@ -26,7 +26,7 @@ import {
   type TheirJob,
 } from "./attendance";
 import { loadClientMoney } from "./clientMoney";
-import { addDays, agencyDateOf, agencyToday, formatDayMonth, formatDayRange, isoDay, plural } from "./dates";
+import { addDays, agencyDateOf, agencyToday, formatDayMonth, formatDayMonthYear, formatDayRange, isoDay, plural } from "./dates";
 import { db } from "./db";
 import { halfDayCost, rulesFor, type PayRunRules } from "./history";
 import { draftLines, monthLines, monthRules, payRulesFor, payStep, payTotals, type PayLineView, type PayStep, type PayTotals } from "./payrun";
@@ -121,8 +121,6 @@ export type OfficeData = {
 };
 
 const yearOf = (d: Date) => d.getUTCFullYear();
-/** "12 Dec", or "12 Dec 2025" when it isn't this year. */
-const dayMonthYear = (date: Date, today: Date) => `${formatDayMonth(date)}${yearOf(date) === yearOf(today) ? "" : ` ${yearOf(date)}`}`;
 
 /** What every pay and grid question needs to know about a person: who, and when they were with the agency. */
 const PERSON_FACTS = { id: true, name: true, initials: true, role: true, status: true, joinedOn: true, lastWorkingDay: true, closedAt: true } as const;
@@ -288,7 +286,7 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       due: m.due,
       overdue: m.overdue,
       oldestDays: m.oldestOverdueDays,
-      lastPaid: m.lastPaid ? dayMonthYear(m.lastPaid, today) : null,
+      lastPaid: m.lastPaid ? formatDayMonthYear(m.lastPaid, today) : null,
     }))
     // Most overdue first, then most due.
     .sort((a, b) => b.overdue - a.overdue || b.due - a.due || a.name.localeCompare(b.name));
@@ -365,8 +363,8 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       totals: payTotals(lines),
       rules: stored,
       partMonth: lines.some((l) => l.note !== null),
-      confirmedOn: run?.confirmedAt ? dayMonthYear(agencyDateOf(run.confirmedAt), today) : null,
-      paidOn: run?.paidAt ? dayMonthYear(agencyDateOf(run.paidAt), today) : null,
+      confirmedOn: run?.confirmedAt ? formatDayMonthYear(agencyDateOf(run.confirmedAt), today) : null,
+      paidOn: run?.paidAt ? formatDayMonthYear(agencyDateOf(run.paidAt), today) : null,
       unmarked,
       opensOn: formatDayMonth(addDays(lastDay, 1)),
     },

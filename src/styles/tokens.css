@@ -38,9 +38,10 @@
   --helper-dash: #8a847d;
   --parked-dash: #a8a29e;
 
-  /* + Speech-bubble outline, and how far someone on leave fades back. */
+  /* + Speech-bubble outline, how far someone on leave fades back, and a button that can't be pressed yet (the identity boards). */
   --bubble-edge: rgba(20, 20, 20, 0.18);
   --fade-away: 0.7;
+  --fade-disabled: 0.4;
 
   /* + Behind an open sheet (closing a login): the page held back, not hidden. */
   --backdrop: rgba(20, 20, 20, 0.18);

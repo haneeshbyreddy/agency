@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { saveMyProfile } from "@/app/(app)/settings/me/actions";
 import type { MeForm } from "@/app/(app)/settings/me/loadMe";
 import { Avatar } from "@/components/Avatar";
-import { Field, FormError, fieldStyles } from "@/components/Field";
-import { ConflictNote, SaveButton, Segmented, fieldProblem, useSave } from "@/components/form";
-import { HeightTween } from "@/components/job/Changing";
+import { FormError, fieldStyles } from "@/components/Field";
+import { ConflictNote, SaveButton, Segmented, TextField, fieldProblem, useSave } from "@/components/form";
+import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { initialsOf } from "@/lib/identityRules";
 import { sameProfile, tidyProfile, type AvatarMode, type OwnProfile } from "./meRules";
@@ -25,7 +25,6 @@ const LOOKS: { value: AvatarMode; label: string }[] = [
  * one is refused and says whose it was, with Show the latest.
  */
 export function ProfilePanel({ form }: { form: MeForm }) {
-  const id = useId();
   const router = useRouter();
   const save = useSave();
   // What is saved (and its `was`), and what the form holds now.
@@ -77,66 +76,44 @@ export function ProfilePanel({ form }: { form: MeForm }) {
   }
 
   const problem = (field: string) => fieldProblem(save.state, field);
-  const invalid = (field: string) => (problem(field) ? { "aria-invalid": true, "aria-describedby": `${id}-${field}` } : {});
   const state = save.state;
 
   return (
-    <Panel as="section" padded aria-labelledby={`${id}-title`}>
-      <PanelLabel id={`${id}-title`}>How the team sees you</PanelLabel>
+    <Panel as="section" padded aria-labelledby="me-profile-title">
+      <PanelLabel id="me-profile-title">How the team sees you</PanelLabel>
       <form onSubmit={submit} noValidate>
         <div className={styles.look}>
-          <span className={styles.bigAvatar}>
-            <Avatar initials={initials} image={photo} size="lg" />
-          </span>
+          <Avatar initials={initials} image={photo} size="xl" />
           <div className={styles.lookChoice}>
-            <fieldset className={styles.plain} disabled={noPhoto} data-no-photo={noPhoto || undefined}>
-              <Segmented
-                name="avatarMode"
-                legend="Show the team"
-                options={LOOKS}
-                value={draft.avatarMode}
-                onChange={(avatarMode) => setDraft((d) => ({ ...d, avatarMode }))}
-              />
-            </fieldset>
-            <span className={styles.hint}>
+            <Segmented
+              name="avatarMode"
+              legend="Show the team"
+              options={LOOKS.map((o) => ({ ...o, disabled: o.value === "google" && noPhoto }))}
+              value={draft.avatarMode}
+              onChange={(avatarMode) => setDraft((d) => ({ ...d, avatarMode }))}
+            />
+            <span className={fieldStyles.hint}>
               {noPhoto ? "Your Google photo can show here once you've signed in with Google." : "Your face or your initials on every row and chip."}
             </span>
             <FormError>{problem("avatarMode")}</FormError>
           </div>
         </div>
 
-        <div className={styles.fields}>
-          <div className={styles.field}>
-            <Field label="Full name">
-              <input className={fieldStyles.input} name="fullName" autoComplete="name" value={draft.fullName} onChange={set("fullName")} {...invalid("fullName")} />
-            </Field>
-            {problem("fullName") && <div id={`${id}-fullName`}><FormError>{problem("fullName")}</FormError></div>}
-          </div>
-          <div className={styles.field}>
-            <Field label="Name on chips">
-              <input className={fieldStyles.input} name="name" autoComplete="nickname" maxLength={40} value={draft.name} onChange={set("name")} {...invalid("name")} />
-            </Field>
-            {problem("name") && <div id={`${id}-name`}><FormError>{problem("name")}</FormError></div>}
-          </div>
-          <div className={`${styles.field} ${styles.wide}`}>
-            <Field label="Phone for WhatsApp">
-              <input
-                className={fieldStyles.input}
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                inputMode="tel"
-                value={draft.phone}
-                onChange={set("phone")}
-                aria-describedby={`${id}-phoneHint${problem("phone") ? ` ${id}-phone` : ""}`}
-                aria-invalid={problem("phone") ? true : undefined}
-              />
-            </Field>
-            <span className={styles.hint} id={`${id}-phoneHint`}>
-              Optional. The owners see it, to reach you on WhatsApp.
-            </span>
-            {problem("phone") && <div id={`${id}-phone`}><FormError>{problem("phone")}</FormError></div>}
-          </div>
+        <div className={`${fieldStyles.grid} ${styles.fields}`}>
+          <TextField label="Full name" name="fullName" autoComplete="name" value={draft.fullName} onChange={set("fullName")} problem={problem("fullName")} />
+          <TextField label="Name on chips" name="name" autoComplete="nickname" maxLength={40} value={draft.name} onChange={set("name")} problem={problem("name")} />
+          <TextField
+            wide
+            label="Phone for WhatsApp"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            value={draft.phone}
+            onChange={set("phone")}
+            hint="Optional. The owners see it, to reach you on WhatsApp."
+            problem={problem("phone")}
+          />
         </div>
 
         <HeightTween value={state.kind} className={styles.saveArea}>
@@ -147,7 +124,7 @@ export function ProfilePanel({ form }: { form: MeForm }) {
               state={state}
               unchanged={unchanged}
               onRetry={() => save.retry()}
-              beside={unchanged && state.kind === "idle" ? <span className={styles.hint}>The button wakes up when you change something.</span> : null}
+              beside={unchanged && state.kind === "idle" ? <span className={fieldStyles.hint}>The button wakes up when you change something.</span> : null}
             >
               Save changes
             </SaveButton>

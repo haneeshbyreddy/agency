@@ -1,28 +1,5 @@
 /* Me: your own profile and account (SettingsMe board). */
 
-/* ── The head ─────────────────────────────────────────── */
-
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  padding-top: 40px;
-}
-
-/* Sits where a nav page keeps its one button. */
-.heroNote {
-  margin: 0;
-  padding-bottom: 8px;
-  font-size: var(--text-small);
-  color: var(--text-soft);
-}
-
-.tabs {
-  margin-top: 28px;
-}
-
 /* Two panels side by side on a laptop, one over the other on a phone. */
 .panels {
   margin-top: 36px;
@@ -30,13 +7,6 @@
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 24px;
   align-items: start;
-}
-
-.hint {
-  display: block;
-  font-size: var(--text-small);
-  line-height: 1.45;
-  color: var(--text-soft);
 }
 
 .soft {
@@ -53,17 +23,6 @@
   gap: 20px;
 }
 
-/* The avatar at its largest: 96px across with its edge, as on the board. */
-.bigAvatar {
-  display: inline-flex;
-}
-
-.bigAvatar > span {
-  width: 93px;
-  height: 93px;
-  font-size: var(--display-sentence);
-}
-
 .lookChoice {
   display: flex;
   flex-direction: column;
@@ -71,43 +30,8 @@
   min-width: 0;
 }
 
-.plain {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-/* No Google photo yet: that pill is there, but quiet, and doesn't answer a hover. */
-.plain[data-no-photo] label,
-.plain[data-no-photo] input {
-  cursor: default;
-}
-
-.plain[data-no-photo] label:hover input:not(:checked) + span,
-.plain[data-no-photo] input:not(:checked) + span {
-  border-color: var(--line);
-  background: var(--paper);
-  color: var(--text-soft);
-  transform: none;
-}
-
 .fields {
   margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.wide {
-  grid-column: 1 / -1;
 }
 
 .saveArea {
@@ -146,18 +70,6 @@
   font-weight: var(--weight-semibold);
 }
 
-/* Staff or Owner: a plain outlined pill. Not a stage, so no pastel. */
-.rolePill {
-  display: inline-block;
-  padding: 2px 8px;
-  border: 1px solid var(--control-line);
-  border-radius: var(--radius-tag-small);
-  font-size: var(--text-label);
-  font-weight: var(--weight-semibold);
-  line-height: 1.4;
-  white-space: nowrap;
-}
-
 /* "7 of 12": a big figure, like the money figure on a job. */
 .leaveFigure {
   font-family: var(--font-display);
@@ -168,38 +80,11 @@
 
 .bar {
   margin-top: 10px;
-  height: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  background: var(--line-faint);
 }
 
-.fill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: var(--ink);
-}
-
-.quietLink {
+.askLeave {
   display: inline-block;
   margin-top: 10px;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  transition:
-    text-decoration-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle);
-}
-
-.quietLink:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
-.quietLink:active {
-  color: var(--text-soft);
 }
 
 .signOut {
@@ -219,10 +104,6 @@
 /* ── Phone ────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
-  .fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .fact {
     grid-template-columns: minmax(0, 1fr);
   }

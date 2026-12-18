@@ -5,6 +5,7 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState, ty
 import { createClient } from "@/app/(app)/clients/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
+import { pageHeadStyles } from "@/components/PageHead";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { CONTACT_MAX, KIND_MAX } from "@/lib/clients";
 import { CLIENT_MAX, sameClient, tidy } from "@/lib/jobFields";
@@ -37,9 +38,9 @@ export function NewClient({ title, hint, existing }: Props) {
 
   return (
     <>
-      <section className={styles.hero} aria-label="Clients">
+      <section className={pageHeadStyles.row} aria-label="Clients">
         {title}
-        <div className={styles.side}>
+        <div className={pageHeadStyles.side}>
           <Button
             ref={opener}
             variant="primary"
@@ -50,7 +51,7 @@ export function NewClient({ title, hint, existing }: Props) {
           >
             New client
           </Button>
-          {hint && <span className={styles.hint}>{hint}</span>}
+          {hint && <span className={pageHeadStyles.note}>{hint}</span>}
         </div>
       </section>
       {open && <NewClientForm id={formId} existing={existing} onClose={close} />}

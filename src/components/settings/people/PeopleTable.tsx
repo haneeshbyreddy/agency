@@ -3,6 +3,7 @@ import { Avatar } from "@/components/Avatar";
 import { DataTable, tableStyles } from "@/components/DataTable";
 import { DueDot } from "@/components/Highlight";
 import { RiseOnce } from "@/components/RiseOnce";
+import { RolePill } from "@/components/RolePill";
 import { riseClass, riseStyle } from "@/components/rise";
 import type { PeopleRow } from "@/lib/people";
 import styles from "./people.module.css";
@@ -44,7 +45,7 @@ export function PeopleTable({ rows }: { rows: PeopleRow[] }) {
                 </Link>
               </th>
               <td>
-                <span className={[styles.role, row.role === "owner" && styles.owner].filter(Boolean).join(" ")}>{row.role === "owner" ? "Owner" : "Staff"}</span>
+                <RolePill role={row.role} />
               </td>
               <td>{row.joined}</td>
               <td className={[tableStyles.num, !row.salary && tableStyles.soft].filter(Boolean).join(" ")}>{row.salary ?? "Not on pay run"}</td>

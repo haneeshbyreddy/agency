@@ -1,0 +1,17 @@
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-tag-small);
+  background: var(--paper);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.owner {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}

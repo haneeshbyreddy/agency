@@ -21,6 +21,28 @@ export function curveToken(name: "--ease-settle" | "--ease-move"): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+/** Calls `run` after a commit in which `value` changed. Never on the first render. */
+export function useOnChange(value: string, run: () => void) {
+  const last = useRef(value);
+  useLayoutEffect(() => {
+    if (last.current === value) return;
+    last.current = value;
+    run();
+  });
+}
+
+/** Something new in place: it pops from 85% to full size (base, settle). Stage change on the Motion board. */
+export function popIn(el: Element | null | undefined) {
+  if (!el || prefersReducedMotion()) return;
+  el.animate([{ transform: "scale(0.85)" }, { transform: "none" }], { duration: durationToken("--dur-base"), easing: curveToken("--ease-settle") });
+}
+
+/** New words or new buttons where the old ones were: they fade in (quick, settle). */
+export function fadeIn(el: Element | null | undefined) {
+  if (!el || prefersReducedMotion()) return;
+  el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: durationToken("--dur-quick"), easing: curveToken("--ease-settle") });
+}
+
 type Box = { x: number; y: number };
 
 /**

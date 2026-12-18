@@ -69,11 +69,6 @@
   color: var(--text-soft);
 }
 
-/* A field the form couldn't take: its edge goes to ink. No pink: pink only means "needs you". */
-.newJob [aria-invalid="true"] {
-  border-color: var(--ink);
-}
-
 /* What went wrong fades in under the buttons, quickly (Motion board: words fading). */
 .formError {
   animation: wordsIn var(--dur-quick) var(--ease-settle);

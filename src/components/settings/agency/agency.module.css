@@ -1,27 +1,5 @@
 /* Settings · Agency (SettingsAgency board). Quiet forms in white panels on the page. */
 
-/* ── The top: the headline, and the note about months on its right ── */
-
-.hero {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px 24px;
-  padding-top: 40px;
-}
-
-.heroNote {
-  margin: 0;
-  padding-bottom: 10px;
-  font-size: var(--text-small);
-  color: var(--text-soft);
-}
-
-.tabs {
-  margin-top: 28px;
-}
-
 /* Two columns on a laptop, one on a phone. */
 .columns {
   margin-top: 24px;
@@ -42,35 +20,14 @@
   margin-top: 16px;
 }
 
-/* Like PanelLabel, for a heading that shares its row with the year pills. */
-.label {
-  margin: 0;
-  font-size: var(--text-label);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--text-soft);
-}
-
-.hint {
-  margin: 12px 0 0;
-  font-size: var(--text-small);
-  line-height: 1.45;
-  color: var(--text-soft);
+/* A hint under a panel's fields. */
+.below {
+  margin-top: 12px;
 }
 
 /* A setting that only starts in a later month, and what applies until then. */
 .planned {
-  margin: 8px 0 0;
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  line-height: 1.45;
-}
-
-.quiet {
-  margin: 14px 0 0;
-  font-size: var(--text-body);
-  color: var(--text-soft);
+  margin-top: 8px;
 }
 
 /* ── Saving: the button, and the month it applies from ── */
@@ -163,24 +120,11 @@
 }
 
 .holidays {
-  width: 100%;
   margin-top: 12px;
-  border-collapse: collapse;
-  font-size: var(--text-body);
-}
-
-.holidays td {
-  padding: 12px;
-  vertical-align: middle;
-}
-
-.holidays tr + tr td {
-  border-top: 1px solid var(--line-faint);
 }
 
 .holidayDay {
   width: 120px;
-  font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
 
@@ -277,84 +221,9 @@
   text-align: center;
 }
 
-/* ── What changed, and when ── */
-
-.log {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-small);
-  line-height: 1.5;
-}
-
-.log li {
-  padding: 10px 0;
-  border-top: 1px solid var(--line-faint);
-}
-
-.logLead {
-  font-weight: var(--weight-semibold);
-}
-
-.logWhen {
-  color: var(--text-soft);
-  white-space: nowrap;
-}
-
-.earlier .log {
-  margin-top: 0;
-}
-
-.earlierSummary {
-  padding: 12px 0 2px;
-  border-top: 1px solid var(--line-faint);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  text-decoration: underline;
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  list-style: none;
-  cursor: pointer;
-  transition:
-    text-decoration-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle);
-}
-
-/* Like a link button: the underline darkens on hover, the words soften on press. */
-.earlierSummary:hover {
-  text-decoration-color: var(--ink);
-}
-
-.earlierSummary:active {
-  color: var(--text-soft);
-}
-
-.earlierSummary::-webkit-details-marker {
-  display: none;
-}
-
-.earlier[open] .earlierSummary {
-  display: none;
-}
-
-/* Opening the fold: the earlier lines fade in where the link was (quick). */
-.earlier[open] > .log {
-  animation: foldIn var(--dur-quick) var(--ease-settle);
-}
-
-@keyframes foldIn {
-  from {
-    opacity: 0;
-  }
-}
-
 /* ── A phone ── */
 
 @media (max-width: 640px) {
-  .heroNote {
-    padding-bottom: 0;
-  }
-
   .pair {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -365,18 +234,6 @@
 
   .addDate {
     grid-column: 1 / -1;
-  }
-
-  .holidays td {
-    padding: 12px 8px;
-  }
-
-  .holidays td:first-child {
-    padding-left: 0;
-  }
-
-  .holidays td:last-child {
-    padding-right: 0;
   }
 
   .holidayDay {

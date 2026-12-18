@@ -5,10 +5,8 @@ import {
   dayName,
   dayOffWords,
   daysInMonth,
-  daysWord,
   dueAround,
   gridRow,
-  halves,
   lastDayOf,
   leaveHelp,
   leaveLength,
@@ -70,15 +68,6 @@ describe("months", () => {
   it("follows the month's working week", () => {
     const fiveDays = monthDays(december, today, { ...calendar, workingDays: [1, 2, 3, 4, 5] });
     assert.deepEqual(fiveDays.filter((x) => x.off).map((x) => x.day), [5, 6, 12, 13, 19, 20, 25, 26, 27]);
-  });
-});
-
-describe("halves", () => {
-  it("writes half days as ½, never as decimals", () => {
-    assert.deepEqual([0, 0.5, 1, 15.5, 3].map(halves), ["0", "½", "1", "15½", "3"]);
-  });
-  it("says days", () => {
-    assert.deepEqual([0.5, 1, 2, 6.5].map(daysWord), ["½ day", "1 day", "2 days", "6½ days"]);
   });
 });
 

@@ -1,0 +1,9 @@
+/* A block that eases to its new height (HeightTween): it holds its children's margins, so wrapping changes nothing at rest. */
+.tween {
+  display: flow-root;
+}
+
+/* Only while the height moves: what is outside the moving edge is hidden. */
+.tweening {
+  overflow: clip;
+}

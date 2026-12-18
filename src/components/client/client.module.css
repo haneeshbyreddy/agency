@@ -217,40 +217,11 @@ a.doneJob {
   list-style: none;
 }
 
-.metaLink,
-.footLink {
-  text-decoration-color: var(--control-line);
-  text-underline-offset: 3px;
-  transition:
-    color var(--dur-instant) var(--ease-settle),
-    text-decoration-color var(--dur-instant) var(--ease-settle);
-}
-
-.metaLink {
-  color: inherit;
-}
-
-.metaLink:hover,
-.footLink:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
-.metaLink:active,
-.footLink:active {
-  color: var(--text-soft);
-}
-
 .filesFoot {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
   margin-top: 12px;
-}
-
-.footLink {
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
 }
 
 .filesEmpty {
@@ -270,13 +241,6 @@ a.doneJob {
   position: absolute;
   left: 20px;
   top: -14px;
-}
-
-.quiet {
-  margin: 14px 0 0;
-  font-size: var(--text-body);
-  line-height: 1.5;
-  color: var(--text-soft);
 }
 
 .paymentsTable {

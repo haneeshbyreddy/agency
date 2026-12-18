@@ -20,3 +20,11 @@
 .action {
   margin-top: 16px;
 }
+
+/* Under a panel's label, where its list would be: the same soft sentence, left where the list starts. */
+.inline {
+  margin: 14px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-soft);
+}

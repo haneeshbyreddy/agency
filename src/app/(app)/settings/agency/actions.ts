@@ -3,8 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import type { SaveOutcome } from "@/components/form/useSave";
-import { holidayText, monthChoices, planRuleChanges, readEdits, readHolidayInput, settledWords, dayWords, type RuleEdits } from "@/lib/agency";
-import { agencyToday, parseIsoDay } from "@/lib/dates";
+import { holidayText, monthChoices, planRuleChanges, readEdits, readHolidayInput, settledWords, type RuleEdits } from "@/lib/agency";
+import { agencyToday, formatDayMonthYear, parseIsoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { monthOf, monthWords, RULE_KEYS, writeRule, type RuleKey } from "@/lib/history";
 import { loadFirstOpenMonth } from "@/lib/rules";
@@ -114,7 +114,7 @@ export async function addHoliday(input: { date: string; name: string }): Promise
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       const taken = await db.holiday.findUnique({ where: { date }, select: { name: true } });
       refresh();
-      return fail(`${dayWords(date, today)} is already a holiday${taken ? `: ${taken.name}` : ""}.`, "date");
+      return fail(`${formatDayMonthYear(date, today)} is already a holiday${taken ? `: ${taken.name}` : ""}.`, "date");
     }
     throw error;
   }
