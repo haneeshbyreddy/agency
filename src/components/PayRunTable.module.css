@@ -1,0 +1,5 @@
+/* A person's name in a table row: Public Sans, never the display face. */
+.person {
+  white-space: nowrap;
+}
+

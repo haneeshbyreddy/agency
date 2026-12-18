@@ -27,3 +27,64 @@ said nothing.
 - On a phone the display sizes step down (150 → 96 and so on) so titles fit. Laptop stays first.
 - Unbuilt pages show an on-brand "Lost." page with the header, not a bare 404.
 - Rows rise once per tab visit. The star lands on every visit to Home. Reduce Motion turns all of it off, live.
+
+## Finishing the rest (18 December 2026, wave 0)
+
+Folded into `CLAUDE.md` with the screens they belong to. The plan for this run is `docs/plan.md`.
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The Clients and Client designs show "Jewellery shop · Venkatesh, owner" | `Client.kind` and `Client.contact`, plain text, empty by default | The contact is who to call next; same reason `Person.title` exists. Not a report field. |
+| The design's pay run has an "Advance or bonus" column | Dropped. Columns follow §4: salary, unpaid days, loss of pay, to pay, total | §4 wins; advances are statutory-payroll territory (§7). |
+| What counts as an unpaid day | Absent = 1, half day = ½. Approved leave is paid. A weekday with no mark is not unpaid: it shows as "no mark" and the owner can correct it | §7 rules out late-mark penalties; forgetting to press Mark in shouldn't cost a day's pay. |
+| When attendance locks | Confirming a month's pay locks that month's attendance. Mark paid is one step for the whole run (`PayRun.paidAt`) | The design's "Attendance locks" needed a moment; confirming is the moment the numbers stop moving. |
+| Where approved leave lives | Read from `LeaveRequest`, never copied into `Attendance` | One source: the grid (past and future) is also the leave calendar, and Home's "On leave today" already reads it. |
+| Where staff ask for leave | Home, a quiet "Ask for leave" link under Mark in; the answer shows there too | Staff have no Office. Home is where they already start the day. |
+| Files' kind filter | The model's kinds (Video, Photo, Design, Print, Copy, Other), only those that have files | The design's "Images / Documents / Links" don't match the data; every file is a link today. |
+| Loading | The page's own title and still placeholder panels, after a short delay | Nothing may loop or shimmer (Motion board); a fast page never flashes it. |
+| Errors | "Stuck." with Try again and Back to Today | Same voice as "Lost."; always a way back. |
+| Page to page | Content fades in over `--dur-quick`, the move curve | The board's 150 ms snaps to the 160 ms token. |
+| Staff opening `/office` | "Lost.", as for any page that isn't theirs | Says nothing about what's there. |
+| Seed ids | Stable (`person-ravi`, `client-apex`, `job-store-launch-video`) | Links and signed-in sessions survive a re-seed; screenshots have fixed addresses. |
+| Buttons on hover and press | Primary lifts to the soft ink on hover; secondary and ghost take the faint line colour; every button presses 1px down | Hover and press must show on everything pressable, with colours already in the tokens. |
+| Moving things | One FLIP helper (`useFlip`, `Flip`, `RiseOnce flip`) reading durations from the tokens: base, move curve | Anything that changes place slides so the eye follows it; nothing moves with Reduce Motion on. |
+
+## Wave 1: Clients, Client, Files (18 December 2026)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| Order of client cards | Sorted on the server: what needs you first (overdue for the owner, your own late or due-today jobs for staff), then most recently active | Staff never receive money, so a money sort can't run in the browser. |
+| Staff sentence under "Clients." | "You have work on with 3 of them." and a card footer "Next for you…" | Staff read everything as **you** (§5); the owner's money line has no staff twin. |
+| Card names | Bacasime at the peek size (26px) | A card previews the client's own page, as the peek card previews a job's. |
+| Client page sentence | The display sentence (32px) from `kind` and `contact`, plus how many jobs are moving | §4: PageTitle has one sentence in the display face. The design used small Public Sans. |
+| Client jobs order | Moving jobs first (soonest deadline), then with the client, then done newest first | What someone can act on comes first; the design put the waiting job on top. |
+| Job names in tables | Sentence case, not the design's uppercase | Calm where people work; uppercase is for the 11.5px labels only. |
+| Done jobs from earlier years | Fold under the table. For the owner, any still owing money stay visible; staff fold by year only | The fold mustn't hint at money to staff (law 7). |
+| Client Files panel | Up to 5 Finals, newest first, or the 3 newest files when no job has a Final; "See all" goes to Files filtered to the client | Its first job is "where is that file"; the Final is the one asked for. |
+| A client with no jobs | No money section | Nothing to record a payment against. |
+| Editing a client | Anyone can edit the name, kind and contact. Names stay unique ignoring case and spacing; a stale edit is refused and shows theirs | Same rule as a job's name (§6). |
+| Unknown client id | "Lost." (HTTP 200 because the page streams behind its loading state) | The page is what people see; an internal tool needs no crawler status. |
+| Files search | Filters in the browser over the whole list, the address kept in step with `replaceState`; focused on laptop only | 64 files is small; a phone keyboard shouldn't jump up. |
+| A file's second line | Job · kind · date, plus who added it on Files; past-year files show the year | "Where is that file" is answered by the job; the year stops 9 Jan from being read as next month. |
+| Months | Fixed three-letter names ("Sep", not the browser's "Sept") | Dates must read the same in every table. |
+| Rise helpers for server components | `riseClass` and `riseStyle` live in `src/components/rise.ts` | A "use client" file's exports are only references on the server. |
+
+## Wave 1: Office (18 December 2026)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| What helps the owner answer a leave request | One line under it: their jobs due during the leave or up to 3 days before, who else is off then, and leave days taken this year | Exactly what decides yes or no; nothing to look up elsewhere. |
+| Money due table | Adds an "Oldest" column (days since the oldest overdue job was marked Done), sorted by overdue | "Money due by age" (§5) needs the age on the row. |
+| Pay run steps | Derived, not stored as a status: Review while the month runs, Confirm once it has ended, then Mark paid | No status field to keep in step; the dates already say it. |
+| Unpaid days in the pay run | Loss of pay per §6, from absent (1) and half days (½); weekdays with no mark are counted in the note below, never charged | Forgetting Mark in shouldn't cost pay (wave 0). |
+| Months you can open | From the first recorded month up to this one (`?month=2026-11`); anything else is "Lost." | Future months have nothing to pay. |
+| A confirmed month | Shows its stored PayLines ("Confirmed 30 Nov, paid 1 Dec") and can't be unlocked | Confirmed amounts are what was paid; reopening invites silent changes. |
+| The grid legend | Adds "No mark yet" | A blank weekday has to be told apart from a future day. |
+| Correcting a day | Click or Enter on a day opens a small menu in place (In, Half day, Paid leave, Absent unpaid, Clear); Escape closes it and focus returns to the day | The design said "Click any day to correct it". |
+| Office's one large button | "Open December pay", which goes to the pay run; Confirm is the standard size | One large button per page (§3). |
+| Stickers | Envelope only while a request waits; the money sticker on the money panel | Stickers carry meaning (law 5). |
+| The leave panel | Not tilted | Only summary cards tilt on the rules sheet, and a tilt broke FLIP. |
+| Only one list rises | The money rows | Two lists sharing one rise name cut each other off. |
+| The month tag on a phone | `PageTitle tagEndOnPhone` hangs it from the title's right edge | "December 2026 · only you see this" is too long to sit at its laptop place. |
+| Table weight | `tableStyles.strong` now outweighs the row rule | It never applied before. |
+| FLIP inside a tilted panel | `useFlip` compares layout width, not the box on screen | A tilted parent's box changes as items move, which made FLIP skip every move. |

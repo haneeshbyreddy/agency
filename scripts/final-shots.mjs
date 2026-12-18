@@ -91,6 +91,9 @@ async function launch() {
 }
 
 async function settle(page) {
+  // A route with loading.tsx shows its placeholder first: wait for the real title.
+  await page.locator("h1:not([aria-hidden])").first().waitFor({ state: "visible", timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => !document.querySelector('[role="status"] [aria-hidden="true"]'), null, { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
   await page.waitForTimeout(150);

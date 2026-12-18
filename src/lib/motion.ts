@@ -50,9 +50,11 @@ export function useFlip<T extends HTMLElement>(enabled = true) {
     }
 
     const before = last.current;
-    last.current = { width: origin.width, boxes };
+    // Layout width, not the box on screen: a tilted parent's box changes as things inside it move.
+    const width = container.offsetWidth;
+    last.current = { width, boxes };
     // First render, or the page was resized: nothing moved because of a change.
-    if (!before || before.width !== origin.width || prefersReducedMotion()) return;
+    if (!before || before.width !== width || prefersReducedMotion()) return;
 
     const move = { duration: durationToken("--dur-base"), easing: curveToken("--ease-move") };
     const arrive = { duration: durationToken("--dur-quick"), easing: curveToken("--ease-settle") };

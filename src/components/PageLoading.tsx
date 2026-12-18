@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { durationToken } from "@/lib/motion";
 import styles from "./PageLoading.module.css";
 
 type PageLoadingProps = {
@@ -16,8 +20,16 @@ type PageLoadingProps = {
  * simply still until the page arrives.
  */
 export function PageLoading({ title, label, long, blocks = [160, 320] }: PageLoadingProps) {
+  // Held back a beat by a timer, not only an animation delay, so it doesn't
+  // flash with Reduce Motion on either (that switches animations off).
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setShown(true), durationToken("--dur-slow"));
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className={styles.loading} role="status">
+    <div className={styles.loading} role="status" hidden={!shown}>
       <span className="visually-hidden">{label ?? `Loading ${title?.replace(/\.$/, "") ?? "the page"}…`}</span>
       <div aria-hidden="true">
         {title ? (

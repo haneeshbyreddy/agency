@@ -58,21 +58,24 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 ## 4. Components (build these once, use them everywhere)
 
 - **AppHeader**: “agency.” wordmark (a stand-in), nav Home / Clients / Files / Office (Office only for owner), one search box (it searches Files; placeholder in text-soft), the user’s avatar.
-- **PageTitle**: display title + a tilted Bubble tag + one sentence under it. The tag is white for the date or a count; on a job’s own page it is the job’s current stage, in that stage’s pastel (Parked included). May hold at most one Highlight. The tag and any sticker are placed as a fraction of the title size, so they keep their place when the title steps down on a phone.
+- **PageTitle**: display title + a tilted Bubble tag + one sentence under it. The tag is white for the date or a count; on a job’s own page it is the job’s current stage, in that stage’s pastel (Parked included). May hold at most one Highlight. The tag and any sticker are placed as a fraction of the title size, so they keep their place when the title steps down on a phone; a tag too long for its place hangs from the title’s right edge on a phone (`tagEndOnPhone`).
 - **Bubble / StagePill**: pastel speech-bubble tag for the current stage; flat pill for stages in lists.
 - **Highlight**: the pink swipe behind words that need the user, rendered as `<mark>`. The only way pink gets on screen, along with the DueDot.
 - **DueDot**: small pink dot before an overdue amount or a waiting item.
 - **Sticker**: drawn objects with fixed meanings: star = today, hourglass = waiting, envelope = a request, money = money, folder = files. Max 5 per screen, never inside a row, never looping. No others: the design’s coffee mug for someone on leave was dropped, because the “On leave today” bubble already says it.
-- **Panel**, **SummaryCard** (owner money strip), **Button** (primary black, secondary outlined, ghost), **Link button**.
+- **Panel**, **SummaryCard** (owner money strip), **Button** (primary black, secondary outlined, ghost; a small size for in-panel actions), **Link button**, **Toggle** (a ghost button that stays pressed, filled ink: “Final only”). Everything pressable shows hover and press: primary goes to the soft ink, secondary and ghost take the faint line, and every button presses 1px down.
 - **JobChip** + **PeekCard**: black chip when you lead, dashed outline when you help, pale With-client blue with the days waiting when it is with the client. Every chip links to its job. Hover or focus lifts it and shows the peek. A waiting chip shows the revision round; a helper’s also names who leads it (“Helping Karthik · round 2”).
 - **PersonRow**: one row per person on Home, yours first, then everyone in the order they joined: jobs they lead (soonest deadline first), then jobs they help on, then anything with a client (longest wait first). Someone on leave gets an “On leave today” bubble first and their row fades back.
 - **StageTrack**: Brief → Making → With client → Done, with a loop-back arrow when the client asks for changes.
-- **FileRow**: name, job, client, kind, date; the Final file carries a black “Final” pill.
+- **FileRow**: name, then job · kind · date (and who added it, on Files); the Final file carries a black “Final” pill.
 - **MoneyFigure**: big display number + “of X agreed” + progress bar.
-- **DataTable**: quiet table, label header, faint row lines, no zebra stripes.
-- **AttendanceGrid**: in, leave, half day, absent unpaid, Sunday, future.
+- **DataTable**: quiet table, label header, faint row lines, no zebra stripes; a white panel that scrolls sideways inside itself on a phone, never the page.
+- **AttendanceGrid**: in, leave, half day, absent unpaid, Sunday, future, and no mark yet. It is also the leave calendar: approved leave shows on its days, past and future.
 - **PayRunTable**: salary, unpaid days, loss of pay, to pay, total.
 - **OwnerOnly**: wrapper that renders nothing for staff, enforced on the server too.
+- **Crumbs** (“Clients / Sri Lakshmi Jewellers”), **EmptyState** (a calm sentence and, where there is one, the next step), **PageLoading** (the page’s own title and still placeholder panels, shown only if the page takes longer than `--dur-slow`; nothing loops or shimmers).
+- **ChangingFigure**: when a figure changes while you watch, the old value slides out and the new one in.
+- **RiseOnce** + **useFlip**: rows rise once per tab visit (`riseClass`, `riseStyle` from `rise.ts`); anything that changes place slides from where it was (base, move curve) and anything new fades in where it lands.
 
 ## 5. Screens (follow the design, within these rules)
 
@@ -81,22 +84,32 @@ On every screen:
 - People read their own name as **you**: “Ravi (you)” on their own row, “Helping you”, “Led by Ravi, with you and Suresh”.
 - Deadlines read **due today**, **due Sat 19** (within the next two weeks), **due 9 Jan** (further out), or **was due Wed 16** once passed.
 - Dates are the agency’s day in India (Asia/Kolkata), not UTC. Money is rupees written the Indian way: ₹3,10,000.
-- An address that doesn’t exist, or isn’t built yet, shows the “Lost.” page with the header and a way back to Today, never a bare 404.
+- An address that doesn’t exist, or isn’t built yet, shows the “Lost.” page with the header and a way back to Today, never a bare 404. A page someone may not see (staff on Office) is “Lost.” too.
+- A page that fails shows “Stuck.” with Try again and Back to Today. A slow page shows its PageLoading. Every list that can be empty says so in a sentence (EmptyState).
+- Moving from page to page, the content fades in over `--dur-quick`.
 
 - `/` **Home**: “Today.” + Mark in, “On leave today” (never who marked in: other people’s mark-ins are not even read on the server), the owner’s summary strip (due from clients with what is overdue, jobs waiting on clients with the longest wait, leave requests waiting for an answer), one PersonRow per person, a legend that explains only what the rows can hold (leads it, helping, with the client, and the Brief and Making pills; each swatch drawn like the chip it explains), Parked drawer closed by default.
+  - **Ask for leave** (staff only; the owner has no one to ask): a quiet link under Mark in opens a small form in place: first day, last day, what it’s for. It is refused if it overlaps a request already waiting or approved. The answer shows in the same place: “You asked for 2 to 3 Jan. Waiting for Ravi.”, “You’re off 28 to 29 Dec.”, “Ravi said no to 24 to 26 Nov.”
   - **New job**: a quiet outlined button beside the legend (Mark in stays the one large button on Home) opens one form in place above the rows, done in under 30 seconds: the job’s name, the client, who leads it (you, unless you pick someone) and a deadline if there is one. The client field offers every client and takes a new name too, with a note that it will be added; names match ignoring case and spacing. Anyone can create a job. It starts in Brief (its first StageEvent reads “Brief came in”), and creating it opens its page, where the brief, helpers, files and amount are added.
 - `/jobs/[id]` **Job**: its first job is finding the files. Files come first, the Final pinned on top, then newest first, five before the rest fold away. Then the stage track and the one next action, the brief, how it moved, people (one lead, helpers) and the Money panel (owner only). The next action is Start making in Brief and Send to client in Making. With the client it is one question with two answers: Client approved (to Done) and Client asked for changes (back to Making). A Done job has no button, only a quiet “Reopen it” link back to Making. Pink on Job: the due words, only on a job you lead or help on, when it is due today or late and not with the client; the DueDot on an overdue balance.
   - **Edited in place**, by anyone: “Rename” and “Change deadline” are quiet links above “Park this job”. Rename turns the title itself into a field in the same type and size (Enter saves, Escape cancels); the deadline opens a date beside the sentence that says when it’s due, with “No deadline” to clear it. A Done job offers no deadline change, since its sentence says when it was done. Anyone can also edit the brief, change the lead and helpers, add a file link, pick the Final, and park or unpark the job. Only the owner changes the agreed amount (under the Money figure) or records a payment.
   - **How it moved**: stage moves and every other change, oldest first, the latest six with the rest folded behind “Show N earlier changes”. A stage move has its stage’s pastel dot; any other change has a plain white dot and names who made it: “Karthik moved the deadline from Sat 19 to Tue 22”, “You set the agreed amount at ₹85,000”. Lines about money are the owner’s alone.
-- `/clients` **Clients**: cards with leads, stages, balance (owner only).
-- `/clients/[id]` **Client**: billed / received / balance strip and payments (owner only), jobs, files.
-- `/files` **Files**: one big search, kind filter, Final-only toggle, newest first.
-- `/office` **Office** (owner only): leave requests, money due by age, who came in this month, monthly pay run.
+- `/clients` **Clients**: one card per client, the whole card a link: the name (display face at the peek size, since the card previews the client’s page), what they are and who to talk to, the people leading their jobs, a StagePill per stage with work in it (“Making · 2”) or “No work on right now”. The card’s last line is the balance and what is overdue for the owner; for staff it is the next job they have with that client and when it is due. Cards are ordered on the server: what needs you first (overdue money for the owner, your own late or due-today jobs for staff), then the most recently active. The sentence counts clients; for staff it is “You have work on with 3 of them.” A quiet New client form takes a name, what they are and who to talk to.
+- `/clients/[id]` **Client**: crumbs, the name as the title with a “Client since 2018” tag and one sentence (what they are, who to talk to, how many jobs are moving), New job (the client already filled in) and Edit details, which anyone can use (name, what they are, who to talk to; names unique ignoring case and spacing; a stale edit is refused and shows theirs).
+  - Owner only, left out on the server for staff: the billed / received / balance cards and Record payment (the oldest overdue job preselected), the Agreed and Balance columns with a Total, and the Payments panel (latest six, the rest folded). When a payment clears what was overdue, the highlight erases and “All paid up” takes its place.
+  - Jobs: moving first (soonest deadline), then with the client, then done, newest first; done jobs from earlier years fold under the table (for the owner, any still owing stay out). A parked job shows its pill and when it was parked, and its money is left out of the total.
+  - Files: the Final of each job (up to five, newest first), or the three newest files when there is no Final yet; “See all” opens Files filtered to the client. A client with no jobs shows no money section.
+- `/files` **Files**: one big search across every job, matching a file’s name, its job and its client, words in any order; the kind filter shows only kinds that have files; a client filter arrives from a client’s page; the Final-only Toggle; newest first, with the year on files from earlier years. Filtering happens as you type and the address keeps up, so a search can be pasted into WhatsApp. The search is focused on a laptop, not on a phone.
+- `/office` **Office** (owner only; staff get “Lost.”): the sentence says what waits for an answer. Then:
+  - **Leave requests**, oldest first, each with one line that helps decide: their jobs due during the leave or up to three days before it, who else is off then, and leave days taken this year. Approve or Decline; an answered request fades out and the rest slide up. Below, the approved leave coming up.
+  - **Money due from clients**, most overdue first: due, overdue, how old the oldest overdue job is, last paid.
+  - **Who came in**: the month’s AttendanceGrid, a count per person (in · leave · unpaid). Click a day to correct it (In, Half day, Paid leave, Absent unpaid, Clear). Earlier months open with `?month=2026-11`, back to the first month with data.
+  - **The pay run**: PayRunTable with a total. Its step is derived from the date: Review while the month runs, Confirm once it has ended, then Mark paid. Confirming stores the PayLines and locks that month’s attendance; a confirmed month can’t be unlocked. Office’s one large button is “Open December pay”, which goes to it.
 
 ## 6. Data model
 
 - Person (name, initials, job title such as “Designer”, role owner|staff, monthly salary, active)
-- Client (name, since): names unique ignoring case, enforced by the database
+- Client (name, since, kind such as “Jewellery shop”, contact such as “Venkatesh, owner”): names unique ignoring case, enforced by the database
 - Job (title, client, lead Person, deadline, stage, agreed amount, brief text, parked date: empty unless the job is parked; Home shows “parked 3 Nov”)
 - JobHelper (job, person)
 - StageEvent (job, from, to, at, by): the history of stage moves
@@ -105,7 +118,7 @@ On every screen:
 - Payment (job, client, amount, method, date, note)
 - Attendance (person, date, status in|leave|half|absent, markedAt): one per person per day
 - LeaveRequest (person, from, to, reason, status pending|approved|declined)
-- PayRun (month, confirmedAt) and PayLine (payRun, person, salary, unpaidDays, lop, toPay)
+- PayRun (month, confirmedAt, paidAt) and PayLine (payRun, person, salary, unpaidDays, lop, toPay): confirming locks the amounts and that month’s attendance
 
 **Never change a job without writing its history**: a StageEvent for a stage move, a JobChange for anything else, in the same transaction as the change. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief a moment earlier, the edit is refused and the page shows theirs, instead of writing over it.
 
@@ -118,7 +131,9 @@ The two database rules Prisma’s schema can’t say (one Final per job, client 
 - Overdue = a balance on a job marked Done more than 30 days ago (counted from the last time it was marked Done).
 - Days with client = time since the last move into With client.
 - Revision round = number of times the job entered With client.
-- Loss of pay = salary ÷ days in month × unpaid days. A half day counts as 0.5.
+- Loss of pay = salary ÷ days in month × unpaid days. An absent day is 1, a half day 0.5. Approved leave is paid. A weekday with no mark is not unpaid: it shows as “no mark” for the owner to correct.
+- Approved leave is read from LeaveRequest, never copied into Attendance; the owner can still mark a single day as Paid leave on the grid.
+- For a client, over its jobs that aren’t parked: billed = the agreed amounts, received = their payments, balance = the sum of positive balances.
 
 ## 7. Leave out (do not build, even if it seems helpful)
 

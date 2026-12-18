@@ -1,0 +1,178 @@
+/* Fixed columns: a name, a square per day, then the sum takes what's left. */
+.grid {
+  /* Holds the hidden day labels, so they scroll with the grid instead of widening the page. */
+  position: relative;
+  width: 100%;
+  min-width: 1080px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px 6px;
+  /* Cancel the spacing around the outside, so the panel's padding is the edge. */
+  margin: -6px -2px;
+}
+
+.name {
+  width: 96px;
+  padding: 0;
+  text-align: left;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/*
+ * The browser puts the row spacing on both sides of the head/body boundary
+ * (12px, not 6): the head row is 6px shorter and drawn 6px lower, so the day
+ * numbers sit 6px above the first row, as in the design.
+ */
+.dayHead,
+.sumHead {
+  position: relative;
+  top: 6px;
+}
+
+.dayHead {
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  vertical-align: bottom;
+  text-align: center;
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+}
+
+.todayHead {
+  font-weight: var(--weight-bold);
+  color: var(--ink);
+}
+
+/* "Today" hangs above its day number, tilted, like a note pinned to the column. */
+.todayTag {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.todayTag > span {
+  padding: 2px 7px;
+  font-size: var(--text-label);
+}
+
+.sumHead {
+  padding: 0 0 0 16px;
+  vertical-align: bottom;
+  text-align: right;
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.day {
+  width: 26px;
+  padding: 0;
+}
+
+.sum {
+  padding: 0 0 0 16px;
+  text-align: right;
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── A day ──────────────────────────────────────────── */
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-tag-small);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  /* A corrected day crossfades to its new look, so you see which one changed. */
+  transition:
+    background-color var(--dur-base) var(--ease-settle),
+    border-color var(--dur-base) var(--ease-settle),
+    color var(--dur-base) var(--ease-settle),
+    outline-color var(--dur-instant) var(--ease-settle),
+    transform var(--dur-instant) var(--ease-settle);
+}
+
+.in {
+  background: var(--line);
+}
+
+.leave {
+  border: 1.5px solid var(--ink);
+}
+
+.half {
+  border: 1px solid var(--control-line);
+  background: linear-gradient(135deg, var(--line) 50%, var(--paper) 50%);
+}
+
+.absent {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Stripes in the faint line colour: not the Parked pastel, which is only for stages. */
+.sunday {
+  background: repeating-linear-gradient(135deg, var(--line-faint) 0 3px, var(--paper) 3px 6px);
+}
+
+/* No mark yet: a dashed square, the same for a day to come and a day nobody marked. */
+.none {
+  border: 1px dashed var(--line);
+}
+
+.today {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* A day you can correct. */
+button.cell {
+  cursor: pointer;
+}
+
+button.cell:hover {
+  outline: 2px solid var(--text-soft);
+  outline-offset: 1px;
+}
+
+button.cell.today:hover {
+  outline-color: var(--ink);
+}
+
+/* Pressing pushes it into the paper by a pixel. */
+button.cell:active {
+  transform: translateY(1px);
+}
+
+/* Its menu is open. */
+button.cell.picked,
+button.cell.picked:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.cell:active {
+    transform: none;
+  }
+}

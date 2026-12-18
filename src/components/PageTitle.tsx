@@ -16,6 +16,8 @@ type PageTitleProps = {
    * left. Placed by hand per page, near the end of the title; scales with it.
    */
   tagAt: number;
+  /** On a phone, hang the tag from the title's right edge instead: for a tag too long to sit at `tagAt`. */
+  tagEndOnPhone?: boolean;
   /** Stands in for the title while it is edited in place (a job's name). Style it with `titleFieldClass`. */
   heading?: ReactNode;
   /** One sticker. Position it with `titleOffset()` so it scales with the title. */
@@ -28,10 +30,15 @@ type PageTitleProps = {
   className?: string;
 };
 
-export function PageTitle({ title, long, tag, tagStage, tagAt, heading, sticker, children, live, sentenceClassName, className }: PageTitleProps) {
+export function PageTitle({ title, long, tag, tagStage, tagAt, tagEndOnPhone, heading, sticker, children, live, sentenceClassName, className }: PageTitleProps) {
   return (
     <div className={[styles.wrap, long && styles.long, className].filter(Boolean).join(" ")}>
-      <Bubble size="small" stage={tagStage} className={styles.tag} style={titleOffset(tagAt)}>
+      <Bubble
+        size="small"
+        stage={tagStage}
+        className={[styles.tag, tagEndOnPhone && styles.tagEnd].filter(Boolean).join(" ")}
+        style={{ ["--tag-at" as string]: tagAt }}
+      >
         {tag}
       </Bubble>
       {sticker}

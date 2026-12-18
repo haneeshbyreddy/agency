@@ -108,7 +108,7 @@ const JOBS: JobSeed[] = [
     moves: [["brief", 40], ["making", 36], ["with_client", 28], ["making", 25], ["with_client", 18], ["making", 14], ["with_client", 5]],
     paid: [[20000, "upi", 38, "Advance"]],
     brief: "Tidy the existing logo, don't reinvent it. Three directions went in round 1; they picked the second." },
-  { title: "Store launch video", client: "kalanjali", lead: "karthik", helpers: ["imran", "arjun"], due: 4, agreed: 90000,
+  { title: "Store launch video", client: "lakshmi", lead: "karthik", helpers: ["imran", "arjun"], due: 4, agreed: 90000,
     moves: [["brief", 22], ["making", 18], ["with_client", 9], ["making", 7], ["with_client", 3]],
     paid: [[45000, "bank", 20, "Advance"], [30000, "bank", 8]],
     brief: "60-second launch film for the Vijayawada store. Shot on the 2nd; client asked for more of the bridal section in round 1." },

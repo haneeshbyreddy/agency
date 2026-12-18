@@ -35,7 +35,9 @@ const fmt = (opts: Intl.DateTimeFormatOptions, tz = "UTC") =>
 const longDay = fmt({ weekday: "long", day: "numeric", month: "long" });
 const shortWeekday = fmt({ weekday: "short" });
 const dayOfMonth = fmt({ day: "numeric" });
-const dayMonth = fmt({ day: "numeric", month: "short" });
+// Three-letter months, always: some ICU versions write September as "Sept".
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayMonth = { format: (date: Date) => `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}` };
 
 /** "Friday, 18 December" */
 export function formatLongDay(date: Date): string {

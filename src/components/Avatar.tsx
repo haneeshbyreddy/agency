@@ -5,7 +5,7 @@ type AvatarProps = {
   you?: boolean;
   /** Helps on the job: a dashed edge, like the chip of a job you help on. */
   helper?: boolean;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   /** Accessible name. Leave out when the name is written next to it. */
   label?: string;
 };

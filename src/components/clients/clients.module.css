@@ -1,0 +1,235 @@
+/* ── The title, and New client on its right ─────────────── */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.hint {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* ── New client, opened in place under the title ────────── */
+.form {
+  margin-top: 28px;
+}
+
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Holds its line, so the buttons don't jump when the note comes and goes. */
+.taken {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.taken a {
+  text-underline-offset: 3px;
+}
+
+.formHint {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* ── Sort ───────────────────────────────────────────────── */
+.sort {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sortLabel {
+  margin-right: 6px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* No clients at all: where the cards would be. */
+.empty {
+  margin-top: 28px;
+}
+
+/* ── The cards ──────────────────────────────────────────── */
+.grid {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  /* Never wider than the page on a phone. */
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 22px;
+}
+
+/* The card fills its row, so the bottom lines of a row line up. */
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+/* Something you can pick up: it lifts 2px and gains the only shadow on the page. */
+.card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform var(--dur-quick) var(--ease-settle),
+    box-shadow var(--dur-quick) var(--ease-settle);
+}
+
+.card:hover,
+.card:focus-visible {
+  z-index: 1;
+  color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lifted);
+}
+
+/* Pressed: it settles back onto the paper as the page opens. */
+.card:active {
+  transform: none;
+  transition-duration: var(--dur-instant);
+}
+
+/* Reduce Motion keeps the shadow, without the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* The client's name previews its own page, as the peek card's name does a job's. */
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-peek);
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.about {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* Who leads its jobs: small overlapping avatars, yours the solid black one. */
+.leads {
+  flex: none;
+  display: flex;
+}
+
+.leads > span {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-label);
+}
+
+.leads > span + span {
+  margin-left: -8px;
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+/* A card has more room than a chip: its pills are a size up, as the design draws them. */
+.stages > :not(.quiet) {
+  padding: 2px 8px;
+  font-size: var(--text-tag);
+  line-height: 1.4;
+}
+
+.quiet {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* The bottom line: money for the owner, the next job for everyone else. */
+.foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-faint);
+  font-size: var(--text-body);
+}
+
+.soft {
+  color: var(--text-soft);
+}
+
+.figure {
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.alert {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.noteMain {
+  min-width: 0;
+}
+
+.noteJob {
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 640px) {
+  .side {
+    align-items: flex-start;
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useFlip } from "@/lib/motion";
 import { seenAttr, seenKey, type RiseList } from "./Seen";
 import styles from "./RiseOnce.module.css";
@@ -52,8 +52,5 @@ export function RiseOnce({ name, as = "ul", className, children, flip, ...rest }
   );
 }
 
-/** Put on each item of a RiseOnce list. */
-export const riseClass = styles.rise;
-
-/** Only the first 10 items stagger, so the list is whole in under a second. */
-export const riseStyle = (index: number): CSSProperties => ({ ["--i" as string]: Math.min(index, 9) });
+// For client components; server components import these from "./rise".
+export { riseClass, riseStyle } from "./rise";

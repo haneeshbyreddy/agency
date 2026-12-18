@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { KIND_LABEL, type FileKind } from "@/lib/files";
 import styles from "./FileRow.module.css";
 
@@ -14,12 +14,16 @@ type FileRowProps = {
   meta: ReactNode[];
   /** The row's one action, like "Make Final". The Final shows its pill instead. */
   action?: ReactNode;
+  /** For a list's motion: `riseClass`/`riseStyle(i)`, and `data-flip` keys go on `flipKey`. */
+  className?: string;
+  style?: CSSProperties;
+  flipKey?: string;
 };
 
 /** One file. The Final carries a black "Final" pill. */
-export function FileRow({ name, nameLabel, href, kind, isFinal, meta, action }: FileRowProps) {
+export function FileRow({ name, nameLabel, href, kind, isFinal, meta, action, className, style, flipKey }: FileRowProps) {
   return (
-    <li className={[styles.row, isFinal && styles.final].filter(Boolean).join(" ")}>
+    <li className={[styles.row, isFinal && styles.final, className].filter(Boolean).join(" ")} style={style} data-flip={flipKey}>
       <KindIcon kind={kind} />
       <span className={styles.text}>
         {href ? (

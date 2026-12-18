@@ -1,0 +1,582 @@
+/* ── The title and the one button ─────────────────────── */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+/* The sentence fades to its new words once the pink has erased. */
+.sentence {
+  transition: opacity var(--dur-quick) var(--ease-settle);
+}
+
+.fading {
+  opacity: 0;
+}
+
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.heroNote {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* ── Two panels: leave, and money due ─────────────────── */
+
+.panels {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.padded {
+  position: relative;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+/* A sticker half off a panel's corner. */
+.corner {
+  position: absolute;
+}
+
+/*
+ * The design tilts this panel half a degree; the rules sheet lets only summary
+ * cards tilt, and a tilted box would also hide its rows' moves from FLIP. So it
+ * sits straight: a place where the owner works.
+ */
+.leavePanel {
+  transform: none;
+}
+
+.leaveBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.asks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask {
+  padding: 16px 0;
+  transition: opacity var(--dur-quick) var(--ease-move);
+}
+
+.ask + .ask {
+  border-top: 1px solid var(--line-faint);
+}
+
+/* Answered: it fades while the answer is on its way, then leaves the list. */
+.leaving {
+  opacity: 0;
+}
+
+.askWho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.askLines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.askName {
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+}
+
+.askDetail {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.askHelp {
+  margin: 16px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.askActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.askError {
+  margin-top: 10px;
+}
+
+/* The last request sits close to the note under it, as in the design. */
+.ask:last-child {
+  padding-bottom: 12px;
+}
+
+.leaveNone {
+  padding: 4px 0 8px;
+}
+
+.leaveNote {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.subLabel {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-faint);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.ahead {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aheadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 8px 0;
+  font-size: var(--text-body);
+}
+
+.aheadRow + .aheadRow {
+  border-top: 1px solid var(--line-faint);
+}
+
+.aheadName {
+  font-weight: var(--weight-semibold);
+}
+
+.aheadWhy {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* Money due */
+.moneyHead {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+}
+
+/* A big summary figure: the display face, at the edge of a panel, never in its rows. */
+.figure {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1;
+}
+
+.overdue {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.calm {
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+.moneyTable {
+  margin-top: 16px;
+}
+
+
+.clientLink {
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ── A big section: title, then its panel ─────────────── */
+
+.section {
+  margin-top: 56px;
+  /* "Open December pay" lands with the title in view, not under the header's edge. */
+  scroll-margin-top: 24px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
+}
+
+.titleGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-section);
+  line-height: 1;
+  letter-spacing: var(--tracking-section);
+}
+
+.sectionBody {
+  margin-top: 18px;
+}
+
+.sectionNote {
+  margin: 10px 0 0;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.monthNav {
+  display: flex;
+  gap: 16px;
+}
+
+.monthLink {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition:
+    text-decoration-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle);
+}
+
+.monthLink:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.monthLink:active {
+  color: var(--text-soft);
+}
+
+/* ── Who came in ──────────────────────────────────────── */
+
+.gridPanel {
+  margin-top: 18px;
+  padding: 22px 20px;
+  overflow-x: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Each swatch is a small copy of the day it explains. */
+.swatch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-swatch);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.sw_in {
+  background: var(--line);
+}
+
+.sw_leave {
+  border: 1.5px solid var(--ink);
+}
+
+.sw_half {
+  border: 1px solid var(--control-line);
+  background: linear-gradient(135deg, var(--line) 50%, var(--paper) 50%);
+}
+
+.sw_absent {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.sw_sunday {
+  background: repeating-linear-gradient(135deg, var(--line-faint) 0 3px, var(--paper) 3px 6px);
+}
+
+.sw_none {
+  border: 1px dashed var(--control-line);
+}
+
+/* The menu that corrects one day. It is lifted off the page, so it has the peek card's shadow. */
+.menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 224px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-peek);
+}
+
+.menu:popover-open {
+  animation: menuIn var(--dur-quick) var(--ease-settle);
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.menuTitle {
+  margin: 0 4px 8px;
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.menuHint {
+  margin: 0 4px 8px;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+
+.menuChoices {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-tag);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-instant) var(--ease-settle);
+}
+
+.choice:hover:not(:disabled) {
+  background: var(--line-faint);
+}
+
+.choice:active:not(:disabled) {
+  background: var(--line);
+}
+
+.choice:focus-visible {
+  outline-offset: -2px;
+}
+
+.choice:disabled {
+  cursor: default;
+  color: var(--text-soft);
+}
+
+.menu[aria-busy="true"] .choice,
+.menu form[aria-busy="true"] .choice {
+  cursor: progress;
+}
+
+/* What the day is now. */
+.choiceOn {
+  font-weight: var(--weight-bold);
+}
+
+.choiceOn::after {
+  content: "now";
+  margin-left: auto;
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  color: var(--text-soft);
+}
+
+/* ── Pay ──────────────────────────────────────────────── */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepArrow {
+  color: var(--text-soft);
+}
+
+.step {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-tag-small);
+  background: var(--paper);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* A step that's done goes quiet. */
+.stepDone {
+  border-color: var(--line-faint);
+  color: var(--text-soft);
+}
+
+/* The step you're on: a black speech bubble, the only black one on the page. */
+.stepNow.stepNow {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stepNow.stepNow::after {
+  border-color: var(--ink);
+}
+
+.payPanel {
+  margin-top: 18px;
+  padding: 18px 12px;
+}
+
+.payFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin: 18px 12px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.payTotal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payCaption {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.payExplain {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.payAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.paidTag {
+  transform: rotate(-3deg);
+}
+
+/* ── A phone ──────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .heroSide {
+    align-items: flex-start;
+  }
+
+  .padded {
+    padding: 20px 18px;
+  }
+
+  .gridPanel {
+    padding: 22px 14px;
+  }
+
+  .payPanel {
+    padding: 14px 6px;
+  }
+
+  .payFoot {
+    margin: 18px 6px 0;
+  }
+
+  .payAction {
+    align-items: flex-start;
+  }
+}

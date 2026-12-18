@@ -52,8 +52,17 @@
 .tag {
   position: absolute;
   top: 0;
+  /* --tag-at: a fraction of the title's size, so it keeps its place when the title steps down. */
+  left: calc(var(--title-size) * var(--tag-at));
   transform: rotate(-4deg);
   animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
+}
+
+@media (max-width: 640px) {
+  .tagEnd {
+    left: auto;
+    right: 0;
+  }
 }
 
 .sentence {
