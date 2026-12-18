@@ -8,6 +8,7 @@ import { Field, fieldStyles, FormError } from "@/components/Field";
 import { fieldProblem, Segmented, useSave } from "@/components/form";
 import { Flip } from "@/components/Flip";
 import { HeightTween } from "@/components/HeightTween";
+import { STUCK_WORDS } from "@/components/job/useJobForm";
 import { Panel, PanelLabel } from "@/components/Panel";
 import { addHoliday, removeHoliday } from "@/app/(app)/settings/agency/actions";
 import styles from "./agency.module.css";
@@ -66,8 +67,8 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
   }
 
   const busy = adding.state.kind === "saving";
-  const removeProblem = taking.state.kind === "refused" ? taking.state.problem : taking.state.kind === "stuck" ? "Stuck. That holiday is still on the list." : null;
-  const addProblem = adding.state.kind === "refused" && !adding.state.field ? adding.state.problem : adding.state.kind === "stuck" ? "Stuck. That didn't save. Your holiday is still here." : null;
+  const removeProblem = taking.state.kind === "refused" ? taking.state.problem : taking.state.kind === "stuck" ? STUCK_WORDS.press : null;
+  const addProblem = adding.state.kind === "refused" && !adding.state.field ? adding.state.problem : adding.state.kind === "stuck" ? STUCK_WORDS.typed : null;
 
   return (
     <Panel as="section" padded aria-labelledby="agency-holidays">
@@ -103,7 +104,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
                       <span className={styles.settled}>Pay settled</span>
                     ) : (
                       <LinkButton onClick={() => remove(h)} disabled={removing === h.id && taking.state.kind === "saving"} aria-label={`Remove ${h.name}, ${h.day}`}>
-                        {removing === h.id && taking.state.kind === "saving" ? "Removing…" : "Remove"}
+                        {removing === h.id && taking.state.kind === "saving" ? "Saving…" : "Remove"}
                       </LinkButton>
                     )}
                   </td>
@@ -141,7 +142,7 @@ export function HolidaysPanel({ years, year: startYear }: Props) {
           <input className={fieldStyles.input} name="name" placeholder="Sankranti" maxLength={50} value={name} onChange={(e) => setName(e.currentTarget.value)} />
         </Field>
         <Button type="submit" disabled={busy}>
-          {busy ? "Adding…" : "Add"}
+          {busy ? "Saving…" : adding.state.kind === "stuck" ? "Try again" : "Add"}
         </Button>
       </form>
       <FormError>{fieldProblem(adding.state, "date") ?? fieldProblem(adding.state, "name") ?? addProblem}</FormError>

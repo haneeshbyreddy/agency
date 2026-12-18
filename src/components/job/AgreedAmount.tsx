@@ -35,8 +35,8 @@ export function AgreedAmount({ jobId, agreed }: { jobId: string; agreed: number 
 }
 
 function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number; onClose: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(changeAgreedAmount, onClose);
-  const was = useOpenedWith(String(agreed), error);
+  const { onSubmit, pending, error, refused, label } = useJobForm(changeAgreedAmount, onClose);
+  const was = useOpenedWith(String(agreed), refused);
   return (
     <form
       onSubmit={onSubmit}
@@ -65,7 +65,7 @@ function AmountForm({ jobId, agreed, onClose }: { jobId: string; agreed: number;
       </Field>
       <div className={fieldStyles.actions}>
         <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-          Save amount
+          {label("Save amount")}
         </Button>
         <Button variant="ghost" onClick={onClose}>
           Cancel

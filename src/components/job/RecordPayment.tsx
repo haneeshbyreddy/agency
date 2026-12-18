@@ -16,7 +16,7 @@ export function RecordPayment({ jobId, today }: { jobId: string; today: string }
     setOpen(false);
     requestAnimationFrame(() => opener.current?.focus());
   };
-  const { onSubmit, pending, error } = useJobForm(recordPayment, close);
+  const { onSubmit, pending, error, label } = useJobForm(recordPayment, close);
 
   return (
     <HeightTween value={open ? "open" : "closed"}>
@@ -53,7 +53,7 @@ export function RecordPayment({ jobId, today }: { jobId: string; today: string }
           </Field>
           <div className={fieldStyles.actions}>
             <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-              Save payment
+              {label("Save payment")}
             </Button>
             <Button variant="ghost" onClick={close}>
               Cancel

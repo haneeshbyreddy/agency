@@ -8,13 +8,13 @@ import { useJobForm } from "./useJobForm";
 
 /** The quiet action on every file that isn't the Final. Picking a new one replaces the old. */
 export function MakeFinal({ jobId, fileId, name }: { jobId: string; fileId: string; name: string }) {
-  const { onSubmit, pending, error } = useJobForm(makeFinal);
+  const { onSubmit, pending, error, label } = useJobForm(makeFinal, undefined, "press");
   return (
     <form onSubmit={onSubmit} className={styles.rowAction}>
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="fileId" value={fileId} />
       <LinkButton type="submit" disabled={pending} aria-busy={pending} aria-label={`Make ${name} the Final`}>
-        Make Final
+        {label("Make Final")}
       </LinkButton>
       <FormError>{error}</FormError>
     </form>

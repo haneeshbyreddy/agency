@@ -22,6 +22,7 @@
   --anim-swipe: swipe;
   --anim-tag-drop: tag-drop;
   --anim-uncover: uncover;
+  --anim-hold: hold;
 }
 
 /* Something new fades in where it lands: words, a block, a backdrop, a page. */
@@ -94,5 +95,18 @@
 @keyframes uncover {
   from {
     transform: scaleX(1);
+  }
+}
+
+/*
+ * Keeps something out of sight for its delay, then it is simply there: a
+ * loading state's wait (--dur-slow), so a quick page never flashes it. Run
+ * with a 0s duration. A pause, not a movement, so it holds with Reduce Motion
+ * too (PageLoading.module.css).
+ */
+@keyframes hold {
+  from,
+  to {
+    visibility: hidden;
   }
 }

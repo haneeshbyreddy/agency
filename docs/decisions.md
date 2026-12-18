@@ -285,3 +285,31 @@ One pass over what lifts, what presses and what moves, on every screen, with mot
 | Reduce Motion | Also stills the sheet's backdrop and the drawers' opening part | Both sat outside `*`, so the drawers still eased open. |
 | Closing the sheet and the avatar menu | Instant | Closing needs no ceremony; what's under it is already there. |
 | A sticker when a job is Done | None | The Done pill's pop is the reward; a sixth kind of sticker would wear out the five. |
+
+## Polish, states (19 December 2026)
+
+One pass over what every screen says when it is empty, loading, lost, stuck or saving, as owner and as staff, at laptop and phone widths, with the seed and with an agency of one owner. Nothing new is shown; the calls:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| How a loading state waits | In CSS: a `hold` keyframe (`--anim-hold`) keeps it out of sight for `--dur-slow`, then it fades in like a page. PageLoading is a server component | It waited with a script timer, and React doesn't run a fallback's script while the page is still streaming in, so a page opened from a WhatsApp link showed nothing under the header for the whole wait. |
+| Loading with Reduce Motion | The wait stays, the fade goes | Showing it at once would flash it on every quick page; a pause isn't a movement. |
+| What a loading state draws | The page's own parts, laid out with the page's own classes: the head with its lines and its side (button, note), crumbs, settings tabs, section titles, panels, still rows on People and Home; the owner's money parts for owners only (Home, a client) | It drew a bar and a few blocks, and pages jumped as they arrived (Clients' sort pills by 73px). Every part now lands within a pixel at laptop and phone width, except where content decides: how many lines a job's name takes on a phone. |
+| A name that isn't known yet | A still bar where it will be | A client's page drew "Client.": a made-up title reads as the real one. |
+| Me and People loading | PageLoading, with the identity board's still rows on People | They kept hand-built copies. |
+| A job, client or person that doesn't exist | "Lost." with a real 404, checked in a layout above the loading state | Once a loading state has streamed, the answer is already 200. |
+| Clients' loading state | Moved with its page into a `(list)` group | At the top of /clients it also stood in for a client's page, and decided its status. |
+| An Office month with no page (`?month=2020-01`) | 404. Office's loading state is the page's own Suspense, after the month is checked | A layout can't read the address's query. |
+| An unknown `?client=` on Files | Stays 200, the filter dropped | The page works, and the address may be an old paste. |
+| A failure above the pages (reading who is signed in) | A root "Stuck." with Try again and Back to Today, without the header; the tab still reads "agency." | It fell through to Next's bare error page. |
+| A save that fails in an in-place form (a job's edits, New job, New client, Edit details, Record payment, Ask for leave, the agreed amount, holidays) | "Stuck. That didn't save. Your change is still here." beside the button, which reads Try again; what was typed stays | A thrown error took the whole page to "Stuck." and lost the typing. |
+| A one-press action that fails (stage moves, Make Final, Park, leave answers, the grid's corrections, the pay run, Mark in, Reopen login, removing a holiday) | "Stuck. That didn't save. Try again." | There were four wordings for one thing. |
+| While saving | "Saving…" on the button that was pressed; the others stay as they are. Mark in keeps its words: its erasing pink is its saving | "Adding…", "Removing…" and "Reopening…" said it three more ways, and with two answers (Approve, Decline) both went quiet. |
+| "Saved" in in-place forms | None | The form closes and the change shows where it belongs; a bubble would say it twice. |
+| A refusal beside a job's buttons | Wraps to the buttons' width | A long one pushed the hero's side under the title and moved the stage buttons. |
+| A job with no payments or no helpers | EmptyState lines at the 13px of the rows they stand for; payments says the next step ("Record one below when it comes in.") | They were plain paragraphs; a client's Payments already says it this way. |
+| Office's grid with nobody on it | An EmptyState with "Add someone"; the legend waits for rows | It was an empty table under a legend. Home's legend waits for rows too. |
+| Office's "Coming up" with no leave ahead | "No approved leave coming up." | The heading vanished, and who else is off is what an owner checks before answering. |
+| Empty drawers (Parked, Closed logins), an empty salary or leave history | Stay away | A drawer that opens onto nothing is something to press that holds nothing; the figure above a history already says the state. |
+| A save button with nothing to save in an in-place form | Stays on | Saving it unchanged closes the form and writes nothing. Settings forms, which stay open, already go off. |
+| The door | Unchanged: every state, a damaged or old note, an unknown state and any Auth.js error read as §5 says, with no sideways scroll on a phone | — |

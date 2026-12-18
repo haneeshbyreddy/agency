@@ -14,9 +14,13 @@ export function StageMoves({ jobId, from, moves }: { jobId: string; from: Stage;
   // The pressed button is gone, swapped for the next stage's. Keep the keyboard
   // here, on the form rather than on a new button, so a second Enter doesn't
   // answer a question nobody has read yet.
-  const { onSubmit, pending, error } = useJobForm(moveStage, () => {
-    if (document.activeElement === document.body) form.current?.focus({ preventScroll: true });
-  });
+  const { onSubmit, pending, error, label } = useJobForm(
+    moveStage,
+    () => {
+      if (document.activeElement === document.body) form.current?.focus({ preventScroll: true });
+    },
+    "press",
+  );
   return (
     <form ref={form} tabIndex={-1} onSubmit={onSubmit} className={styles.moves}>
       <input type="hidden" name="jobId" value={jobId} />
@@ -24,11 +28,11 @@ export function StageMoves({ jobId, from, moves }: { jobId: string; from: Stage;
       {moves.map((move) =>
         move.look === "link" ? (
           <LinkButton key={move.to} type="submit" name="to" value={move.to} disabled={pending} aria-busy={pending}>
-            {move.label}
+            {label(move.label, move.to)}
           </LinkButton>
         ) : (
           <Button key={move.to} type="submit" name="to" value={move.to} variant={move.look} disabled={pending} aria-busy={pending}>
-            {move.label}
+            {label(move.label, move.to)}
           </Button>
         ),
       )}

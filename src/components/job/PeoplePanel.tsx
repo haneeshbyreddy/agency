@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { savePeople } from "@/app/(app)/jobs/[id]/actions";
 import { Avatar } from "@/components/Avatar";
 import { Button, LinkButton } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
 import { Field, FormError, fieldStyles } from "@/components/Field";
 import { HeightTween } from "@/components/HeightTween";
 import { Panel, PanelLabel } from "@/components/Panel";
@@ -27,7 +28,7 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
     setEditing(false);
     requestAnimationFrame(() => changeButton.current?.focus());
   };
-  const { onSubmit, pending, error } = useJobForm(savePeople, close);
+  const { onSubmit, pending, error, label } = useJobForm(savePeople, close);
   const open = () => {
     setLeadId(lead.id);
     setEditing(true);
@@ -47,7 +48,11 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
           <PersonLine key={h.id} person={h} role="Helping" helper />
         ))}
       </ul>
-      {helpers.length === 0 && <p className={styles.nobody}>No one is helping yet.</p>}
+      {helpers.length === 0 && (
+        <EmptyState inline className={styles.nobody}>
+          No one is helping yet.
+        </EmptyState>
+      )}
 
       <HeightTween value={editing ? "editing" : "reading"}>
         {editing ? (
@@ -86,7 +91,7 @@ export function PeoplePanel({ jobId, lead, helpers, team }: Props) {
             </fieldset>
             <div className={fieldStyles.actions}>
               <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-                Save people
+                {label("Save people")}
               </Button>
               <Button variant="ghost" onClick={close}>
                 Cancel

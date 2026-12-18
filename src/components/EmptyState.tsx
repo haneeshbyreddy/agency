@@ -10,13 +10,15 @@ type EmptyStateProps = {
   bare?: boolean;
   /** One quiet line under a panel's label, where its list would be: "No files yet." */
   inline?: boolean;
+  /** For an inline line among smaller rows (a job's payments, its helpers): the panel sets its size and place. */
+  className?: string;
 };
 
 /** A designed empty state: calm, one sentence, one way forward. No pink: nothing here needs anyone. */
-export function EmptyState({ children, action, bare, inline }: EmptyStateProps) {
+export function EmptyState({ children, action, bare, inline, className }: EmptyStateProps) {
   if (inline) {
     return (
-      <p className={styles.inline} role="status">
+      <p className={[styles.inline, className].filter(Boolean).join(" ")} role="status">
         {children}
       </p>
     );

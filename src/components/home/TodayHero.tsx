@@ -7,6 +7,7 @@ import { Button, LinkButton } from "@/components/Button";
 import { FormError } from "@/components/Field";
 import { HeightTween } from "@/components/HeightTween";
 import { Highlight } from "@/components/Highlight";
+import { STUCK_WORDS } from "@/components/job/useJobForm";
 import { PageHead, pageHeadStyles } from "@/components/PageHead";
 import type { MyLeave, YouToday } from "@/lib/home";
 import { durationToken, prefersReducedMotion } from "@/lib/motion";
@@ -58,7 +59,7 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
     if (busy.current) return;
     busy.current = true;
     setError(null);
-    const request: Promise<MarkInResult> = markIn().catch(() => ({ ok: false, reason: "Couldn't mark you in. Try again." }));
+    const request: Promise<MarkInResult> = markIn().catch(() => ({ ok: false, reason: STUCK_WORDS.press }));
 
     // With Reduce Motion nothing waits for an animation: the new state is simply there.
     if (!prefersReducedMotion()) {

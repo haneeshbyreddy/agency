@@ -36,7 +36,7 @@ function place(menu: HTMLElement, anchor: HTMLElement) {
 
 /** The menu's choices for one day. A new day gets a fresh form, so an old error never shows on it. */
 function DayMenu({ pick, onDone }: { pick: Pick; onDone: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(setAttendance, onDone);
+  const { onSubmit, pending, error, label } = useJobForm(setAttendance, onDone, "press");
   const { row, cell } = pick;
   // A day filled from approved leave has no mark of its own yet.
   const marked = (cell.kind === "in" || cell.kind === "half" || cell.kind === "leave" || cell.kind === "absent") && !cell.fromRequest;
@@ -68,7 +68,7 @@ function DayMenu({ pick, onDone }: { pick: Pick; onDone: () => void }) {
                   {GLYPH[c.value]}
                 </span>
               )}
-              {c.label}
+              {label(c.label, c.value)}
             </button>
           );
         })}

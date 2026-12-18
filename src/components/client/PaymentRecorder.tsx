@@ -65,7 +65,7 @@ export function PaymentRecorder({ cards, choices, today }: Props) {
 }
 
 function PaymentForm({ choices, today, onClose }: { choices: PaymentChoice[]; today: string; onClose: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(recordPayment, onClose);
+  const { onSubmit, pending, error, label } = useJobForm(recordPayment, onClose);
   // The oldest overdue job comes first, so it is the one already picked.
   const [jobId, setJobId] = useState(choices[0].id);
   const picked = choices.find((c) => c.id === jobId);
@@ -132,7 +132,7 @@ function PaymentForm({ choices, today, onClose }: { choices: PaymentChoice[]; to
         </div>
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-            Save payment
+            {label("Save payment")}
           </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel

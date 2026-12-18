@@ -27,7 +27,7 @@ export function AddFileLink({ jobId }: { jobId: string }) {
     setKind(null);
   };
   // Added: the new row arrives at the top of the list, and the box is ready for the next link.
-  const { onSubmit, pending, error } = useJobForm(addFileLink, () => {
+  const { onSubmit, pending, error, label } = useJobForm(addFileLink, () => {
     reset();
     requestAnimationFrame(() => linkInput.current?.focus());
   });
@@ -103,7 +103,7 @@ export function AddFileLink({ jobId }: { jobId: string }) {
               </select>
             </Field>
             <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-              Add file
+              {label("Add file")}
             </Button>
           </div>
         )}

@@ -49,7 +49,8 @@ const rupee = localFont({
 
 // Tabs carry the studio's own name, as set on Agency.
 export async function generateMetadata(): Promise<Metadata> {
-  const name = `${await loadAgencyName()}.`;
+  // Only the tab's title: if the database can't answer, the page itself says "Stuck.", and the tab still reads "agency.".
+  const name = `${await loadAgencyName().catch(() => "agency")}.`;
   return { title: { default: name, template: `%s · ${name}` } };
 }
 

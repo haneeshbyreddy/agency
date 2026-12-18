@@ -33,6 +33,14 @@
   gap: 12px;
 }
 
+/* A refusal or "Stuck." wraps to the buttons' width, so the side doesn't grow past them and drop under the sentence. */
+.heroForm > [role="alert"],
+.inlineForm > [role="alert"] {
+  contain: inline-size;
+  align-self: stretch;
+  text-align: right;
+}
+
 .clientLink {
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
@@ -239,8 +247,10 @@
   gap: 12px;
 }
 
+/* Under the buttons, as wide as they are: the buttons keep their place at the end of the row. */
 .moves > [role="alert"] {
   flex-basis: 100%;
+  contain: inline-size;
 }
 
 /* After a move, focus waits here (not on a new button) until the next Tab. */
@@ -343,10 +353,10 @@
 }
 
 /* No helpers: said once, quietly, under the lead. */
-.nobody {
+/* "No one is helping yet.": an EmptyState line at the size of the people rows above it. (Two classes, so it wins over EmptyState's own.) */
+.people + .nobody {
   margin: 12px 0 0;
   font-size: var(--text-small);
-  color: var(--text-soft);
 }
 
 .links {
@@ -424,10 +434,10 @@
   font-size: var(--text-small);
 }
 
-.noPayments {
+/* "No payments yet.": an EmptyState line where the 13px payment rows would be. */
+.paymentsBlock > .noPayments {
   margin: 0;
   font-size: var(--text-small);
-  color: var(--text-soft);
 }
 
 .payments li {
@@ -461,5 +471,10 @@
   .heroSide,
   .heroForm {
     align-items: flex-start;
+  }
+
+  .heroForm > [role="alert"],
+  .inlineForm > [role="alert"] {
+    text-align: left;
   }
 }

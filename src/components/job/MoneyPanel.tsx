@@ -1,5 +1,6 @@
 import "server-only";
 import { Bubble } from "@/components/Bubble";
+import { EmptyState } from "@/components/EmptyState";
 import { Flip } from "@/components/Flip";
 import { DueDot } from "@/components/Highlight";
 import { MoneyFigure } from "@/components/MoneyFigure";
@@ -49,7 +50,9 @@ export function MoneyPanel({ jobId, money }: { jobId: string; money: JobMoney })
       {/* A new payment fades in at its place by date; the others make room. */}
       <Flip as="div" className={styles.paymentsBlock}>
         {payments.length === 0 ? (
-          <p className={styles.noPayments}>No payments yet.</p>
+          <EmptyState inline className={styles.noPayments}>
+            No payments yet. Record one below when it comes in.
+          </EmptyState>
         ) : (
           <ul className={styles.payments} aria-label="Payments">
             {payments.map((p) => (

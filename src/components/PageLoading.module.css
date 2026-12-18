@@ -1,66 +1,217 @@
-/* Shown a beat after the page was asked for (a timer in PageLoading), so a page that arrives quickly never flashes this. Then it fades in. */
+/*
+ * Waits --dur-slow out of sight, so a page that arrives quickly never flashes
+ * this, then fades in like a page does (quick, on the move curve). Both run
+ * from CSS, so the wait holds on a first load too, before any script runs.
+ */
 .loading {
-  padding-top: 64px;
-  animation: var(--anim-fade-in) var(--dur-quick) var(--ease-settle);
+  animation:
+    var(--anim-hold) 0s var(--dur-slow) backwards,
+    var(--anim-fade-in) var(--dur-quick) var(--ease-move) var(--dur-slow) backwards;
 }
 
-.title {
-  font-family: var(--font-display);
-  font-size: var(--display-word);
-  line-height: var(--display-leading);
-  letter-spacing: var(--display-tracking);
-  /* One step darker than a panel's line, so it still shows on the page colour. */
-  color: var(--control-line);
+/* With Reduce Motion nothing fades, but the wait stays: it is a pause, not a movement. Then it is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: var(--anim-hold) 0s var(--dur-slow) backwards !important;
+  }
 }
 
-.long {
-  font-size: var(--display-name);
-}
+/* ── The head ──────────────────────────────────────────── */
 
-/* Stands in for a title that isn't known yet: as tall as one line of it. */
-.titleBar {
-  width: min(720px, 90%);
-  height: calc(var(--display-word) * 0.86);
-  border-radius: var(--radius-panel);
-  background: var(--line);
-}
-
-.titleBar.long {
-  height: calc(var(--display-name) * 0.86);
-}
-
-/* A nav page's headline starts higher: it has no crumbs above it. */
-.headlineMode {
-  padding-top: 40px;
-}
-
-/* Stands in for a nav page's headline and the bubble over it. */
-.tagBar {
+/* The bubble over the headline or the name. */
+.tag {
   width: 150px;
   height: 24px;
+  /* With the line's own 8px, which this margin takes in: the bubble and its 6px gap, as tall as the real one. */
+  margin-bottom: 16px;
   border-radius: var(--radius-pill);
   background: var(--line);
 }
 
-.headlineBar {
+/* One bar per line of the headline, each as tall as the line with the gap between them taken from it, so two bars stand as tall as two lines. */
+.headline {
   margin-top: 8px;
   width: min(640px, 85%);
-  height: calc(var(--display-headline) * 1.15);
+  height: calc(var(--display-headline) * var(--leading-sentence) - 8px);
   border-radius: var(--radius-panel);
   background: var(--line);
+}
+
+.headline + .headline {
+  width: min(420px, 60%);
+}
+
+/* A line only a phone has: there the headline and a name wrap. */
+.phoneLine {
+  display: none;
+}
+
+.crumb {
+  display: block;
+  width: 200px;
+  height: 15px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+/* As a job's or a client's title row: the name, and the side on its right (under it on a phone). */
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.nameWrap {
+  flex: 1 1 640px;
+}
+
+/* Where PageTitle puts its bubble: over the name's first letters. */
+.nameTag {
+  position: absolute;
+  top: 0;
+  left: calc(var(--title-size) * 0.05);
+  width: 110px;
+}
+
+.name {
+  width: min(720px, 90%);
+  height: calc(var(--title-size) * var(--display-leading));
+  border-radius: var(--radius-panel);
+  background: var(--line);
+}
+
+.name + .name {
+  margin-top: 8px;
+  width: min(380px, 55%);
+  height: calc(var(--title-size) * var(--display-leading) - 8px);
 }
 
 .sentence {
   margin-top: 24px;
   width: min(520px, 80%);
-  height: 28px;
+  height: calc(var(--display-sentence) * var(--leading-sentence));
   border-radius: var(--radius-tag);
   background: var(--line);
 }
 
-.block {
-  margin-top: 28px;
+.sentence + .sentence {
+  margin-top: 8px;
+  width: min(300px, 50%);
+  height: calc(var(--display-sentence) * var(--leading-sentence) - 8px);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+/* A quiet line (the links over a job's button, a note beside a headline), and the page's button. */
+.note {
+  width: 160px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.button {
+  width: 140px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+/* ── The parts ─────────────────────────────────────────── */
+
+.panel {
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--paper);
+}
+
+/* Still rows: an avatar's circle, a name and a figure, with the faint line between rows that the real ones have. */
+.panel.withRows {
+  padding: 8px 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line-faint);
+}
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--line-faint);
+}
+
+.rowBar {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--line-faint);
+}
+
+.rowEnd {
+  margin-left: auto;
+}
+
+/* "Who's doing what", "Jobs", "Who came in". */
+.section {
+  width: min(380px, 70%);
+  height: var(--display-section);
+  border-radius: var(--radius-panel);
+  background: var(--line);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  width: 104px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+/* Files' search box, and its kind and Final pills under it. */
+.search {
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+/* "Only you see this", over the owner's money. */
+.bubble {
+  width: 120px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+@media (max-width: 640px) {
+  .phoneLine {
+    display: block;
+  }
+
+  /* As a person's page, whose name stands a little lower on a phone. */
+  .nameWrap.shortName {
+    --title-top: 32px;
+  }
+
+  .side {
+    align-items: flex-start;
+  }
 }

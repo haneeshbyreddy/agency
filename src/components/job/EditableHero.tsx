@@ -186,15 +186,15 @@ function DueWords({ words, needsYou }: JobData["when"]) {
 
 /** Save and Cancel for the name, which is typed into the title itself (joined to this form by its id). */
 function RenameForm({ id, jobId, title, onClose }: { id: string; jobId: string; title: string; onClose: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(renameJob, onClose);
-  const was = useOpenedWith(title, error);
+  const { onSubmit, pending, error, refused, label } = useJobForm(renameJob, onClose);
+  const was = useOpenedWith(title, refused);
   return (
     <form id={id} onSubmit={onSubmit} onKeyDown={escapeTo(onClose)} className={`${fieldStyles.reveal} ${styles.heroForm}`}>
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="was" value={was} />
       <div className={fieldStyles.actions}>
         <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-          Save name
+          {label("Save name")}
         </Button>
         <Button variant="ghost" onClick={onClose}>
           Cancel
@@ -206,8 +206,8 @@ function RenameForm({ id, jobId, title, onClose }: { id: string; jobId: string; 
 }
 
 function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: string | null; onClose: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(changeDeadline, onClose);
-  const was = useOpenedWith(deadline ?? "", error);
+  const { onSubmit, pending, error, refused, label } = useJobForm(changeDeadline, onClose);
+  const was = useOpenedWith(deadline ?? "", refused);
   return (
     <form onSubmit={onSubmit} onKeyDown={escapeTo(onClose)} className={`${fieldStyles.reveal} ${styles.heroForm}`}>
       <input type="hidden" name="jobId" value={jobId} />
@@ -217,7 +217,7 @@ function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: s
       </Field>
       <div className={fieldStyles.actions}>
         <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-          Save deadline
+          {label("Save deadline", "")}
         </Button>
         <Button variant="ghost" onClick={onClose}>
           Cancel
@@ -226,7 +226,7 @@ function DeadlineForm({ jobId, deadline, onClose }: { jobId: string; deadline: s
       {deadline && (
         // Skips the date's "required": taking the deadline off needs no date.
         <LinkButton type="submit" name="clear" value="1" formNoValidate disabled={pending}>
-          No deadline
+          {label("No deadline", "1")}
         </LinkButton>
       )}
       <FormError>{error}</FormError>

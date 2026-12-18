@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { LoadingPanel, LoadingShape, PageLoading } from "@/components/PageLoading";
 import { AttendanceSection } from "@/components/office/AttendanceSection";
 import { LeavePanel } from "@/components/office/LeavePanel";
 import { MoneyDuePanel } from "@/components/office/MoneyDuePanel";
 import { OfficeHero } from "@/components/office/OfficeHero";
 import { PayRunSection } from "@/components/office/PayRunSection";
 import styles from "@/components/office/office.module.css";
-import { loadOffice, type OfficeData } from "@/lib/office";
-import { requireOwner } from "@/lib/viewer";
+import { loadOffice, officeHasMonth, type OfficeData } from "@/lib/office";
+import { requireOwner, type Viewer } from "@/lib/viewer";
 
 export const metadata = { title: "Office" };
 
@@ -25,11 +27,43 @@ function payNote({ month, pay }: OfficeData): string {
  * is also the leave calendar) and the month's pay. Staff get "Lost.", as for
  * any page that isn't theirs: the role is checked here, on the server, before
  * anything is read.
+ *
+ * A month Office has no page for (`?month=2020-01`) is "Lost." with a real
+ * 404, so it is checked before the loading state streams. That is why the
+ * loading state is this page's own Suspense, not a loading.tsx: a layout
+ * can't read `?month=`, and a loading.tsx would start the answer first.
  */
 export default async function OfficePage({ searchParams }: Props) {
   const viewer = await requireOwner();
   const { month } = await searchParams;
-  const office = await loadOffice(viewer, typeof month === "string" ? month : undefined);
+  const asked = typeof month === "string" ? month : undefined;
+  if (!(await officeHasMonth(asked))) notFound();
+
+  return (
+    <Suspense fallback={<OfficeLoading />}>
+      <Office viewer={viewer} month={asked} />
+    </Suspense>
+  );
+}
+
+/** A still headline, then leave and money side by side, then "Who came in" and its grid, each where it will be. */
+function OfficeLoading() {
+  return (
+    <PageLoading head="headline" lines={[2, 3]} side={[56, 15]} label="Loading Office…">
+      <div className={styles.panels}>
+        <LoadingPanel height={410} />
+        <LoadingPanel height={410} />
+      </div>
+      <div className={styles.section}>
+        <LoadingShape kind="section" />
+        <LoadingPanel height={370} className={styles.gridPanel} />
+      </div>
+    </PageLoading>
+  );
+}
+
+async function Office({ viewer, month }: { viewer: Viewer; month: string | undefined }) {
+  const office = await loadOffice(viewer, month);
   if (!office) notFound();
 
   return (

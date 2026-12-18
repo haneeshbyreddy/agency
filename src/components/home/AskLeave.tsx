@@ -23,7 +23,7 @@ type Props = {
  * the owner, who answers on Office; the answer shows here, under Mark in.
  */
 export function AskLeaveForm({ id, today, ownerName, onClose }: Props) {
-  const { onSubmit, pending, error: refused } = useJobForm(askForLeave, onClose);
+  const { onSubmit, pending, error: refused, label } = useJobForm(askForLeave, onClose);
   const [from, setFrom] = useState("");
   const reasonId = useId();
   const errorId = useId();
@@ -70,7 +70,7 @@ export function AskLeaveForm({ id, today, ownerName, onClose }: Props) {
         </div>
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-            Send to {ownerName}
+            {label(`Send to ${ownerName}`)}
           </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel

@@ -14,7 +14,7 @@ let handOff = false;
 
 /** Put a job on hold (out of everyone's rows), or take it off hold. */
 export function ParkForm({ jobId, park }: { jobId: string; park: boolean }) {
-  const { onSubmit, pending, error } = useJobForm(setParked);
+  const { onSubmit, pending, error, label } = useJobForm(setParked, undefined, "press");
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function ParkForm({ jobId, park }: { jobId: string; park: boolean }) {
       <input type="hidden" name="jobId" value={jobId} />
       <input type="hidden" name="park" value={park ? "1" : "0"} />
       <Button ref={button} type="submit" variant={park ? "ghost" : "primary"} disabled={pending} aria-busy={pending}>
-        {park ? "Park this job" : "Take it off hold"}
+        {label(park ? "Park this job" : "Take it off hold")}
       </Button>
       <FormError>{error}</FormError>
     </form>

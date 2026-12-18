@@ -68,7 +68,7 @@ export function ClientHero({ client, newJob, isOwner }: Props) {
 
 /** Name, what they are, who to talk to. Anyone may change them; the name stays unique ignoring case. */
 function DetailsForm({ client, onClose }: { client: Details; onClose: () => void }) {
-  const { onSubmit, pending, error } = useJobForm(saveClientDetails, onClose);
+  const { onSubmit, pending, error, label } = useJobForm(saveClientDetails, onClose);
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -111,7 +111,7 @@ function DetailsForm({ client, onClose }: { client: Details; onClose: () => void
         </div>
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-            Save details
+            {label("Save details")}
           </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel

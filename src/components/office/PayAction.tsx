@@ -16,7 +16,7 @@ type Props = { monthKey: string; monthName: string; step: PayStep; paidOn: strin
  * button changes its words, so the keyboard stays on it.
  */
 export function PayAction({ monthKey, monthName, step, paidOn, opensOn }: Props) {
-  const { onSubmit, pending, error } = useJobForm(advancePayRun);
+  const { onSubmit, pending, error, label } = useJobForm(advancePayRun, undefined, "press");
 
   return (
     <div className={styles.payAction} aria-live="polite">
@@ -34,7 +34,7 @@ export function PayAction({ monthKey, monthName, step, paidOn, opensOn }: Props)
           <input type="hidden" name="month" value={monthKey} />
           {/* Not disabled while it works: a disabled button drops the keyboard. The form ignores a second press. */}
           <Button type="submit" name="step" value={step === "pay" ? "paid" : "confirm"} variant="primary" aria-busy={pending}>
-            {step === "pay" ? `Mark ${monthName} paid` : `Confirm ${monthName} pay`}
+            {label(step === "pay" ? `Mark ${monthName} paid` : `Confirm ${monthName} pay`)}
           </Button>
         </form>
       )}

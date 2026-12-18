@@ -62,7 +62,7 @@ type NewJobFormProps = {
 
 /** The quick form itself. Home opens it under "Who's doing what"; a client's page opens it under its title. */
 export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJobFormProps) {
-  const { onSubmit, pending, error: refused } = useJobForm(createJob);
+  const { onSubmit, pending, error: refused, label } = useJobForm(createJob);
   const [client, setClient] = useState("");
   const clientList = useId();
   const errorId = useId();
@@ -144,7 +144,7 @@ export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJo
 
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-            Create job
+            {label("Create job")}
           </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel

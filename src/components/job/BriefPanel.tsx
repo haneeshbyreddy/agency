@@ -27,11 +27,11 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
     setEditing(false);
     requestAnimationFrame(() => editButton.current?.focus());
   };
-  const { onSubmit, pending, error } = useJobForm(saveBrief, close);
-  // After a refusal the page shows theirs, and saving again starts from it.
+  const { onSubmit, pending, error, refused, label } = useJobForm(saveBrief, close);
+  // After a refusal the page shows theirs, and saving again starts from it. ("Stuck." changed nothing: it keeps its `was`.)
   useEffect(() => {
-    if (error) setWas(brief);
-  }, [error, brief]);
+    if (refused) setWas(brief);
+  }, [refused, brief]);
 
   return (
     <Panel as="section" padded aria-labelledby="brief-title">
@@ -70,7 +70,7 @@ export function BriefPanel({ jobId, brief }: { jobId: string; brief: string }) {
             />
             <div className={fieldStyles.actions}>
               <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-                Save brief
+                {label("Save brief")}
               </Button>
               <Button variant="ghost" onClick={close}>
                 Cancel

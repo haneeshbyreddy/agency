@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/Button";
+import { EmptyState } from "@/components/EmptyState";
 import { panelClass } from "@/components/Panel";
 import type { OfficeData } from "@/lib/office";
 import { AttendanceEditor } from "./AttendanceEditor";
@@ -64,17 +65,28 @@ export function AttendanceSection({ month, grid }: { month: OfficeData["month"];
           </h2>
           <MonthNav month={month} />
         </div>
-        <GridLegend offLabel={grid.offLabel} />
+        {grid.rows.length > 0 && <GridLegend offLabel={grid.offLabel} />}
       </div>
-      <div className={`${panelClass} ${styles.gridPanel}`}>
-        <AttendanceEditor caption={`Who came in, ${month.label}`} days={grid.days} rows={grid.rows} locked={grid.locked} />
-      </div>
-      <p className={styles.sectionNote}>
-        {grid.locked
-          ? `${month.name} pay is confirmed, so ${month.name}'s attendance is locked.`
-          : `Filled by each person's Mark in. Click a day to correct it. Confirming ${month.name} pay locks the month.`}
-        {grid.anyOut && " Empty days are before someone joined or after their last day."}
-      </p>
+      {grid.rows.length === 0 ? (
+        // Only the owner so far, with no salary: nobody's days to keep. Like Home, the legend waits for rows to explain.
+        <div className={styles.sectionBody}>
+          <EmptyState action={<TextLink href="/settings/people/new">Add someone</TextLink>}>
+            Nobody&apos;s days are kept here yet. Once the team is on the list, each Mark in fills the grid.
+          </EmptyState>
+        </div>
+      ) : (
+        <>
+          <div className={`${panelClass} ${styles.gridPanel}`}>
+            <AttendanceEditor caption={`Who came in, ${month.label}`} days={grid.days} rows={grid.rows} locked={grid.locked} />
+          </div>
+          <p className={styles.sectionNote}>
+            {grid.locked
+              ? `${month.name} pay is confirmed, so ${month.name}'s attendance is locked.`
+              : `Filled by each person's Mark in. Click a day to correct it. Confirming ${month.name} pay locks the month.`}
+            {grid.anyOut && " Empty days are before someone joined or after their last day."}
+          </p>
+        </>
+      )}
     </section>
   );
 }

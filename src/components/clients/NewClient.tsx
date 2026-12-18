@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { createClient } from "@/app/(app)/clients/actions";
+import { createClient, type NewClientResult } from "@/app/(app)/clients/actions";
 import { Button } from "@/components/Button";
 import { Field, FormError, fieldStyles } from "@/components/Field";
 import { HeightTween } from "@/components/HeightTween";
 import { pageHeadStyles } from "@/components/PageHead";
 import { Panel, PanelLabel } from "@/components/Panel";
+import { STUCK_WORDS } from "@/components/job/useJobForm";
 import { CONTACT_MAX, KIND_MAX } from "@/lib/clients";
 import { CLIENT_MAX, sameClient, tidy } from "@/lib/jobFields";
 import styles from "./clients.module.css";
@@ -62,7 +64,20 @@ export function NewClient({ title, hint, existing }: Props) {
 }
 
 function NewClientForm({ id, existing, onClose }: { id: string; existing: Known[]; onClose: () => void }) {
-  const [state, dispatch, pending] = useActionState(createClient, null);
+  // As every other form (useJobForm): if it never comes back, "Stuck." here, with the typing kept, not the whole page.
+  const [state, dispatch, pending] = useActionState<NewClientResult | { ok: false; reason: string; stuck: true; existing?: undefined }, FormData>(
+    async (previous, form) => {
+      try {
+        return await createClient(previous && "stuck" in previous ? null : previous, form);
+      } catch (error) {
+        // Added: Next follows the redirect to the client's page.
+        unstable_rethrow(error);
+        return { ok: false, reason: STUCK_WORDS.typed, stuck: true };
+      }
+    },
+    null,
+  );
+  const stuck = !!state && "stuck" in state;
   const [name, setName] = useState("");
   const nameField = useRef<HTMLInputElement>(null);
 
@@ -130,7 +145,7 @@ function NewClientForm({ id, existing, onClose }: { id: string; existing: Known[
 
         <div className={fieldStyles.actions}>
           <Button type="submit" variant="primary" disabled={pending} aria-busy={pending}>
-            Add client
+            {pending ? "Saving…" : stuck ? "Try again" : "Add client"}
           </Button>
           <Button variant="ghost" onClick={onClose}>
             Cancel

@@ -16,7 +16,7 @@ import styles from "./office.module.css";
 
 /** One request: who, when, why, the line that helps decide, and the two answers. */
 function Ask({ ask }: { ask: LeaveAsk }) {
-  const { onSubmit, pending, error } = useJobForm(answerLeave);
+  const { onSubmit, pending, error, label } = useJobForm(answerLeave, undefined, "press");
   return (
     // While the answer is on its way the request fades out; when the page
     // refreshes it is gone and the rest slide up to close the gap.
@@ -32,10 +32,10 @@ function Ask({ ask }: { ask: LeaveAsk }) {
       <form onSubmit={onSubmit} className={styles.askActions} aria-busy={pending}>
         <input type="hidden" name="id" value={ask.id} />
         <Button type="submit" name="answer" value="approved" variant="primary" disabled={pending}>
-          Approve
+          {label("Approve", "approved")}
         </Button>
         <Button type="submit" name="answer" value="declined" disabled={pending}>
-          Decline
+          {label("Decline", "declined")}
         </Button>
       </form>
       {error && (
@@ -87,21 +87,23 @@ export function LeavePanel({ requests, comingUp }: { requests: LeaveAsk[]; comin
             Approved leave fills the grid below and shows on Home as &ldquo;On leave today&rdquo;.
           </p>
 
-          {comingUp.length > 0 && (
-            <>
-              <h3 data-flip="ahead" className={styles.subLabel}>
-                Coming up
-              </h3>
-              <ul className={styles.ahead}>
-                {comingUp.map((l) => (
-                  <li key={l.id} data-flip={`ahead-${l.id}`} className={styles.aheadRow}>
-                    <span className={styles.aheadName}>{l.name}</span>
-                    <span className={styles.aheadWhen}>{l.when}</span>
-                    {l.reason && <span className={styles.aheadWhy}>{l.reason}</span>}
-                  </li>
-                ))}
-              </ul>
-            </>
+          <h3 data-flip="ahead" className={styles.subLabel}>
+            Coming up
+          </h3>
+          {comingUp.length === 0 ? (
+            <div data-flip="ahead-none">
+              <EmptyState inline>No approved leave coming up.</EmptyState>
+            </div>
+          ) : (
+            <ul className={styles.ahead}>
+              {comingUp.map((l) => (
+                <li key={l.id} data-flip={`ahead-${l.id}`} className={styles.aheadRow}>
+                  <span className={styles.aheadName}>{l.name}</span>
+                  <span className={styles.aheadWhen}>{l.when}</span>
+                  {l.reason && <span className={styles.aheadWhy}>{l.reason}</span>}
+                </li>
+              ))}
+            </ul>
           )}
         </Flip>
       </HeightTween>

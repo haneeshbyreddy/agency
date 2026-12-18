@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import {
   addMonths,
   daysInMonth,
@@ -131,9 +132,11 @@ const stintOf = (p: PersonFacts): Stint => ({ joinedOn: p.joinedOn, lastDay: las
 
 /**
  * Which months Office can show: from the first month anything was recorded
- * to this month. Null for an address that isn't one of them.
+ * to this month. Null for an address that isn't one of them. Cached for the
+ * request: the page asks first, to answer 404 before anything streams.
  */
-async function pickMonth(text: string | undefined, today: Date) {
+const pickMonth = cache(async (text: string | undefined) => {
+  const today = agencyToday();
   const current = monthStart(today);
   const month = text === undefined ? current : parseMonthKey(text);
   if (!month || month > current) return null;
@@ -152,6 +155,11 @@ async function pickMonth(text: string | undefined, today: Date) {
     next: next <= current ? { key: monthKey(next), name: monthName(next) } : null,
   };
   return { month, info };
+});
+
+/** Whether Office has a page for this month (`?month=2026-11`): not before the first month with data, not after this one. */
+export async function officeHasMonth(text: string | undefined): Promise<boolean> {
+  return (await pickMonth(text)) !== null;
 }
 
 /** A month's holidays with their names, "YYYY-MM-DD" → "Christmas". */
@@ -163,7 +171,7 @@ async function loadHolidayNames(month: Date): Promise<Map<string, string>> {
 export async function loadOffice(viewer: Viewer, monthText?: string): Promise<OfficeData | null> {
   if (viewer.role !== "owner") return null;
   const today = agencyToday();
-  const picked = await pickMonth(monthText, today);
+  const picked = await pickMonth(monthText);
   if (!picked) return null;
   const { month, info } = picked;
   const lastDay = monthEnd(month);
