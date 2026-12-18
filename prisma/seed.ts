@@ -20,8 +20,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import type { AttendanceStatus, FileKind, JobField, PaymentMethod, Stage } from "../src/generated/prisma/enums";
 import { addDays, agencyToday, isoDay } from "../src/lib/dates";
-import { lossOfPay } from "../src/lib/derive";
-import { STARTING_RULES, writeRule, type PayRunRules, type RuleKey } from "../src/lib/history";
+import { STARTING_RULES, writeRule, type RuleKey } from "../src/lib/history";
+import { draftLines, payRulesFor, type PayPerson } from "../src/lib/payrun";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
@@ -438,6 +438,8 @@ async function main() {
   });
   await db.salaryChange.create({ data: { personId: rahul.id, monthlyAmount: 40000, effectiveMonth: date("2023-06-01"), note: "When they joined", createdById: ravi, createdAt: date("2023-06-01") } });
   await db.personChange.create({ data: { personId: rahul.id, field: "status", from: "active", to: "closed", at: at(today.getUTCDate(), 18, 30), byId: ravi } });
+  // Rahul led two jobs earlier in the year: a closed login keeps its past work.
+  await db.job.updateMany({ where: { title: { in: ["Rooftop menu cards", "Biryani festival posters"] } }, data: { leadId: rahul.id } });
 
   // Leave: Pooja is away today and tomorrow; Anjali is off after Christmas;
   // Karthik is asking for two days in January. Last month Anjali took two days
@@ -481,23 +483,15 @@ async function main() {
   await db.attendance.createMany({ data: attendance });
 
   // Last month's pay run: confirmed on its last evening, paid the next morning.
-  // Unpaid days are absent days plus half of each half day, as on Office.
-  const daysInLastMonth = Math.round((thisMonth.getTime() - lastMonth.getTime()) / 86_400_000);
-  const unpaidLastMonth = (id: string) =>
-    attendance
-      .filter((a) => a.personId === id && a.date < thisMonth)
-      .reduce((n, a) => n + (a.status === "absent" ? 1 : a.status === "half" ? 0.5 : 0), 0);
-  const onLastRun = [
-    ...PEOPLE.filter((p) => p.salary > 0 && date(p.joined) < thisMonth).map((p) => ({ id: person[p.key], salary: p.salary })),
-    { id: rahul.id, salary: 40000 },
+  // Worked out by the same code Office uses (src/lib/payrun.ts), so the stored
+  // lines agree with what Office would draft: absent days, half days by the
+  // rule, and the days before someone joined or after their last day.
+  const rules = payRulesFor(lastMonth, STARTING_RULES, holidays);
+  const onLastRun: PayPerson[] = [
+    ...PEOPLE.filter((p) => p.salary > 0).map((p) => ({ personId: person[p.key], name: p.name, salary: p.salary, joinedOn: date(p.joined), lastDay: null })),
+    { personId: rahul.id, name: "Rahul", salary: 40000, joinedOn: date("2023-06-01"), lastDay: lastDayOfLastMonth },
   ];
-  const rules: PayRunRules = {
-    lopRule: STARTING_RULES.lopRule,
-    halfDayRule: STARTING_RULES.halfDayRule,
-    workingDays: STARTING_RULES.workingDays,
-    holidays: [...holidays].filter((d) => d.startsWith(isoDay(lastMonth).slice(0, 7))),
-    divisor: daysInLastMonth,
-  };
+  const lines = draftLines(lastMonth, rules, onLastRun, attendance);
   await db.payRun.create({
     data: {
       month: lastMonth,
@@ -505,11 +499,7 @@ async function main() {
       paidAt: at(today.getUTCDate() - 1, 11),
       rules,
       lines: {
-        create: onLastRun.map(({ id, salary }) => {
-          const unpaid = unpaidLastMonth(id);
-          const lop = lossOfPay(salary, daysInLastMonth, unpaid);
-          return { personId: id, salary, unpaidDays: unpaid, lop, toPay: salary - lop };
-        }),
+        create: lines.map(({ personId, salary, unpaidDays, lop, toPay }) => ({ personId, salary, unpaidDays, lop, toPay })),
       },
     },
   });

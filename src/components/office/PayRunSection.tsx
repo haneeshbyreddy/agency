@@ -7,7 +7,7 @@ import { halves } from "@/lib/attendance";
 import { plural } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 import type { OfficeData } from "@/lib/office";
-import { PAY_STEPS, stepState } from "@/lib/payrun";
+import { PAY_STEPS, rulesWords, stepState } from "@/lib/payrun";
 import { PayAction } from "./PayAction";
 import styles from "./office.module.css";
 
@@ -50,24 +50,34 @@ function PaySteps({ step }: { step: OfficeData["pay"]["step"] }) {
   );
 }
 
-/** What the figures mean and what confirming does, said plainly. */
-function explain(month: OfficeData["month"], pay: OfficeData["pay"]): string {
+/** What the figures mean and what confirming does, said plainly, from the rules the month uses (or was confirmed with). */
+function explain(month: OfficeData["month"], pay: OfficeData["pay"], monthStart: Date): string {
   const tax = "PF, ESI and TDS stay with the accountant.";
-  if (pay.step === "paid") return `Confirmed ${pay.confirmedOn}, paid ${pay.paidOn}. ${tax}`;
+  const confirmed = pay.step === "pay" || pay.step === "paid";
+  const rules = pay.rules ? rulesWords(monthStart, pay.rules, confirmed) : "";
+  // Said only before confirming: a confirmed month's lines are what they were, and a run confirmed before this rule may not have applied it.
+  const part = pay.partMonth && !confirmed ? " Days before someone joined, or after their last day, are unpaid." : "";
+  const said = `${rules}${part}`.trim();
+  if (pay.step === "paid") return [`Confirmed ${pay.confirmedOn}, paid ${pay.paidOn}.`, said, tax].filter(Boolean).join(" ");
   if (pay.step === "pay") {
-    return `Confirmed ${pay.confirmedOn}: these amounts and ${month.name}'s attendance are locked. Mark it paid once the salaries have gone out. ${tax}`;
+    return [`Confirmed ${pay.confirmedOn}: these amounts, the rules they used and ${month.name}'s attendance are locked.`, said, "Mark it paid once the salaries have gone out.", tax]
+      .filter(Boolean)
+      .join(" ");
   }
   const unmarked =
     pay.unmarked > 0
-      ? `${plural(pay.unmarked, "past weekday")} ${pay.unmarked === 1 ? "has" : "have"} no mark and ${pay.unmarked === 1 ? "counts" : "count"} as paid. `
+      ? `${plural(pay.unmarked, "past working day")} ${pay.unmarked === 1 ? "has" : "have"} no mark and ${pay.unmarked === 1 ? "counts" : "count"} as paid.`
       : "";
-  return `${unmarked}An unpaid day is the monthly salary ÷ ${month.days}; a half day is half of one. Approved leave is paid. Confirming locks these amounts and ${month.name}'s attendance. ${tax}`;
+  return [unmarked, said, `Approved leave, days off and holidays are paid. Confirming locks these amounts, the rules they used and ${month.name}'s attendance.`, tax]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /**
  * A month's pay: the table, the total to pay, and the one next step. Before
- * it's confirmed the lines are worked out from attendance; after, they are
- * the stored PayLines, so a later correction can't change them.
+ * it's confirmed the lines are worked out from attendance and the month's
+ * salaries and rules from their history; after, they are the stored PayLines,
+ * so a later correction, raise or rule change can't move them.
  */
 export function PayRunSection({ month, pay }: { month: OfficeData["month"]; pay: OfficeData["pay"] }) {
   const title = `${month.name} pay`;
@@ -82,7 +92,7 @@ export function PayRunSection({ month, pay }: { month: OfficeData["month"]; pay:
 
       {pay.lines.length === 0 ? (
         <div className={styles.sectionBody}>
-          <EmptyState>Nobody on the team has a monthly salary set yet, so there is nothing to pay.</EmptyState>
+          <EmptyState>Nobody with the agency in {month.name} has a monthly salary set, so there is nothing to pay.</EmptyState>
         </div>
       ) : (
         <div className={`${panelClass} ${styles.payPanel}`}>
@@ -97,7 +107,7 @@ export function PayRunSection({ month, pay }: { month: OfficeData["month"]; pay:
                 {pay.step === "paid" ? "paid" : "to pay"} for {month.name}, {unpaidWords(pay.totals.unpaidDays)}
               </span>
             </span>
-            <p className={styles.payExplain}>{explain(month, pay)}</p>
+            <p className={styles.payExplain}>{explain(month, pay, new Date(`${month.key}-01T00:00:00Z`))}</p>
             <PayAction monthKey={month.key} monthName={month.name} step={pay.step} paidOn={pay.paidOn} opensOn={pay.opensOn} />
           </div>
         </div>

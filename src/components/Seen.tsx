@@ -6,7 +6,7 @@ import { useLayoutEffect, useState, useSyncExternalStore } from "react";
 // once a list has risen in this tab, the page is marked before its first paint
 // (data-seen-<name> on <html>) so coming back shows the rows already in place.
 
-export const RISE_LISTS = ["home", "clients", "client", "files", "office"] as const;
+export const RISE_LISTS = ["home", "clients", "client", "files", "office", "people"] as const;
 export type RiseList = (typeof RISE_LISTS)[number];
 
 export const seenKey = (name: RiseList) => `agency:seen-${name}`;

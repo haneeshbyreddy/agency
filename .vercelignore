@@ -1,0 +1,9 @@
+# What `vercel deploy` never uploads from the Mac. Secrets live in Vercel's
+# own settings, never in a file that travels.
+.env*
+!.env.example
+.vercel
+.next
+node_modules
+src/generated
+review

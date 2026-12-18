@@ -1,0 +1,389 @@
+/* Settings · Agency (SettingsAgency board). Quiet forms in white panels on the page. */
+
+/* ── The top: the headline, and the note about months on its right ── */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 24px;
+  padding-top: 40px;
+}
+
+.heroNote {
+  margin: 0;
+  padding-bottom: 10px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.tabs {
+  margin-top: 28px;
+}
+
+/* Two columns on a laptop, one on a phone. */
+.columns {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.body {
+  margin-top: 16px;
+}
+
+/* Like PanelLabel, for a heading that shares its row with the year pills. */
+.label {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.hint {
+  margin: 12px 0 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* A setting that only starts in a later month, and what applies until then. */
+.planned {
+  margin: 8px 0 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+}
+
+.quiet {
+  margin: 14px 0 0;
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+/* ── Saving: the button, and the month it applies from ── */
+
+.saveLine {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.saveLine + [role="alert"] {
+  margin-top: 16px;
+}
+
+/* "Applies from [December 2026], the first open month." wraps like a sentence. */
+.applies {
+  min-width: 0;
+  font-size: var(--text-small);
+  line-height: 2.2;
+  color: var(--text-soft);
+}
+
+.keepTogether {
+  white-space: nowrap;
+}
+
+.saveLine > [role="alert"] {
+  flex-basis: 100%;
+}
+
+.monthSelect {
+  height: 36px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: border-color var(--dur-instant) var(--ease-settle);
+}
+
+.monthSelect:hover {
+  border-color: var(--ink);
+}
+
+/* ── Name ── */
+
+.nameRow {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 20px;
+}
+
+.preview {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.previewLabel {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* The wordmark as the header draws it. */
+.wordmark {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-wordmark);
+  line-height: 1;
+  letter-spacing: var(--tracking-wordmark);
+  overflow-wrap: anywhere;
+}
+
+/* ── Holidays ── */
+
+.holidayHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.holidays {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+
+.holidays td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+.holidays tr + tr td {
+  border-top: 1px solid var(--line-faint);
+}
+
+.holidayDay {
+  width: 120px;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.holidayAction {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.settled {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.addRow {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+
+.addRow + [role="alert"] {
+  margin-top: 10px;
+}
+
+/* ── Pay ── */
+
+/* Hangs off the panel's top right corner. */
+.sticker {
+  position: absolute;
+  top: -26px;
+  right: -12px;
+}
+
+.pair {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pair .planned {
+  margin-top: 2px;
+}
+
+/* A number with its unit inside the field: "12 days". */
+.unitField {
+  position: relative;
+  display: block;
+}
+
+.unitField input {
+  padding-right: 56px;
+}
+
+.unit {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--text-soft);
+  pointer-events: none;
+}
+
+.question {
+  margin-top: 20px;
+}
+
+.questionLabel {
+  margin: 0 0 8px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.carry {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-small);
+}
+
+.carryInput {
+  width: 72px;
+  height: 36px;
+  padding: 0 14px;
+  text-align: center;
+}
+
+/* ── What changed, and when ── */
+
+.log {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.log li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-faint);
+}
+
+.logLead {
+  font-weight: var(--weight-semibold);
+}
+
+.logWhen {
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.earlier .log {
+  margin-top: 0;
+}
+
+.earlierSummary {
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--line-faint);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  list-style: none;
+  cursor: pointer;
+  transition:
+    text-decoration-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle);
+}
+
+/* Like a link button: the underline darkens on hover, the words soften on press. */
+.earlierSummary:hover {
+  text-decoration-color: var(--ink);
+}
+
+.earlierSummary:active {
+  color: var(--text-soft);
+}
+
+.earlierSummary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier[open] .earlierSummary {
+  display: none;
+}
+
+/* Opening the fold: the earlier lines fade in where the link was (quick). */
+.earlier[open] > .log {
+  animation: foldIn var(--dur-quick) var(--ease-settle);
+}
+
+@keyframes foldIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── A phone ── */
+
+@media (max-width: 640px) {
+  .heroNote {
+    padding-bottom: 0;
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .addDate {
+    grid-column: 1 / -1;
+  }
+
+  .holidays td {
+    padding: 12px 8px;
+  }
+
+  .holidays td:first-child {
+    padding-left: 0;
+  }
+
+  .holidays td:last-child {
+    padding-right: 0;
+  }
+
+  .holidayDay {
+    width: 84px;
+  }
+
+  .sticker {
+    right: -6px;
+  }
+}

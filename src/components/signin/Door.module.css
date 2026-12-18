@@ -1,0 +1,97 @@
+/*
+ * The door. Loud at the edges: the title, the name tag and the giant
+ * wordmark (--display-door: 420px on a laptop, 268px on a phone).
+ */
+.door {
+  --mark-size: var(--display-door);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* The giant wordmark runs off the bottom and the right edge: never a sideways scroll. */
+  overflow: clip;
+}
+
+/* The same frame as every page inside: a paper bar with a line under it, as tall as the header's. */
+.bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.barIn {
+  max-width: var(--page-width);
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 22px var(--page-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-wordmark);
+  line-height: 1;
+  letter-spacing: var(--tracking-wordmark);
+}
+
+.strap {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* Words on the left, the name tag on the right; one column on a phone, the tag under the words. */
+.main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 56px var(--page-gutter) calc(var(--mark-size) * 0.72);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 56px;
+  align-items: center;
+}
+
+.words {
+  min-width: 0;
+}
+
+.tagSpot {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.mark {
+  position: absolute;
+  left: max(24px, calc((100% - var(--page-width)) / 2 + 24px));
+  bottom: -0.36em;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--mark-size);
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+  white-space: nowrap;
+  color: var(--ink);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding-top: 40px;
+    gap: 48px;
+  }
+
+  .mark {
+    left: 12px;
+  }
+}

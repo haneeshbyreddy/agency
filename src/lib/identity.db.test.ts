@@ -19,8 +19,9 @@ let openNote: typeof import("./auth/note").openNote;
 let personAdapter: typeof import("./auth/adapter").personAdapter;
 let lookUpToken: typeof import("./auth/look").lookUpToken;
 let identity: typeof import("./identity");
+let person_: typeof import("./person");
 
-const asViewer = (p: { id: string; name: string; role: "owner" | "staff" }): Viewer => ({ ...p, fullName: p.name, initials: "XX", image: null });
+const asViewer = (p: { id: string; name: string; role: "owner" | "staff" }): Viewer => ({ ...p, fullName: p.name, initials: "XX", title: "", image: null });
 
 async function person(name: string, data: Partial<{ role: "owner" | "staff"; status: "invited" | "active" | "closed"; email: string; googleSub: string }> = {}) {
   return db.person.create({
@@ -45,6 +46,7 @@ before(async () => {
   ({ personAdapter } = await import("./auth/adapter"));
   ({ lookUpToken } = await import("./auth/look"));
   identity = await import("./identity");
+  person_ = await import("./person");
 });
 beforeEach(async () => {
   await emptyTestDatabase(url);
@@ -269,5 +271,54 @@ describe("profile edits", () => {
     const same = await identity.updateProfile(ravi, anjali.id, { title: "Senior designer" }, now);
     assert.equal(same.ok, true);
     assert.equal(await db.personChange.count({ where: { personId: anjali.id } }), 1);
+  });
+});
+
+describe("pay and leave history", () => {
+  const month = (iso: string) => new Date(`${iso}-01T00:00:00Z`);
+
+  it("adds a salary from a month, says who, and writes nothing for the same salary again", async () => {
+    const ravi = await person("Ravi", { role: "owner" });
+    const anjali = await person("Anjali");
+    const first = await person_.addSalaryChange(db, ravi, anjali.id, { amount: 45000, month: month("2027-01") }, "");
+    assert.equal(first.ok, true);
+    const rows = await db.salaryChange.findMany({ where: { personId: anjali.id } });
+    assert.deepEqual(rows.map((r) => [r.monthlyAmount, r.createdById]), [[45000, ravi.id]]);
+    const was = rows[0].createdAt.toISOString();
+    assert.equal((await person_.addSalaryChange(db, ravi, anjali.id, { amount: 45000, month: month("2027-01") }, was)).ok, true);
+    assert.equal(await db.salaryChange.count({ where: { personId: anjali.id } }), 1);
+  });
+
+  it("refuses a salary save over another owner's, without writing", async () => {
+    const ravi = await person("Ravi", { role: "owner" });
+    const haneesh = await person("Haneesh", { role: "owner" });
+    const anjali = await person("Anjali");
+    await person_.addSalaryChange(db, haneesh, anjali.id, { amount: 50000, month: month("2027-01") }, "");
+    const stale = await person_.addSalaryChange(db, ravi, anjali.id, { amount: 48000, month: month("2027-01") }, "");
+    assert.equal(stale.ok, false);
+    assert.ok(!stale.ok && stale.conflict?.by === "Haneesh");
+    assert.equal(await db.salaryChange.count({ where: { personId: anjali.id } }), 1);
+  });
+
+  it("never changes a confirmed month: a salary from it, or from before it, is refused", async () => {
+    const ravi = await person("Ravi", { role: "owner" });
+    const anjali = await person("Anjali");
+    await db.payRun.create({ data: { month: month("2026-11"), confirmedAt: new Date() } });
+    for (const from of ["2026-11", "2026-10"]) {
+      const outcome = await person_.addSalaryChange(db, ravi, anjali.id, { amount: 60000, month: month(from) }, "");
+      assert.equal(outcome.ok, false, `a salary from ${from} went through`);
+    }
+    assert.equal((await person_.addSalaryChange(db, ravi, anjali.id, { amount: 60000, month: month("2026-12") }, "")).ok, true);
+  });
+
+  it("adds paid leave days in halves with a reason, and refuses a stale save", async () => {
+    const ravi = await person("Ravi", { role: "owner" });
+    const anjali = await person("Anjali");
+    assert.equal((await person_.addLeaveAdjustment(db, ravi, anjali.id, { days: 1.5, reason: "Worked the Diwali weekend", year: 2026 }, "")).ok, true);
+    assert.equal((await person_.addLeaveAdjustment(db, ravi, anjali.id, { days: 1.25, reason: "x", year: 2026 }, "")).ok, false);
+    assert.equal((await person_.addLeaveAdjustment(db, ravi, anjali.id, { days: 1, reason: "  ", year: 2026 }, "")).ok, false);
+    assert.equal((await person_.addLeaveAdjustment(db, ravi, anjali.id, { days: -1, reason: "Taken twice", year: 2026 }, "")).ok, false, "a stale was must be refused");
+    const rows = await db.leaveAdjustment.findMany({ where: { personId: anjali.id } });
+    assert.deepEqual(rows.map((r) => [Number(r.days), r.reason, r.createdById]), [[1.5, "Worked the Diwali weekend", ravi.id]]);
   });
 });

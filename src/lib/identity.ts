@@ -30,7 +30,7 @@ const lockOwners = (tx: Tx) => tx.$executeRaw`SELECT pg_advisory_xact_lock(${OWN
 const countActiveOwners = (tx: Tx) => tx.person.count({ where: { role: "owner", status: "active" } });
 
 /** Who already has this address: "Karthik already signs in with this address." */
-async function addressTaken(tx: Tx | typeof db, email: string, except?: string): Promise<string | null> {
+export async function addressTaken(tx: Tx | typeof db, email: string, except?: string): Promise<string | null> {
   const holder = await tx.person.findFirst({ where: { email, id: except ? { not: except } : undefined }, select: { name: true, status: true } });
   if (!holder) return null;
   return holder.status === "closed"

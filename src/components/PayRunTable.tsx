@@ -21,14 +21,16 @@ const soft = `${tableStyles.num} ${tableStyles.soft}`;
 
 /**
  * A month's pay: salary, unpaid days, loss of pay, to pay, and the total.
- * Nothing moves inside a row; when a figure changes, the total under the
- * table says so.
+ * Someone who joined or left during the month says so under their name, which
+ * is why they have unpaid days they didn't take. Nothing moves inside a row;
+ * when a figure changes, the total under the table says so.
  */
 export function PayRunTable({ lines, totals, label, rise }: PayRunTableProps) {
   const rows = lines.map((l, i) => (
     <tr key={l.personId} className={rise ? riseClass : undefined} style={rise ? riseStyle(i) : undefined}>
       <th scope="row" className={styles.person}>
         {l.name}
+        {l.note && <span className={styles.note}>{l.note}</span>}
       </th>
       <td className={tableStyles.num}>{formatRupees(l.salary)}</td>
       <td className={l.unpaidDays > 0 ? tableStyles.num : soft}>{halves(l.unpaidDays)}</td>

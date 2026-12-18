@@ -2,7 +2,8 @@
 // calendar), and the line that helps the owner answer a leave request. Pure:
 // nothing here reads the database, so it is tested on its own.
 
-import { addDays, daysBetween, dueWords, isoDay, plural } from "./dates";
+import { addDays, agencyDateOf, daysBetween, dueWords, formatDayMonth, isoDay } from "./dates";
+import { isWorkingDay } from "./history";
 
 export type Mark = "in" | "half" | "leave" | "absent";
 
@@ -19,6 +20,11 @@ export function addMonths(month: Date, n: number): Date {
 
 export function daysInMonth(month: Date): number {
   return daysBetween(month, addMonths(month, 1));
+}
+
+/** The last day of a month. */
+export function monthEnd(month: Date): Date {
+  return addDays(addMonths(monthStart(month), 1), -1);
 }
 
 /** "2026-12": how a month is written in the address (`/office?month=2026-12`). */
@@ -48,8 +54,6 @@ export function monthLabel(month: Date): string {
   return `${monthName(month)} ${month.getUTCFullYear()}`;
 }
 
-export const isSunday = (date: Date) => date.getUTCDay() === 0;
-
 /** "Wed 9 Dec": a day in the grid, said in full for a screen reader or a tooltip. */
 export function dayName(date: Date): string {
   return `${weekday.format(date)} ${date.getUTCDate()} ${monthName(date).slice(0, 3)}`;
@@ -57,20 +61,97 @@ export function dayName(date: Date): string {
 
 /** 15.5 → "15½", 0.5 → "½", 3 → "3". Half days are counted in halves, never as decimals. */
 export function halves(n: number): string {
+  if (n < 0) return `−${halves(-n)}`;
   const whole = Math.floor(n);
   const half = n - whole >= 0.5;
   if (!half) return String(whole);
   return whole === 0 ? "½" : `${whole}½`;
 }
 
+/** "1 day", "½ day", "6½ days". */
+export function daysWord(n: number): string {
+  return `${halves(n)} ${n === 1 || n === 0.5 ? "day" : "days"}`;
+}
+
+// ── Who was with the agency ───────────────────────────────
+
+/** When someone was with the agency: from the day they joined to their last day (none while their login is open). */
+export type Stint = { joinedOn: Date; lastDay: Date | null };
+
+/**
+ * Their last day with the agency. Only a closed login has one: the last
+ * working day the owner gave when closing it, or the day it was closed.
+ * Reopening a login clears it.
+ */
+export function lastDayOf(person: { status: string; lastWorkingDay: Date | null; closedAt: Date | null }): Date | null {
+  if (person.status !== "closed") return null;
+  return person.lastWorkingDay ?? (person.closedAt ? agencyDateOf(person.closedAt) : null);
+}
+
+/** With the agency on that day: joined by then, and not gone yet. */
+export function withAgencyOn(date: Date, stint: Stint): boolean {
+  return stint.joinedOn <= date && (!stint.lastDay || date <= stint.lastDay);
+}
+
+/** With the agency on any day of the month: joined by its last day, and not gone before its first. */
+export function withAgencyIn(month: Date, stint: Stint): boolean {
+  return stint.joinedOn <= monthEnd(month) && (!stint.lastDay || stint.lastDay >= monthStart(month));
+}
+
+/** "Joined 14 Dec", "Last day 12 Dec": said beside someone who was only with the agency for part of the month. */
+export function stintNote(month: Date, stint: Stint): string | null {
+  const parts: string[] = [];
+  if (stint.joinedOn > monthStart(month) && stint.joinedOn <= monthEnd(month)) parts.push(`joined ${formatDayMonth(stint.joinedOn)}`);
+  if (stint.lastDay && stint.lastDay >= monthStart(month) && stint.lastDay < monthEnd(month)) parts.push(`last day ${formatDayMonth(stint.lastDay)}`);
+  if (parts.length === 0) return null;
+  const text = parts.join(", ");
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+// ── The month's calendar ──────────────────────────────────
+
+/** What a month's grid is drawn from: its working week, its holidays, and its half-day rule. */
+export type MonthCalendar = {
+  /** 0 = Sunday … 6 = Saturday */
+  workingDays: number[];
+  /** "2026-12-25" → "Christmas" */
+  holidays: Map<string, string>;
+  /** What a half day costs in unpaid days: ½, 1 or 0, by the month's rule. */
+  halfDayCost: number;
+};
+
+/** A day everyone works under the month's calendar. */
+export function isWorkDay(date: Date, calendar: Pick<MonthCalendar, "workingDays" | "holidays">): boolean {
+  return isWorkingDay(date, calendar, new Set(calendar.holidays.keys()));
+}
+
+/** Why a day is off for everyone, or null for a working day: the holiday's name, or "Day off". */
+export function dayOffWords(date: Date, calendar: Pick<MonthCalendar, "workingDays" | "holidays">): string | null {
+  const holiday = calendar.holidays.get(isoDay(date));
+  if (holiday) return `${holiday}, a holiday`;
+  return calendar.workingDays.includes(date.getUTCDay()) ? null : "Day off";
+}
+
+const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** The legend's words for a striped day: "Sunday", "Weekend or holiday", "Day off". */
+export function offWords(calendar: Pick<MonthCalendar, "workingDays">, anyHoliday: boolean): string {
+  const off = [0, 1, 2, 3, 4, 5, 6].filter((d) => !calendar.workingDays.includes(d));
+  const days = off.length === 0 ? null : off.length === 1 ? WEEKDAY_NAMES[off[0]] : off.join() === "0,6" ? "Weekend" : "Day off";
+  if (!days) return "Holiday";
+  return anyHoliday ? `${days} or holiday` : days;
+}
+
 // ── The grid ──────────────────────────────────────────────
 
 /**
- * What a day shows. A mark wins; with no mark a Sunday is a Sunday, a day of
- * approved leave is leave (so the grid is also the leave calendar, future days
- * included), and anything else has no mark yet.
+ * What a day shows. Days the person wasn't with the agency are left empty;
+ * holidays and days off in the working week are striped and never count.
+ * On a working day a mark wins; with no mark a day of approved leave is leave
+ * (so the grid is also the leave calendar, future days included), and
+ * anything else has no mark yet.
  */
-export type CellKind = Mark | "sunday" | "none";
+export type CellKind = Mark | "off" | "holiday" | "out" | "none";
 
 export type GridCell = {
   /** "2026-12-09" */
@@ -80,13 +161,21 @@ export type GridCell = {
   fromRequest: boolean;
   today: boolean;
   future: boolean;
-  /** The owner can correct it: a past day or today, not a Sunday, while the month is open. */
+  /** The owner can correct it: a past working day or today, while they were with the agency and the month is open. */
   editable: boolean;
   /** "Karthik, Wed 9 Dec: Absent, unpaid" */
   label: string;
 };
 
-export type GridDay = { date: string; day: number; sunday: boolean; today: boolean };
+export type GridDay = {
+  date: string;
+  day: number;
+  /** Striped for everyone: a day off in the working week, or a holiday. */
+  off: boolean;
+  /** "Fri 25 Dec: Christmas, a holiday", for a day off; null for a working day. */
+  title: string | null;
+  today: boolean;
+};
 
 export type GridSummary = { in: number; leave: number; unpaid: number };
 
@@ -108,47 +197,74 @@ export const KIND_WORDS: Record<CellKind, string> = {
   half: "Half day",
   leave: "Paid leave",
   absent: "Absent, unpaid",
-  sunday: "Sunday",
+  off: "Day off",
+  holiday: "Holiday",
+  out: "Not with the agency",
   none: "No mark",
 };
 
-export function monthDays(month: Date, today: Date): GridDay[] {
+export function monthDays(month: Date, today: Date, calendar: Pick<MonthCalendar, "workingDays" | "holidays">): GridDay[] {
   return Array.from({ length: daysInMonth(month) }, (_, i) => {
     const date = addDays(month, i);
-    return { date: isoDay(date), day: i + 1, sunday: isSunday(date), today: date.getTime() === today.getTime() };
+    const off = dayOffWords(date, calendar);
+    return {
+      date: isoDay(date),
+      day: i + 1,
+      off: off !== null,
+      title: off ? `${dayName(date)}: ${off}` : null,
+      today: date.getTime() === today.getTime(),
+    };
   });
+}
+
+function outWords(date: Date, stint: Stint): string {
+  if (date < stint.joinedOn) return `Before joining on ${formatDayMonth(stint.joinedOn)}`;
+  return `After their last day, ${formatDayMonth(stint.lastDay!)}`;
 }
 
 /** One person's month: a cell per day and the "in · leave · unpaid" sum on the right. */
 export function gridRow(
-  person: { id: string; name: string },
+  person: { id: string; name: string } & Stint,
   month: Date,
   marks: { date: Date; status: Mark }[],
   approved: Range[],
   today: Date,
   locked: boolean,
+  calendar: MonthCalendar,
 ): GridRow {
   const byDay = new Map(marks.map((m) => [isoDay(m.date), m.status]));
   const cells = Array.from({ length: daysInMonth(month) }, (_, i): GridCell => {
     const date = addDays(month, i);
     const iso = isoDay(date);
-    const mark = byDay.get(iso);
-    const sunday = isSunday(date);
-    const fromRequest = !mark && !sunday && within(date, approved);
-    const kind: CellKind = mark ?? (sunday ? "sunday" : fromRequest ? "leave" : "none");
     const future = date > today;
-    const words = kind === "none" && future ? "Not yet" : KIND_WORDS[kind];
+    const out = !withAgencyOn(date, person);
+    const holiday = calendar.holidays.get(iso);
+    const off = !calendar.workingDays.includes(date.getUTCDay());
+    const mark = byDay.get(iso);
+    const fromRequest = !out && !holiday && !off && !mark && within(date, approved);
+    const kind: CellKind = out ? "out" : holiday ? "holiday" : off ? "off" : (mark ?? (fromRequest ? "leave" : "none"));
+    const words =
+      kind === "out"
+        ? outWords(date, person)
+        : kind === "holiday"
+          ? `${holiday}, a holiday`
+          : kind === "none" && future
+            ? "Not yet"
+            : KIND_WORDS[kind];
     return {
       date: iso,
       kind,
       fromRequest,
       today: date.getTime() === today.getTime(),
       future,
-      editable: !locked && !future && !sunday,
+      editable: !locked && !future && kind !== "out" && kind !== "holiday" && kind !== "off",
       label: `${person.name}, ${dayName(date)}: ${words}${fromRequest ? " (approved)" : ""}`,
     };
   });
-  const summary = summarise(cells.map((c) => c.kind));
+  const summary = summarise(
+    cells.map((c) => c.kind),
+    calendar.halfDayCost,
+  );
   return {
     personId: person.id,
     name: person.name,
@@ -158,14 +274,19 @@ export function gridRow(
   };
 }
 
-/** In counts a half day as half; unpaid is absent plus half of each half day; leave is every day of leave in the month. */
-export function summarise(kinds: CellKind[]): GridSummary {
+/**
+ * In counts a half day as half; leave is every day of leave in the month;
+ * unpaid is each absent day plus what a half day costs by the month's rule.
+ * Days off, holidays and days before joining count for nothing here: the grid
+ * says what happened (the pay run adds the days someone wasn't with the agency).
+ */
+export function summarise(kinds: CellKind[], halfDayCost = 0.5): GridSummary {
   const sum: GridSummary = { in: 0, leave: 0, unpaid: 0 };
   for (const k of kinds) {
     if (k === "in") sum.in += 1;
     if (k === "half") {
       sum.in += 0.5;
-      sum.unpaid += 0.5;
+      sum.unpaid += halfDayCost;
     }
     if (k === "leave") sum.leave += 1;
     if (k === "absent") sum.unpaid += 1;
@@ -173,7 +294,7 @@ export function summarise(kinds: CellKind[]): GridSummary {
   return sum;
 }
 
-/** Weekdays before today with no mark and no approved leave. They are not unpaid (no late-mark penalties), but the owner may want to look. */
+/** Working days before today with no mark and no approved leave. They are not unpaid (no late-mark penalties), but the owner may want to look. */
 export function unmarkedDays(row: GridRow): number {
   return row.cells.filter((c) => c.kind === "none" && !c.future && !c.today).length;
 }
@@ -188,22 +309,6 @@ export function leaveLength(from: Date, to: Date): number {
   return daysBetween(from, to) + 1;
 }
 
-/**
- * Days of leave taken so far this year: a day marked leave, or a day of
- * approved leave with no mark (a mark wins, as on the grid). Sundays don't count.
- */
-export function leaveTaken(marks: { date: Date; status: Mark }[], approved: Range[], today: Date): number {
-  const yearStart = new Date(Date.UTC(today.getUTCFullYear(), 0, 1));
-  const byDay = new Map(marks.map((m) => [isoDay(m.date), m.status]));
-  let taken = 0;
-  for (let d = yearStart; d <= today; d = addDays(d, 1)) {
-    if (isSunday(d)) continue;
-    const mark = byDay.get(isoDay(d));
-    if (mark === "leave" || (!mark && within(d, approved))) taken += 1;
-  }
-  return taken;
-}
-
 export type TheirJob = { title: string; deadline: Date; leads: boolean };
 
 /** Their jobs due while they're away, or in the few days just before. Soonest first. */
@@ -214,13 +319,24 @@ export function dueAround(jobs: TheirJob[], from: Date, to: Date): TheirJob[] {
 
 const andList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" });
 
+/** Their paid leave this year, as src/lib/leaveBalance.ts works it out. */
+export type LeaveSoFar = { taken: number; left: number; total: number };
+
+/** "4 days of leave taken this year, 8 of 12 left." */
+export function leaveSoFarWords({ taken, left, total }: LeaveSoFar): string {
+  const first = taken === 0 ? "No leave taken this year" : `${daysWord(taken)} of leave taken this year`;
+  if (total <= 0) return `${first}, and no paid leave to take.`;
+  const second = left < 0 ? `${halves(-left)} over the ${halves(total)}` : left === total ? `all ${daysWord(total)} left` : `${halves(left)} of ${halves(total)} left`;
+  return `${first}, ${second}.`;
+}
+
 /**
  * One line that helps the owner decide, derived from what the app already
- * knows: what of theirs is due around then, who else is off, and how much
- * leave they've had this year. Names only, never pronouns.
+ * knows: what of theirs is due around then, who else is off, and their paid
+ * leave this year. Names only, never pronouns.
  */
-export function leaveHelp(args: { name: string; jobs: TheirJob[]; othersOff: string[]; taken: number; today: Date }): string {
-  const { name, jobs, othersOff, taken, today } = args;
+export function leaveHelp(args: { name: string; jobs: TheirJob[]; othersOff: string[]; leave: LeaveSoFar; today: Date }): string {
+  const { name, jobs, othersOff, leave, today } = args;
   const parts: string[] = [];
 
   if (jobs.length === 0) parts.push(`Nothing of ${name}'s is due then.`);
@@ -234,6 +350,6 @@ export function leaveHelp(args: { name: string; jobs: TheirJob[]; othersOff: str
 
   if (othersOff.length > 0) parts.push(`${andList.format(othersOff)} ${othersOff.length === 1 ? "is" : "are"} off then too.`);
 
-  parts.push(taken === 0 ? "No days of leave so far this year." : `${plural(taken, "day")} of leave so far this year.`);
+  parts.push(leaveSoFarWords(leave));
   return parts.join(" ");
 }

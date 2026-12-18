@@ -180,3 +180,36 @@ The brief is `docs/MASTER-PROMPT-identity.md`; these are the calls made while la
 | Errors in settings forms | Ink and bold; "Stuck." in the UI face, not the display face | Never red. Bacasime stays at the edges of a page; a form's line isn't one. |
 | A tick on the chosen choice card | A 1.5px ink edge, with the padding giving the half pixel back | An inset shadow would be a shadow on something that isn't lifted. |
 | A sheet's backdrop | New token `--backdrop` (`rgba(20,20,20,.18)`) | The one colour the boards add; the sheet is the one modal. |
+
+## Identity, the screens (19 December 2026)
+
+Six screens were built in parallel against their boards; these are the calls made along the way. Every difference from a board follows a rule already in CLAUDE.md (PageHead's headline, the shared Field and Button, tokens only, no pronouns, names in sentence case) unless it is listed here.
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The door's top bar | The app's white bar with its line, not the board's bare page | The page hangs from the header's line, on every page. |
+| The door's titles | 104px ("Come on in.", "This login is closed."), 150px for "Stuck."; the sentence is the 32px display sentence | The board's 120px isn't a token; the sentence under a title is display. |
+| The giant wordmark | A token, `--display-door` (420px, 268px on a phone) | It was a size derived from another; law 1 wants a token. |
+| The welcome moment, when | Only for a session less than 2 minutes old | A bookmark to `/signin/welcome` shouldn't replay the door. |
+| The studio's name | The header, the door and every tab carry the name set on Agency | The wordmark was a stand-in; now it is the studio's. |
+| Paid leave on Me | Only for someone on the pay run; "Ask for leave" only for staff | Owners have no one to ask and usually no salary. |
+| The phone hint on Me | "The owners see it, to reach you on WhatsApp." | Nothing shows phones to staff, so the board's "the team sees it" wasn't true. |
+| People's order | You, the other owners, then staff, each in joining order | The page is about who's on the list and who isn't in yet; a new invite lands last, where the owner looks for it. |
+| Salary for someone not started yet | The one they start on (Neha ₹30,000) | "Not on pay run" would read as a mistake in the invite. |
+| A closed line with no jobs | Drops "· led N jobs" | "led 0 jobs" is noise. |
+| People's loading state and a missing person | The list sits in its own route group, `(list)`, and a person's layout checks the id | A missing person answered 200 behind the list's loading state; now it is a real 404. |
+| Where the person writes live | `src/lib/person.ts` takes the database as a parameter | The page's actions and the database tests share the same rules. |
+| A salary into a confirmed month | Refused in the write itself, not only by the form | Confirmed months never change, whoever calls it. |
+| `was` for salary and leave | The newest entry's time | They are logs, not rows with an `updatedAt`. |
+| Closing an invited person | The last working day defaults to today, or their first day if that is still to come | Otherwise their last day fell before they joined and closing was refused. |
+| AgencySettings | Holds the rules after every change, rewritten from the log in the same transaction | One place says what the settings are now; the log says what any month used. |
+| A change from December when January had its own | January gets a line too; the log shows one save | "From December" means from then on. |
+| A setting that starts later | "From January 2027. Until then, …", with "Apply it from December 2026 instead" | Otherwise a later change could never be brought forward. |
+| Conflicts on Agency | Per rule: a save is refused only if one of its own rules changed since | Renaming the studio mustn't make the pay form stale. |
+| The starting rules in the log | One line, "When the app started: …" | Seven lines of defaults would bury the real changes. |
+| Holidays | This year and next only; the page opens on next year in December; a holiday in a confirmed month shows "Pay settled" | Festival dates move each year; settled pay never changes. |
+| Days before joining and after a last day | Unpaid, counted the way the month's pay is divided, so the pay is the share of the month they were with the agency; the table says "Joined 14 Dec" | A joiner was otherwise paid the whole month. |
+| A mark on a day off or a holiday | Drawn as the day off and never counted | The working week and holidays decide, not a stray mark. |
+| A confirmed month's grid | Drawn from its stored rules | It must look the way it was paid. |
+| The seed's November pay run | Worked out by the same code Office uses | Stored lines and Office's own sums must agree. |
+| Proving money stays on the server | `src/app/staffMoney.e2e.test.ts` reads every page staff can reach and looks for every amount in the database, written any way the app writes money; a control first finds them on an owner's pages | A test that can't see money would pass for the wrong reason. |

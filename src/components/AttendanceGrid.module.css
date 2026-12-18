@@ -130,9 +130,14 @@
   color: var(--paper);
 }
 
-/* Stripes in the faint line colour: not the Parked pastel, which is only for stages. */
-.sunday {
+/* A day off or a holiday: stripes in the faint line colour (not the Parked pastel, which is only for stages). */
+.off {
   background: repeating-linear-gradient(135deg, var(--line-faint) 0 3px, var(--paper) 3px 6px);
+}
+
+/* Before they joined, or after their last day: nothing to show, so nothing is drawn. */
+.out {
+  background: transparent;
 }
 
 /* No mark yet: a dashed square, the same for a day to come and a day nobody marked. */

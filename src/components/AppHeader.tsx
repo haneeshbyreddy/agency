@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { loadAgencyName } from "@/lib/agency";
 import type { Viewer } from "@/lib/viewer";
-import { Avatar } from "./Avatar";
+import { AvatarMenu } from "./AvatarMenu";
 import { NavLinks } from "./NavLinks";
 import styles from "./AppHeader.module.css";
 
-export function AppHeader({ viewer }: { viewer: Viewer }) {
+export async function AppHeader({ viewer }: { viewer: Viewer }) {
+  // The studio's own name, as set on Agency ("agency." until then).
+  const agencyName = await loadAgencyName();
   const items = [
     { href: "/", label: "Home" },
     { href: "/clients", label: "Clients" },
@@ -17,7 +20,7 @@ export function AppHeader({ viewer }: { viewer: Viewer }) {
     <header className={styles.bar}>
       <div className={styles.header}>
         <Link href="/" className={styles.wordmark}>
-          agency.
+          {agencyName}.
         </Link>
         <NavLinks items={items} />
         <form action="/files" role="search" className={styles.search}>
@@ -26,7 +29,7 @@ export function AppHeader({ viewer }: { viewer: Viewer }) {
           </label>
           <input id="global-search" type="search" name="q" placeholder="Find a file, job or client" className={styles.searchInput} />
         </form>
-        <Avatar initials={viewer.initials} you size="lg" label={`${viewer.name}, signed in`} />
+        <AvatarMenu viewer={viewer} />
       </div>
     </header>
   );

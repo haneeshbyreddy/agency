@@ -1,0 +1,24 @@
+/* Every label sits in the same cell, so the button is as wide as the longest and never jumps. */
+.labels {
+  display: grid;
+}
+
+.labels > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+/* New words fade in (quick); the first ones are simply there. */
+.arrived {
+  animation: wordsIn var(--dur-quick) var(--ease-settle);
+}
+
+.held {
+  visibility: hidden;
+}
+
+@keyframes wordsIn {
+  from {
+    opacity: 0;
+  }
+}

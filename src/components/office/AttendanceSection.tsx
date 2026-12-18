@@ -4,14 +4,14 @@ import type { OfficeData } from "@/lib/office";
 import { AttendanceEditor } from "./AttendanceEditor";
 import styles from "./office.module.css";
 
-/** How to read the grid: each swatch is a small copy of the day it explains. */
-function GridLegend() {
+/** How to read the grid: each swatch is a small copy of the day it explains. A striped day is named for the month's working week. */
+function GridLegend({ offLabel }: { offLabel: string }) {
   const keys: [string, string, string?][] = [
     ["in", "In"],
     ["leave", "Paid leave", "L"],
     ["half", "Half day"],
     ["absent", "Absent, unpaid", "A"],
-    ["sunday", "Sunday"],
+    ["off", offLabel],
     ["none", "No mark yet"],
   ];
   return (
@@ -50,8 +50,9 @@ function MonthNav({ month }: { month: OfficeData["month"] }) {
 }
 
 /**
- * Who came in this month: one row per person on the team, one square per day.
- * Approved leave fills the days ahead too, so it is also the leave calendar.
+ * Who came in this month: one row per person with the agency in it, one
+ * square per day. Approved leave fills the days ahead too, so it is also the
+ * leave calendar. Days off and holidays come from the month's own rules.
  */
 export function AttendanceSection({ month, grid }: { month: OfficeData["month"]; grid: OfficeData["grid"] }) {
   return (
@@ -63,7 +64,7 @@ export function AttendanceSection({ month, grid }: { month: OfficeData["month"];
           </h2>
           <MonthNav month={month} />
         </div>
-        <GridLegend />
+        <GridLegend offLabel={grid.offLabel} />
       </div>
       <div className={`${panelClass} ${styles.gridPanel}`}>
         <AttendanceEditor caption={`Who came in, ${month.label}`} days={grid.days} rows={grid.rows} locked={grid.locked} />
@@ -72,6 +73,7 @@ export function AttendanceSection({ month, grid }: { month: OfficeData["month"];
         {grid.locked
           ? `${month.name} pay is confirmed, so ${month.name}'s attendance is locked.`
           : `Filled by each person's Mark in. Click a day to correct it. Confirming ${month.name} pay locks the month.`}
+        {grid.anyOut && " Empty days are before someone joined or after their last day."}
       </p>
     </section>
   );

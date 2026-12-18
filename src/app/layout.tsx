@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { loadAgencyName } from "@/lib/agency";
 import { Bacasime_Antique, Public_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { SeenScript } from "@/components/Seen";
@@ -46,9 +47,11 @@ const rupee = localFont({
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
-export const metadata: Metadata = {
-  title: { default: "agency.", template: "%s · agency." },
-};
+// Tabs carry the studio's own name, as set on Agency.
+export async function generateMetadata(): Promise<Metadata> {
+  const name = `${await loadAgencyName()}.`;
+  return { title: { default: name, template: `%s · ${name}` } };
+}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

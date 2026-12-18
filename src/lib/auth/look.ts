@@ -10,6 +10,8 @@ export type Viewer = {
   name: string;
   fullName: string;
   initials: string;
+  /** Their job title: "Designer". */
+  title: string;
   role: "owner" | "staff";
   /** Their Google photo when they chose it, else null (initials). */
   image: string | null;
@@ -30,7 +32,7 @@ export async function lookUpToken(token: string | null, now = new Date()): Promi
     select: {
       expires: true,
       person: {
-        select: { id: true, name: true, fullName: true, initials: true, role: true, status: true, avatarMode: true, googleImage: true },
+        select: { id: true, name: true, fullName: true, initials: true, title: true, role: true, status: true, avatarMode: true, googleImage: true },
       },
     },
   });
@@ -44,6 +46,7 @@ export async function lookUpToken(token: string | null, now = new Date()): Promi
       name: p.name,
       fullName: p.fullName || p.name,
       initials: p.initials,
+      title: p.title,
       role: p.role,
       image: p.avatarMode === "google" ? p.googleImage : null,
     },

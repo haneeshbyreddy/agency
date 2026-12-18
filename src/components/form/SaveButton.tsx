@@ -17,7 +17,7 @@ type Props = {
   /** Buttons that sit beside it: Cancel. Hidden while "Saved" shows. */
   beside?: ReactNode;
   variant?: "primary" | "secondary";
-  size?: "small" | "md";
+  size?: "small" | "md" | "large";
 };
 
 /**

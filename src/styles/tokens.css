@@ -50,7 +50,8 @@
   --font-display: var(--font-display-digits), var(--font-display-rupee), var(--font-bacasime), Georgia, serif;
   --font-ui: var(--font-public-sans), system-ui, sans-serif;
 
-  /* Display (Bacasime). The scale jumps, it doesn't step: 150 → 52 → 42 → 32 → 26. */
+  /* Display (Bacasime). The scale jumps, it doesn't step: (420) → 150 → 104 → 64 → 52 → 42 → 32 → 26. */
+  --display-door: 420px; /* + the giant "agency" along the bottom of the sign-in door, cut off by the page's edge */
   --display-word: 150px; /* one-word titles on pages the nav doesn't name: "Lost.", "Stuck.", "Hello." */
   --display-name: 104px; /* long names on their own page */
   --display-headline: 64px; /* the headline of a page the nav names (Home, Clients, Files, Office): "You haven't marked in yet." */
@@ -113,6 +114,7 @@
  */
 @media (max-width: 640px) {
   :root {
+    --display-door: 268px;
     --display-word: 96px;
     --display-name: 64px;
     --display-headline: 40px;

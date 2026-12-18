@@ -3,3 +3,12 @@
   white-space: nowrap;
 }
 
+
+/* "Joined 14 Dec": quiet, under the name. */
+.note {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+}

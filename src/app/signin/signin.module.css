@@ -1,59 +1,78 @@
-.main {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 64px var(--page-gutter) 72px;
-}
+/* The door's words: the one thing to do, and the quiet lines around it. */
 
-.note {
-  margin: 24px 0 0;
-  font-size: var(--text-body);
-  color: var(--text-soft);
-}
-
-.people {
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 12px;
-}
-
-.person {
-  width: 100%;
+.actions {
+  margin-top: 30px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 14px 18px;
+}
+
+/* Two buttons side by side sit a little closer. */
+.actions:has(> form + button) {
   gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+}
+
+/* The G in a white disc, on the black Continue with Google. */
+.g {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
   background: var(--paper);
   color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    transform var(--dur-quick) var(--ease-settle),
-    box-shadow var(--dur-quick) var(--ease-settle);
-}
-
-.person:hover,
-.person:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lifted);
-}
-
-.names {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.name {
   font-size: var(--text-name);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
 }
 
-.role {
+.hint {
   font-size: var(--text-small);
+  line-height: 1.45;
   color: var(--text-soft);
+}
+
+.under {
+  margin: 14px 0 0;
+}
+
+.dev {
+  margin: 28px 0 0;
+}
+
+/* Quiet: an underlined small link, like Rename on a job. */
+.devLink {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--text-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition:
+    color var(--dur-instant) var(--ease-settle),
+    text-decoration-color var(--dur-instant) var(--ease-settle);
+}
+
+.devLink:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.devLink:active {
+  color: var(--text-soft);
+}
+
+/* The welcome moment: Open Home rises once the name is written, in case Home is slow to open itself. */
+.later {
+  margin-top: 30px;
+  animation: rise var(--dur-base) var(--ease-settle) calc(var(--dur-slow) * 2) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }

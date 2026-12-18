@@ -1,0 +1,377 @@
+/* One person's page (Settings board: one person). Calm forms on white panels; the name and the two big figures are the only display type. */
+
+/* An underlined text link, like LinkButton: "← People", "See their attendance". */
+.link {
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition:
+    text-decoration-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle);
+}
+
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+
+.link:active {
+  color: var(--text-soft);
+}
+
+.back {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+/* ── The top ─────────────────────────────────────────── */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-top: 18px;
+}
+
+.heroTitle {
+  flex: 1 1 560px;
+}
+
+/* Someone active has nothing to say under their name: the line beside it says what they're on. */
+.noSentence {
+  display: none;
+}
+
+.side {
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* ── Panels ──────────────────────────────────────────── */
+
+.grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* A sticker half off a panel's corner. */
+.corner {
+  position: absolute;
+}
+
+.label {
+  margin: 20px 0 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.hint {
+  display: block;
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* Something to know before saving. Ink, not pink: it doesn't need you, it tells you. */
+.note {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+}
+
+/* Errors and rules are ink and bold, never red. */
+.problem,
+.rule {
+  display: block;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  line-height: 1.45;
+}
+
+.soft {
+  color: var(--text-soft);
+}
+
+/* ── Profile ─────────────────────────────────────────── */
+
+.fields {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.formEnd {
+  margin-top: 20px;
+}
+
+/* ── What they can see ───────────────────────────────── */
+
+.roleForm {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Pay and paid leave ──────────────────────────────── */
+
+.figureRow {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 12px;
+}
+
+.figure {
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1;
+}
+
+.caption {
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+/* "Not on the pay run": a plain statement where the figure would be. */
+.none {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.figureRow + .hint {
+  margin-top: 8px;
+}
+
+.bar {
+  margin-top: 12px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line-faint);
+}
+
+/* The bar catches up after the number has moved. */
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition: width var(--dur-slow) var(--ease-settle) var(--dur-base);
+}
+
+.leaveHint {
+  margin-top: 12px;
+}
+
+.links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-height: 28px;
+}
+
+.saved {
+  transform: rotate(-2deg);
+  animation: fadeIn var(--dur-quick) var(--ease-settle);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A form opened in place: an ink edge says "you're changing this now". */
+.box {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+}
+
+.boxTitle {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.boxFields {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.boxHint {
+  margin-top: 10px;
+}
+
+.boxEnd {
+  margin-top: 12px;
+}
+
+.adjustRow {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+
+/* The pills sit level with the field beside them, under its label's line. */
+.adjustRow > [role="radiogroup"] {
+  margin-top: 25px;
+}
+
+.daysField {
+  flex: 1 1 160px;
+  max-width: 220px;
+}
+
+.history {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.history li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line-faint);
+}
+
+/* ── Closing a login ─────────────────────────────────── */
+
+/* Dashed, like the Parked drawer: quiet, and set apart from the forms people use every week. */
+.login {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  border-style: dashed;
+  border-color: var(--parked-dash);
+}
+
+.loginText {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+.loginBody {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.sheetTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-section);
+}
+
+.sheetText {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.handovers {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.handover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.jobTitle {
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+}
+
+.lastDay {
+  margin-top: 16px;
+}
+
+.sheetActions {
+  margin-top: 20px;
+}
+
+.sheetProblem {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .back {
+    margin-top: 20px;
+  }
+
+  /* A long tag tilts down over a 64px name: give it a few more pixels so the letters stay whole. */
+  .hero .heroTitle {
+    --title-top: 32px;
+  }
+
+  .grid {
+    margin-top: 32px;
+  }
+
+  .fields,
+  .boxFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .handover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .daysField {
+    max-width: none;
+  }
+}

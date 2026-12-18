@@ -6,8 +6,11 @@ import { RiseOnce, riseClass, riseStyle } from "./RiseOnce";
 import type { RiseList } from "./Seen";
 import styles from "./AttendanceGrid.module.css";
 
-/** What each day shows inside its square. "In" and a Sunday are read from the fill alone. */
-const GLYPH: Record<CellKind, string> = { in: "", half: "½", leave: "L", absent: "A", sunday: "", none: "" };
+/** What each day shows inside its square. "In" and a day off are read from the fill alone. */
+const GLYPH: Record<CellKind, string> = { in: "", half: "½", leave: "L", absent: "A", off: "", holiday: "", out: "", none: "" };
+
+/** A holiday is striped like a day off: both are off for everyone, and neither counts. */
+const LOOK: Record<CellKind, string> = { in: "in", half: "half", leave: "leave", absent: "absent", off: "off", holiday: "off", out: "out", none: "none" };
 
 export const cellKey = (row: GridRow, cell: GridCell) => `${row.personId}:${cell.date}`;
 
@@ -26,9 +29,11 @@ type AttendanceGridProps = {
 
 /**
  * One row per person, one square per day: in, paid leave, half day, absent
- * (unpaid), Sunday, or no mark yet. Approved leave fills days ahead too, so
- * this is also the leave calendar. Today's column wears a ring. On a phone the
- * grid scrolls sideways inside its panel, never the page.
+ * (unpaid), a day off or holiday (striped, named in its label), or no mark
+ * yet. Days before someone joined or after their last day are left empty.
+ * Approved leave fills days ahead too, so this is also the leave calendar.
+ * Today's column wears a ring. On a phone the grid scrolls sideways inside
+ * its panel, never the page.
  */
 export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: AttendanceGridProps) {
   const body = rows.map((row, i) => (
@@ -38,7 +43,7 @@ export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: At
       </th>
       {row.cells.map((cell) => {
         const key = cellKey(row, cell);
-        const cls = [styles.cell, styles[cell.kind], cell.today && styles.today, picked === key && styles.picked]
+        const cls = [styles.cell, styles[LOOK[cell.kind]], cell.today && styles.today, picked === key && styles.picked]
           .filter(Boolean)
           .join(" ");
         return (
@@ -80,7 +85,12 @@ export function AttendanceGrid({ caption, days, rows, onPick, picked, rise }: At
         <tr>
           <td className={styles.name} />
           {days.map((d) => (
-            <th key={d.date} scope="col" className={[styles.dayHead, d.today && styles.todayHead].filter(Boolean).join(" ")}>
+            <th
+              key={d.date}
+              scope="col"
+              title={d.title ?? undefined}
+              className={[styles.dayHead, d.today && styles.todayHead].filter(Boolean).join(" ")}
+            >
               {d.today && (
                 <span className={styles.todayTag}>
                   <Bubble>Today</Bubble>

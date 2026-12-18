@@ -1,0 +1,417 @@
+/* People (/settings/people) and Invite (/settings/people/new). Settings stay calm: plain rows, one Highlight in the headline. */
+
+/* ── The headline, and Invite someone on its right ─────────── */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+.heroAction {
+  padding-bottom: 4px;
+}
+
+.tabs {
+  margin-top: 28px;
+}
+
+/* ── The table ────────────────────────────────────────────── */
+
+.table {
+  margin-top: 24px;
+}
+
+/* The person: their avatar and name open their page, like a name in any table. */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.who:hover {
+  color: var(--ink);
+}
+
+.whoText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-instant) var(--ease-settle);
+}
+
+.who:hover .name {
+  text-decoration-color: var(--control-line);
+}
+
+.who:active .name {
+  color: var(--text-soft);
+}
+
+.under {
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* Owner or Staff: a flat pill in ink, never a stage pastel. */
+.role {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-tag-small);
+  background: var(--paper);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.owner {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.status {
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+/* Under the table: what the columns mean, and that every row opens. */
+.footnote {
+  margin: 12px 4px 0;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.empty {
+  margin-top: 20px;
+}
+
+/* ── Closed logins: a dashed drawer, folded by default, like Parked on Home ── */
+
+.drawer {
+  margin-top: 20px;
+  background: var(--paper);
+  border: 1.5px dashed var(--parked-dash);
+  border-radius: var(--radius-panel);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: var(--radius-panel);
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-instant) var(--ease-settle);
+}
+
+.drawer[open] .summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.summary:hover {
+  background: var(--line-faint);
+}
+
+.summary:active {
+  background: var(--line);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summaryHint {
+  font-weight: var(--weight-regular);
+  color: var(--text-soft);
+}
+
+/* Opens like the Parked drawer: the height grows, then the lines fade in. */
+.drawer::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--dur-base) var(--ease-move),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.drawer[open]::details-content {
+  block-size: auto;
+  transition:
+    block-size var(--dur-base) var(--ease-settle),
+    content-visibility var(--dur-base) allow-discrete;
+}
+
+.closedList {
+  margin: 0;
+  padding: 0 20px 14px;
+  list-style: none;
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-move);
+}
+
+.drawer[open] .closedList {
+  opacity: 1;
+  transition: opacity var(--dur-quick) var(--ease-settle) var(--dur-base);
+}
+
+.closedLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-top: 14px;
+  font-size: var(--text-body);
+}
+
+.closedLine + .closedLine {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-faint);
+}
+
+.closedWho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.closedName {
+  font-weight: var(--weight-bold);
+}
+
+.soft {
+  color: var(--text-soft);
+}
+
+.closedAction {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Errors are ink and bold, never red. */
+.problem {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Loading: still rows, no shimmer ──────────────────────── */
+
+.loading {
+  padding-top: 40px;
+  animation: appear var(--dur-quick) var(--ease-settle);
+}
+
+.loadTag {
+  width: 150px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.loadHeadline {
+  margin-top: 10px;
+  width: min(640px, 85%);
+  height: calc(var(--display-headline) * var(--leading-sentence));
+  border-radius: var(--radius-panel);
+  background: var(--line);
+}
+
+.loadTabs {
+  margin-top: 28px;
+  width: 230px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.loadPanel {
+  margin-top: 24px;
+  padding: 8px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+}
+
+.loadRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.loadRow + .loadRow {
+  border-top: 1px solid var(--line-faint);
+}
+
+.loadAvatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--line-faint);
+}
+
+.loadBar {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--line-faint);
+}
+
+.loadBarEnd {
+  margin-left: auto;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Invite ───────────────────────────────────────────────── */
+
+.inviteHead {
+  padding-top: 24px;
+}
+
+.inviteGrid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.fields {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.hint {
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+/* A refused field takes an ink edge; the words under it say what to do. (Scoped, so it wins over the shared input's own edge.) */
+.fields .invalid {
+  border-color: var(--ink);
+}
+
+/* Staff or Owner, side by side on a laptop. */
+.roles {
+  margin-top: 18px;
+}
+
+.roles > [role="radiogroup"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.submit {
+  margin-top: 20px;
+}
+
+/* ── After adding: the note to share ──────────────────────── */
+
+.added {
+  animation: arrive var(--dur-base) var(--ease-settle) backwards;
+}
+
+.addedTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-section);
+}
+
+.addedTitle:focus {
+  outline: none;
+}
+
+.addedText {
+  margin: 10px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+/* The note itself: a well in the page's tone, so it reads as the thing to copy. */
+.note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--page);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.addedActions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roles > [role="radiogroup"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .closedAction {
+    margin-left: 0;
+  }
+}

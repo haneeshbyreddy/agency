@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:vercel": "node scripts/vercel-build.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --conditions=react-server --import tsx --test 'src/**/*.test.ts'",
@@ -12,6 +13,7 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
     "setup:owners": "tsx scripts/setup-owners.ts",
+    "check:restore": "tsx scripts/restore-check.ts",
     "postinstall": "prisma generate",
     "shots": "node scripts/screenshot.mjs"
   },

@@ -349,7 +349,7 @@
   color: var(--paper);
 }
 
-.sw_sunday {
+.sw_off {
   background: repeating-linear-gradient(135deg, var(--line-faint) 0 3px, var(--paper) 3px 6px);
 }
 

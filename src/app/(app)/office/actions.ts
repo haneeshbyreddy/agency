@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
-import { isSunday, monthName, monthStart, parseMonthKey, type Mark } from "@/lib/attendance";
+import { monthName, monthStart, parseMonthKey, type Mark } from "@/lib/attendance";
 import { agencyToday, parseIsoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
-import { draftPayLines } from "@/lib/office";
-import { requireOwner, requireUser } from "@/lib/viewer";
+import { dayProblem, draftPay } from "@/lib/office";
+import { requireOwner } from "@/lib/viewer";
 import type { ActionResult } from "../jobs/[id]/actions";
 
 // Office is the owner's alone. Every action here checks that on the server,
@@ -25,7 +25,7 @@ const locked = (month: Date) => `${monthName(month)} pay is confirmed, so ${mont
 
 /** Approve or decline a leave request. Status only: approved leave fills the grid without copying marks. */
 export async function answerLeave(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await requireOwner();
+  await requireOwner();
   const id = field(form, "id");
   const answer = field(form, "answer");
   if (answer !== "approved" && answer !== "declined") return fail("Approve it or decline it.");
@@ -42,9 +42,14 @@ export async function answerLeave(_: ActionResult, form: FormData): Promise<Acti
 
 const MARKS: Mark[] = ["in", "half", "leave", "absent"];
 
-/** Correct one day on the grid: In, Half day, Paid leave, Absent (unpaid), or clear it. */
+/**
+ * Correct one day on the grid: In, Half day, Paid leave, Absent (unpaid), or
+ * clear it. Only a working day while they were with the agency: days off,
+ * holidays and the days before they joined or after their last day never take
+ * a mark, so they can never count as absent.
+ */
 export async function setAttendance(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await requireOwner();
+  await requireOwner();
   const personId = field(form, "personId");
   const date = parseIsoDay(field(form, "date"));
   const raw = field(form, "status");
@@ -53,18 +58,14 @@ export async function setAttendance(_: ActionResult, form: FormData): Promise<Ac
   if (!date) return fail("That isn't a day on the grid.");
   if (!status) return fail("Pick what the day was.");
   if (date > agencyToday()) return fail("That day hasn't happened yet.");
-  if (isSunday(date)) return fail("Sundays are off.");
 
   const month = monthStart(date);
-  const [person, run] = await Promise.all([
-    db.person.findFirst({ where: { id: personId, status: { not: "closed" } }, select: { id: true } }),
-    db.payRun.findUnique({ where: { month }, select: { confirmedAt: true } }),
-  ]);
-  if (!person) return fail("That person isn't on the team any more.");
+  const [problem, run] = await Promise.all([dayProblem(personId, date), db.payRun.findUnique({ where: { month }, select: { confirmedAt: true } })]);
   if (run?.confirmedAt) {
     changed();
     return fail(locked(month));
   }
+  if (problem) return fail(problem);
 
   const key = { personId_date: { personId, date } };
   const existing = await db.attendance.findUnique({ where: key, select: { status: true } });
@@ -85,11 +86,12 @@ export async function setAttendance(_: ActionResult, form: FormData): Promise<Ac
 
 /**
  * The pay run's next step. Confirm works the lines out on the server from
- * attendance as it is now and stores them, which locks the month. Mark paid is
- * one step for the whole run.
+ * attendance and the month's salaries and rules as they are now, and stores
+ * them with a copy of those rules, which locks the month: later changes to
+ * pay, rules or holidays never move it. Mark paid is one step for the whole run.
  */
 export async function advancePayRun(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await requireOwner();
+  await requireOwner();
   const month = parseMonthKey(field(form, "month"));
   const step = field(form, "step");
   if (!month) return fail("That month isn't one Office knows.");
@@ -101,8 +103,8 @@ export async function advancePayRun(_: ActionResult, form: FormData): Promise<Ac
   }
 
   if (step === "confirm") {
-    const lines = await draftPayLines(month);
-    if (lines.length === 0) return fail("Nobody on the team has a salary set, so there's nothing to confirm.");
+    const { lines, rules } = await draftPay(month);
+    if (lines.length === 0) return fail(`Nobody with the agency in ${name} has a salary set, so there's nothing to confirm.`);
     try {
       const outcome = await db.$transaction(async (tx) => {
         const run = await tx.payRun.findUnique({ where: { month }, select: { id: true, confirmedAt: true } });
@@ -110,9 +112,9 @@ export async function advancePayRun(_: ActionResult, form: FormData): Promise<Ac
         const data = lines.map((l) => ({ personId: l.personId, salary: l.salary, unpaidDays: l.unpaidDays, lop: l.lop, toPay: l.toPay }));
         if (run) {
           await tx.payLine.deleteMany({ where: { payRunId: run.id } });
-          await tx.payRun.update({ where: { id: run.id }, data: { confirmedAt: new Date(), lines: { create: data } } });
+          await tx.payRun.update({ where: { id: run.id }, data: { confirmedAt: new Date(), rules, lines: { create: data } } });
         } else {
-          await tx.payRun.create({ data: { month, confirmedAt: new Date(), lines: { create: data } } });
+          await tx.payRun.create({ data: { month, confirmedAt: new Date(), rules, lines: { create: data } } });
         }
         return "done";
       });

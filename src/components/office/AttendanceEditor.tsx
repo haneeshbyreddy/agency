@@ -39,7 +39,7 @@ function DayMenu({ pick, onDone }: { pick: Pick; onDone: () => void }) {
   const { onSubmit, pending, error } = useJobForm(setAttendance, onDone);
   const { row, cell } = pick;
   // A day filled from approved leave has no mark of its own yet.
-  const marked = cell.kind !== "none" && cell.kind !== "sunday" && !cell.fromRequest;
+  const marked = (cell.kind === "in" || cell.kind === "half" || cell.kind === "leave" || cell.kind === "absent") && !cell.fromRequest;
 
   return (
     <form onSubmit={onSubmit} aria-busy={pending}>

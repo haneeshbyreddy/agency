@@ -4,30 +4,42 @@ import {
   daysInMonth,
   dueAround,
   gridRow,
+  lastDayOf,
   leaveHelp,
   leaveLength,
-  leaveTaken,
   monthDays,
+  monthEnd,
   monthKey,
   monthLabel,
   monthName,
   monthStart,
+  offWords,
   parseMonthKey,
+  stintNote,
   unmarkedDays,
+  withAgencyIn,
   type GridDay,
   type GridRow,
   type Mark,
+  type MonthCalendar,
+  type Stint,
   type TheirJob,
 } from "./attendance";
 import { loadClientMoney } from "./clientMoney";
-import { addDays, agencyDateOf, agencyToday, formatDayMonth, formatDayRange, plural } from "./dates";
+import { addDays, agencyDateOf, agencyToday, formatDayMonth, formatDayRange, isoDay, plural } from "./dates";
 import { db } from "./db";
-import { payLine, payStep, payTotals, unpaidDays, type PayLineView, type PayStep, type PayTotals } from "./payrun";
-import { loadSalaries } from "./rules";
+import { halfDayCost, rulesFor, type PayRunRules } from "./history";
+import { draftLines, monthLines, monthRules, payRulesFor, payStep, payTotals, type PayLineView, type PayStep, type PayTotals } from "./payrun";
+import { loadDataStart, loadLeaveBalances, loadRulesLog, loadSalaries } from "./rules";
 import type { Viewer } from "./viewer";
 
 // Office: the owner's own page. Everything here is owner-only: for anyone else
 // the loader reads nothing and returns null, and the page shows "Lost.".
+//
+// Pay reads its history: a month's salary is the latest SalaryChange on or
+// before it, its rules the latest SettingChange for each, its holidays from
+// Holiday. A confirmed month reads nothing but its own PayLines and the rules
+// it was confirmed with. One query per kind of data, never one per person.
 
 /** The one thing that needs the owner most, for the sentence under the title. */
 export type Needs =
@@ -76,12 +88,26 @@ export type PayView = {
   /** From the stored PayLines once confirmed; worked out from attendance before that. */
   lines: PayLineView[];
   totals: PayTotals;
+  /** The rules the figures use: the month's own, or the ones it was confirmed with. Null for a run confirmed before runs kept them. */
+  rules: PayRunRules | null;
+  /** Someone on the run joined or left during the month. */
+  partMonth: boolean;
   confirmedOn: string | null;
   paidOn: string | null;
-  /** Past weekdays with no mark, for the people on the run. They count as paid. */
+  /** Past working days with no mark, for the people on the run. They count as paid. */
   unmarked: number;
   /** "1 Jan": the first day the month can be confirmed, once it is over. */
   opensOn: string;
+};
+
+export type OfficeGrid = {
+  days: GridDay[];
+  rows: GridRow[];
+  locked: boolean;
+  /** The legend's words for a striped day: "Sunday or holiday". */
+  offLabel: string;
+  /** Someone on the grid wasn't with the agency for part of the month, so some days are empty. */
+  anyOut: boolean;
 };
 
 export type OfficeData = {
@@ -90,13 +116,20 @@ export type OfficeData = {
   requests: LeaveAsk[];
   comingUp: LeaveAhead[];
   money: { due: number; overdue: number; rows: MoneyRow[] };
-  grid: { days: GridDay[]; rows: GridRow[]; locked: boolean };
+  grid: OfficeGrid;
   pay: PayView;
 };
 
 const yearOf = (d: Date) => d.getUTCFullYear();
 /** "12 Dec", or "12 Dec 2025" when it isn't this year. */
 const dayMonthYear = (date: Date, today: Date) => `${formatDayMonth(date)}${yearOf(date) === yearOf(today) ? "" : ` ${yearOf(date)}`}`;
+
+/** What every pay and grid question needs to know about a person: who, and when they were with the agency. */
+const PERSON_FACTS = { id: true, name: true, initials: true, role: true, status: true, joinedOn: true, lastWorkingDay: true, closedAt: true } as const;
+
+type PersonFacts = { id: string; name: string; status: string; joinedOn: Date; lastWorkingDay: Date | null; closedAt: Date | null };
+
+const stintOf = (p: PersonFacts): Stint => ({ joinedOn: p.joinedOn, lastDay: lastDayOf(p) });
 
 /**
  * Which months Office can show: from the first month anything was recorded
@@ -106,14 +139,8 @@ async function pickMonth(text: string | undefined, today: Date) {
   const current = monthStart(today);
   const month = text === undefined ? current : parseMonthKey(text);
   if (!month || month > current) return null;
-  const [firstMark, firstRun] = await Promise.all([
-    db.attendance.findFirst({ orderBy: { date: "asc" }, select: { date: true } }),
-    db.payRun.findFirst({ orderBy: { month: "asc" }, select: { month: true } }),
-  ]);
-  const earliest = [firstMark?.date, firstRun?.month, current]
-    .filter((d): d is Date => !!d)
-    .map(monthStart)
-    .reduce((a, b) => (a < b ? a : b));
+  const start = await loadDataStart();
+  const earliest = start && start < current ? start : current;
   if (month < earliest) return null;
   const prev = addMonths(month, -1);
   const next = addMonths(month, 1);
@@ -126,7 +153,13 @@ async function pickMonth(text: string | undefined, today: Date) {
     prev: prev >= earliest ? { key: monthKey(prev), name: monthName(prev) } : null,
     next: next <= current ? { key: monthKey(next), name: monthName(next) } : null,
   };
-  return { month, next, info };
+  return { month, info };
+}
+
+/** A month's holidays with their names, "YYYY-MM-DD" → "Christmas". */
+async function loadHolidayNames(month: Date): Promise<Map<string, string>> {
+  const rows = await db.holiday.findMany({ where: { date: { gte: month, lte: monthEnd(month) } }, select: { date: true, name: true } });
+  return new Map(rows.map((h) => [isoDay(h.date), h.name]));
 }
 
 export async function loadOffice(viewer: Viewer, monthText?: string): Promise<OfficeData | null> {
@@ -134,21 +167,17 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
   const today = agencyToday();
   const picked = await pickMonth(monthText, today);
   if (!picked) return null;
-  const { month, next: monthAfter, info } = picked;
+  const { month, info } = picked;
+  const lastDay = monthEnd(month);
   const yearStart = new Date(Date.UTC(yearOf(today), 0, 1));
-  const lastDay = addDays(monthAfter, -1);
 
-  const [people, marks, approved, pending, run, clientMoney, clients] = await Promise.all([
-    db.person.findMany({
-      where: { status: { not: "closed" } },
-      orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, initials: true, role: true },
-    }),
+  const [everyone, marks, approved, pending, run, clientMoney, clients, log, holidayNames] = await Promise.all([
+    db.person.findMany({ orderBy: { createdAt: "asc" }, select: PERSON_FACTS }),
     db.attendance.findMany({
-      where: { date: { gte: month, lt: monthAfter } },
+      where: { date: { gte: month, lte: lastDay } },
       select: { personId: true, date: true, status: true },
     }),
-    // Approved leave touching this month, this year, or still to come.
+    // Approved leave touching this month, or from the start of this year: the grid, who else is off, and what's coming up.
     db.leaveRequest.findMany({
       where: { status: "approved", to: { gte: month < yearStart ? month : yearStart } },
       orderBy: { from: "asc" },
@@ -164,23 +193,36 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       select: {
         confirmedAt: true,
         paidAt: true,
+        rules: true,
         lines: {
           orderBy: { person: { createdAt: "asc" } },
-          select: { personId: true, salary: true, unpaidDays: true, lop: true, toPay: true, person: { select: { name: true } } },
+          select: {
+            personId: true,
+            salary: true,
+            unpaidDays: true,
+            lop: true,
+            toPay: true,
+            person: { select: { name: true, status: true, joinedOn: true, lastWorkingDay: true, closedAt: true } },
+          },
         },
       },
     }),
     loadClientMoney(viewer),
     db.client.findMany({ select: { id: true, name: true } }),
+    loadRulesLog(),
+    loadHolidayNames(month),
   ]);
 
-  const approvedOf = (personId: string) => approved.filter((l) => l.personId === personId);
-
-  // ── Leave requests, and what helps answer them ──
+  const confirmed = !!run?.confirmedAt;
+  // Everyone with the agency on any day of the month: joined by its last day, and not gone before its first.
+  const withUs = everyone.filter((p) => withAgencyIn(month, stintOf(p)));
   const askers = [...new Set(pending.map((p) => p.personId))];
-  const [theirJobs, theirMarks] = askers.length
-    ? await Promise.all([
-        db.job.findMany({
+
+  const [salaries, theirJobs, balances] = await Promise.all([
+    // A confirmed month reads its stored lines, never today's salaries.
+    confirmed ? Promise.resolve(new Map<string, number>()) : loadSalaries(withUs.map((p) => p.id), month),
+    askers.length
+      ? db.job.findMany({
           where: {
             stage: { not: "done" },
             parkedAt: null,
@@ -188,14 +230,14 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
             OR: [{ leadId: { in: askers } }, { helpers: { some: { personId: { in: askers } } } }],
           },
           select: { title: true, deadline: true, leadId: true, helpers: { select: { personId: true } } },
-        }),
-        db.attendance.findMany({
-          where: { personId: { in: askers }, date: { gte: yearStart, lte: today } },
-          select: { personId: true, date: true, status: true },
-        }),
-      ])
-    : [[], []];
+        })
+      : Promise.resolve([]),
+    loadLeaveBalances(askers, yearOf(today), today),
+  ]);
 
+  const approvedOf = (personId: string) => approved.filter((l) => l.personId === personId);
+
+  // ── Leave requests, and what helps answer them ──
   const requests: LeaveAsk[] = pending.map((r) => {
     const name = r.person.name;
     const jobs: TheirJob[] = theirJobs
@@ -204,11 +246,7 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
     const othersOff = [
       ...new Set(approved.filter((l) => l.personId !== r.personId && l.person.status !== "closed" && l.from <= r.to && r.from <= l.to).map((l) => l.person.name)),
     ];
-    const taken = leaveTaken(
-      theirMarks.filter((m) => m.personId === r.personId),
-      approvedOf(r.personId),
-      today,
-    );
+    const balance = balances.get(r.personId);
     const days = leaveLength(r.from, r.to);
     return {
       id: r.id,
@@ -216,7 +254,13 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       initials: r.person.initials,
       asks: `${name} asks for ${formatDayRange(r.from, r.to)}`,
       detail: [plural(days, "day"), r.reason].filter(Boolean).join(" · "),
-      help: leaveHelp({ name, jobs: dueAround(jobs, r.from, r.to), othersOff, taken, today }),
+      help: leaveHelp({
+        name,
+        jobs: dueAround(jobs, r.from, r.to),
+        othersOff,
+        leave: { taken: balance?.taken ?? 0, left: balance?.left ?? 0, total: balance?.total ?? 0 },
+        today,
+      }),
     };
   });
 
@@ -251,30 +295,49 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
   const due = rows.reduce((n, r) => n + r.due, 0);
   const overdue = rows.reduce((n, r) => n + r.overdue, 0);
 
-  // ── Who came in: staff, in the order they joined ──
-  const locked = !!run?.confirmedAt;
-  const marksOf = (personId: string) =>
-    marks.filter((m) => m.personId === personId).map((m) => ({ date: m.date, status: m.status as Mark }));
-  const gridRows = people
-    .filter((p) => p.role === "staff")
-    .map((p) => gridRow(p, month, marksOf(p.id), approvedOf(p.id), today, locked));
+  // ── The month's rules: as confirmed, or from their history ──
+  const fresh = () => payRulesFor(month, rulesFor(log, month), new Set(holidayNames.keys()));
+  const stored = monthRules(run, fresh);
+  // A run confirmed before runs kept their rules still draws its grid: its month's rules can't have changed since.
+  const rules = stored ?? fresh();
+  const calendar: MonthCalendar = {
+    workingDays: rules.workingDays,
+    holidays: new Map(rules.holidays.map((iso) => [iso, holidayNames.get(iso) ?? "Holiday"])),
+    halfDayCost: halfDayCost(rules.halfDayRule),
+  };
 
   // ── Pay: stored lines once confirmed, worked out from attendance before ──
-  const salaries = await loadSalaries(people.map((p) => p.id), month);
-  const onRun = people.filter((p) => salaries.has(p.id)).map((p) => ({ ...p, monthlySalary: salaries.get(p.id)! }));
-  const lines: PayLineView[] = run?.confirmedAt
-    ? run.lines.map((l) => ({
+  const typedMarks = marks.map((m) => ({ personId: m.personId, date: m.date, status: m.status as Mark }));
+  const lines: PayLineView[] = monthLines(
+    run && {
+      confirmedAt: run.confirmedAt,
+      lines: run.lines.map((l) => ({
         personId: l.personId,
         name: l.person.name,
         salary: l.salary,
-        unpaidDays: Number(l.unpaidDays),
+        unpaidDays: l.unpaidDays,
         lop: l.lop,
         toPay: l.toPay,
-      }))
-    : onRun.map((p) => payLine({ personId: p.id, name: p.name, salary: p.monthlySalary }, unpaidDays(marksOf(p.id)), info.days));
-  const unmarked = run?.confirmedAt
-    ? 0
-    : onRun.reduce((n, p) => n + unmarkedDays(gridRow(p, month, marksOf(p.id), approvedOf(p.id), today, false)), 0);
+        note: stintNote(month, stintOf({ id: l.personId, ...l.person })),
+      })),
+    },
+    () =>
+      draftLines(
+        month,
+        rules,
+        withUs.map((p) => ({ personId: p.id, name: p.name, salary: salaries.get(p.id) ?? null, ...stintOf(p) })),
+        typedMarks,
+      ),
+  );
+  const onRun = new Set(lines.map((l) => l.personId));
+
+  // ── Who came in: staff, and anyone else whose pay reads the grid, in the order they joined ──
+  const locked = confirmed;
+  const marksOf = (personId: string) => typedMarks.filter((m) => m.personId === personId);
+  const gridRows = withUs
+    .filter((p) => p.role === "staff" || onRun.has(p.id))
+    .map((p) => gridRow({ id: p.id, name: p.name, ...stintOf(p) }, month, marksOf(p.id), approvedOf(p.id), today, locked, calendar));
+  const unmarked = confirmed ? 0 : gridRows.filter((r) => onRun.has(r.personId)).reduce((n, r) => n + unmarkedDays(r), 0);
 
   const needs: Needs =
     pending.length > 0
@@ -289,11 +352,19 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
     requests,
     comingUp,
     money: { due, overdue, rows },
-    grid: { days: monthDays(month, today), rows: gridRows, locked },
+    grid: {
+      days: monthDays(month, today, calendar),
+      rows: gridRows,
+      locked,
+      offLabel: offWords(calendar, calendar.holidays.size > 0),
+      anyOut: gridRows.some((r) => r.cells.some((c) => c.kind === "out")),
+    },
     pay: {
       step: payStep(run, today > lastDay),
       lines,
       totals: payTotals(lines),
+      rules: stored,
+      partMonth: lines.some((l) => l.note !== null),
       confirmedOn: run?.confirmedAt ? dayMonthYear(agencyDateOf(run.confirmedAt), today) : null,
       paidOn: run?.paidAt ? dayMonthYear(agencyDateOf(run.paidAt), today) : null,
       unmarked,
@@ -303,24 +374,50 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
 }
 
 /**
- * The pay lines a month would be confirmed with, worked out on the server from
- * attendance as it is now. The confirm action uses this, never figures sent
- * from the browser.
+ * The pay lines a month would be confirmed with, and the rules they used,
+ * worked out on the server from attendance and history as they are now. The
+ * confirm action stores both, never figures sent from the browser.
  */
-export async function draftPayLines(month: Date): Promise<PayLineView[]> {
-  const monthAfter = addMonths(month, 1);
-  const [team, marks] = await Promise.all([
-    db.person.findMany({
-      where: { status: { not: "closed" } },
-      orderBy: { createdAt: "asc" },
-      select: { id: true, name: true },
-    }),
-    db.attendance.findMany({ where: { date: { gte: month, lt: monthAfter } }, select: { personId: true, status: true } }),
+export async function draftPay(month: Date): Promise<{ lines: PayLineView[]; rules: PayRunRules }> {
+  const [everyone, marks, log, holidayNames] = await Promise.all([
+    db.person.findMany({ orderBy: { createdAt: "asc" }, select: PERSON_FACTS }),
+    db.attendance.findMany({ where: { date: { gte: month, lte: monthEnd(month) } }, select: { personId: true, date: true, status: true } }),
+    loadRulesLog(),
+    loadHolidayNames(month),
   ]);
-  const salaries = await loadSalaries(team.map((p) => p.id), month);
-  const people = team.filter((p) => salaries.has(p.id)).map((p) => ({ ...p, monthlySalary: salaries.get(p.id)! }));
-  const days = daysInMonth(month);
-  return people.map((p) =>
-    payLine({ personId: p.id, name: p.name, salary: p.monthlySalary }, unpaidDays(marks.filter((m) => m.personId === p.id)), days),
+  const withUs = everyone.filter((p) => withAgencyIn(month, stintOf(p)));
+  const salaries = await loadSalaries(
+    withUs.map((p) => p.id),
+    month,
   );
+  const rules = payRulesFor(month, rulesFor(log, month), new Set(holidayNames.keys()));
+  const lines = draftLines(
+    month,
+    rules,
+    withUs.map((p) => ({ personId: p.id, name: p.name, salary: salaries.get(p.id) ?? null, ...stintOf(p) })),
+    marks.map((m) => ({ personId: m.personId, date: m.date, status: m.status as Mark })),
+  );
+  return { lines, rules };
+}
+
+/**
+ * Whether a day on the grid can take a mark: the person was with the agency
+ * then, and it's a working day under that month's rules. A reason in words
+ * when it can't. For the correct-a-day action.
+ */
+export async function dayProblem(personId: string, date: Date): Promise<string | null> {
+  const month = monthStart(date);
+  const [person, log, holidayNames] = await Promise.all([
+    db.person.findUnique({ where: { id: personId }, select: PERSON_FACTS }),
+    loadRulesLog(),
+    loadHolidayNames(month),
+  ]);
+  if (!person) return "That person isn't on the list.";
+  const stint = stintOf(person);
+  if (date < stint.joinedOn) return `${person.name} ${stint.joinedOn > agencyToday() ? "starts" : "joined"} on ${formatDayMonth(stint.joinedOn)}.`;
+  if (stint.lastDay && date > stint.lastDay) return `${person.name}'s last day was ${formatDayMonth(stint.lastDay)}.`;
+  const holiday = holidayNames.get(isoDay(date));
+  if (holiday) return `${formatDayMonth(date)} is a holiday: ${holiday}.`;
+  if (!rulesFor(log, month).workingDays.includes(date.getUTCDay())) return "That's a day off for everyone.";
+  return null;
 }

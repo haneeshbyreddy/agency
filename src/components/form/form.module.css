@@ -123,6 +123,21 @@
   color: var(--paper);
 }
 
+/* A choice that can't be made yet (Google photo before they've signed in with Google). */
+.segmentInput:disabled {
+  cursor: default;
+}
+
+.segmentInput:disabled + .segmentFace {
+  border-style: dashed;
+  color: var(--text-soft);
+}
+
+.segment:hover .segmentInput:disabled + .segmentFace {
+  border-color: var(--control-line);
+  background: var(--paper);
+}
+
 .segmentInput:focus-visible + .segmentFace {
   outline: 2px solid var(--ink);
   outline-offset: 2px;

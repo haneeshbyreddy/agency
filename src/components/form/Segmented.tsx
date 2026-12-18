@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./form.module.css";
 
-type Option<V extends string> = { value: V; label: ReactNode; title?: string };
+type Option<V extends string> = { value: V; label: ReactNode; title?: string; disabled?: boolean };
 
 type Common<V extends string> = { name: string; legend: string; options: Option<V>[] };
 
@@ -47,6 +47,7 @@ export function Segmented<V extends string>(props: One<V> | Many<V>) {
             name={name}
             value={o.value}
             className={styles.segmentInput}
+            disabled={o.disabled}
             {...isOn(o.value)}
             onChange={props.onChange ? (e) => change(o.value, e.currentTarget.checked) : undefined}
           />
