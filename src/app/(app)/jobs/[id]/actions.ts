@@ -24,10 +24,12 @@ const fail = (reason: string): ActionResult => ({ ok: false, reason });
 const GONE = "This job isn't here any more.";
 const RACED = "Someone changed this a moment ago. This is what it says now.";
 
-/** The job's page and Home both show what changed. */
-function changed(jobId: string): ActionResult {
-  revalidatePath(`/jobs/${jobId}`);
-  revalidatePath("/");
+/**
+ * A job shows up on Home, its own page, its client's page, Clients, Files and
+ * Office (money). Refresh them all: they read the same rows.
+ */
+function changed(_jobId: string): ActionResult {
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

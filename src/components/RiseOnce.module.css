@@ -1,0 +1,21 @@
+/* Items rise 10px into place, 45ms apart, once per tab visit. Nothing moves inside them after. */
+.rise {
+  animation: rise var(--dur-slow) var(--ease-settle) backwards;
+  animation-delay: calc(var(--stagger-row) * var(--i, 0));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Seen in this tab already: in place at once. One line per list (Seen.tsx names them). */
+:global(html[data-seen-home]) [data-rise="home"] .rise,
+:global(html[data-seen-clients]) [data-rise="clients"] .rise,
+:global(html[data-seen-client]) [data-rise="client"] .rise,
+:global(html[data-seen-files]) [data-rise="files"] .rise,
+:global(html[data-seen-office]) [data-rise="office"] .rise {
+  animation: none;
+}

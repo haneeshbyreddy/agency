@@ -218,3 +218,17 @@ async function loadOwnerSummary(today: Date, waitingJobs: number, longestWaitDay
 
   return { due, overdue, waitingJobs, longestWaitDays, pendingLeave };
 }
+
+/** What the New job form needs, for a page other than Home (a client's page). */
+export async function loadNewJobChoices(viewer: Viewer): Promise<NewJobChoices> {
+  const [people, clients] = await Promise.all([
+    db.person.findMany({ where: { active: true }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true } }),
+    db.client.findMany({ orderBy: { name: "asc" }, select: { name: true } }),
+  ]);
+  const ordered = [...people.filter((p) => p.id === viewer.id), ...people.filter((p) => p.id !== viewer.id)];
+  return {
+    clients: clients.map((c) => c.name),
+    team: ordered.map((p) => ({ ...p, isYou: p.id === viewer.id })),
+    today: isoDay(agencyToday()),
+  };
+}

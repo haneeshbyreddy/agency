@@ -4,6 +4,11 @@
 // Totals this produces, for checking against design/source/01-home.html:
 //   due from clients ₹3,10,000 · overdue ₹95,000 · 4 jobs with clients,
 //   longest wait 9 days · 1 leave request · 13 jobs moving · 2 parked.
+// Done jobs from earlier in the year are paid off, so they leave those totals
+// alone and only make Clients, Files and Office look lived in.
+//
+// Ids are stable ("person-ravi", "client-apex", "job-store-launch-video"), so
+// links and signed-in sessions survive a re-seed.
 
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -22,6 +27,8 @@ function at(daysAgo: number, hh = 11, mm = 0): Date {
   return new Date(addDays(today, -daysAgo).getTime() + (hh * 60 + mm - IST_OFFSET_MIN) * 60_000);
 }
 const day = (offset: number) => addDays(today, offset);
+/** "Store launch video" → "store-launch-video", for stable ids. */
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const PEOPLE = [
   { key: "ravi", name: "Ravi", initials: "RV", title: "Owner", role: "owner", salary: 0 },
@@ -38,12 +45,14 @@ const PEOPLE = [
 type PersonKey = (typeof PEOPLE)[number]["key"];
 
 const CLIENTS = [
-  { key: "apex", name: "Apex Motors", since: "2021-06-01" },
-  { key: "oaks", name: "Little Oaks", since: "2019-04-10" },
-  { key: "spice", name: "Spice Route", since: "2023-01-15" },
-  { key: "lakshmi", name: "Sri Lakshmi Jewellers", since: "2018-09-01" },
-  { key: "kalanjali", name: "Kalanjali Silks", since: "2022-03-20" },
-  { key: "greenleaf", name: "GreenLeaf Organics", since: "2024-07-01" },
+  { key: "apex", name: "Apex Motors", kind: "Car showroom", contact: "Nikhil, marketing", since: "2021-06-01" },
+  { key: "oaks", name: "Little Oaks", kind: "School", contact: "Mrs Rao, principal", since: "2019-04-10" },
+  { key: "spice", name: "Spice Route", kind: "Restaurant", contact: "Farah, owner", since: "2023-01-15" },
+  { key: "lakshmi", name: "Sri Lakshmi Jewellers", kind: "Jewellery shop", contact: "Venkatesh, owner", since: "2018-09-01" },
+  { key: "kalanjali", name: "Kalanjali Silks", kind: "Saree store", contact: "Ramesh, manager", since: "2022-03-20" },
+  { key: "greenleaf", name: "GreenLeaf Organics", kind: "Organic store", contact: "Priya, founder", since: "2024-07-01" },
+  { key: "annapurna", name: "Hotel Annapurna", kind: "Hotel", contact: "Suman, GM", since: "2020-02-01" },
+  { key: "vivek", name: "Vivek Dental", kind: "Clinic", contact: "Dr Vivek", since: "2025-05-12" },
 ] as const;
 type ClientKey = (typeof CLIENTS)[number]["key"];
 
@@ -130,6 +139,48 @@ const JOBS: JobSeed[] = [
     moves: [["brief", 90], ["making", 85], ["with_client", 70], ["done", 60]],
     paid: [[16000, "upi", 88, "Advance"], [16000, "upi", 55]],
     brief: "Launch posters for the Jubilee Hills store." },
+
+  // Done earlier in the year and paid off: they only make the history look lived in.
+  { title: "Wedding season brochure", client: "annapurna", lead: "anjali", helpers: ["arjun"], due: -30, agreed: 48000,
+    moves: [["brief", 60], ["making", 52], ["with_client", 38], ["done", 28]],
+    paid: [[24000, "bank", 58, "Advance"], [24000, "bank", 28]],
+    brief: "12-page brochure for wedding bookings: the lawn, the banquet hall, rooms for guests." },
+  { title: "Rooftop menu cards", client: "annapurna", lead: "meera", due: -125, agreed: 18000,
+    moves: [["brief", 140], ["making", 135], ["with_client", 128], ["done", 122]],
+    paid: [[18000, "upi", 120]],
+    brief: "Table menu cards for the new rooftop restaurant." },
+  { title: "Clinic signage", client: "vivek", lead: "meera", helpers: ["pooja"], due: -82, agreed: 26000,
+    moves: [["brief", 100], ["making", 95], ["with_client", 88], ["done", 80]],
+    paid: [[13000, "upi", 99, "Advance"], [13000, "upi", 77]],
+    brief: "Outside board, reception wall and treatment-room door signs." },
+  { title: "Monsoon service camp ads", client: "apex", lead: "sneha", helpers: ["divya"], due: -150, agreed: 35000,
+    moves: [["brief", 170], ["making", 165], ["with_client", 158], ["done", 152]],
+    paid: [[35000, "bank", 140]],
+    brief: "Newspaper strip ads and six posts for the free monsoon check-up camp." },
+  { title: "Wedding collection shoot", client: "lakshmi", lead: "arjun", helpers: ["pooja"], due: -38, agreed: 40000,
+    moves: [["brief", 52], ["making", 46], ["with_client", 42], ["done", 36]],
+    paid: [[20000, "bank", 50, "Advance"], [20000, "bank", 28]],
+    brief: "Two-day shoot of the bridal collection on models, for the catalogue and Instagram." },
+  { title: "Akshaya Tritiya campaign", client: "lakshmi", lead: "anjali", helpers: ["sneha", "divya"], due: -228, agreed: 90000,
+    moves: [["brief", 260], ["making", 252], ["with_client", 240], ["making", 236], ["with_client", 232], ["done", 226]],
+    paid: [[45000, "bank", 258, "Advance"], [45000, "bank", 210]],
+    brief: "Press ads, hoardings and posts for Akshaya Tritiya. Gold coin with every purchase." },
+  { title: "Biryani festival posters", client: "spice", lead: "meera", due: -104, agreed: 15000,
+    moves: [["brief", 118], ["making", 114], ["with_client", 108], ["done", 103]],
+    paid: [[15000, "upi", 100]],
+    brief: "A3 posters and a counter card for the two-week biryani festival." },
+  { title: "Ugadi catalogue", client: "kalanjali", lead: "anjali", helpers: ["arjun", "meera"], due: -255, agreed: 75000,
+    moves: [["brief", 290], ["making", 280], ["with_client", 262], ["done", 254]],
+    paid: [[40000, "bank", 285, "Advance"], [35000, "cheque", 240]],
+    brief: "32-page catalogue of the Ugadi silk collection, shot in the store." },
+  { title: "Store opening video", client: "greenleaf", lead: "karthik", helpers: ["arjun", "imran"], due: -162, agreed: 60000,
+    moves: [["brief", 185], ["making", 178], ["with_client", 168], ["done", 160]],
+    paid: [[30000, "bank", 182, "Advance"], [30000, "bank", 150]],
+    brief: "90-second film of the first store opening, for YouTube and Instagram." },
+  { title: "Sports day photos", client: "oaks", lead: "arjun", due: -72, agreed: 22000,
+    moves: [["brief", 80], ["making", 76], ["with_client", 74], ["done", 70]],
+    paid: [[22000, "cheque", 60]],
+    brief: "Cover the sports day and deliver 200 edited photos for the newsletter." },
 ];
 
 const FILES: { job: string; name: string; kind: FileKind; url: string; final?: boolean; by: PersonKey; daysAgo: number }[] = [
@@ -145,6 +196,61 @@ const FILES: { job: string; name: string; kind: FileKind; url: string; final?: b
   { job: "Diwali print ads", name: "Diwali ad final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-diwali-final", final: true, by: "anjali", daysAgo: 49 },
   { job: "Founders' day film", name: "Founders day final.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-founders-final", final: true, by: "karthik", daysAgo: 37 },
   { job: "Navratri reels", name: "Navratri reels (all 9)", kind: "video", url: "https://drive.google.com/drive/folders/sample-navratri", final: true, by: "imran", daysAgo: 13 },
+
+  // The rest of the year's work, so Files and Client look lived in.
+  { job: "Showroom hoarding", name: "Hoarding brief from Nikhil.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-hoarding-brief", by: "ravi", daysAgo: 6 },
+  { job: "Showroom hoarding", name: "Hoarding moodboard", kind: "design", url: "https://www.figma.com/board/sample-hoarding-moodboard", by: "sneha", daysAgo: 4 },
+  { job: "Showroom hoarding", name: "SUV renders from Apex (Drive)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-suv-renders", by: "suresh", daysAgo: 5 },
+  { job: "Admissions brochure", name: "Admissions brochure v2.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-brochure-v2", by: "anjali", daysAgo: 6 },
+  { job: "Admissions brochure", name: "Brochure copy, Telugu and English.docx", kind: "copy", url: "https://docs.google.com/document/d/sample-brochure-copy", by: "sneha", daysAgo: 9 },
+  { job: "Admissions brochure", name: "Fee table 2027-28.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-fee-table", by: "anjali", daysAgo: 12 },
+  { job: "Menu redesign", name: "Menu redesign v2.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-menu-v2", by: "anjali", daysAgo: 4 },
+  { job: "Menu redesign", name: "Dish photos (old menu)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-dish-photos", by: "anjali", daysAgo: 7 },
+  { job: "Sankranti social posts", name: "Sankranti post designs", kind: "design", url: "https://www.figma.com/design/sample-sankranti-posts", by: "divya", daysAgo: 3 },
+  { job: "Sankranti social posts", name: "Sankranti captions.docx", kind: "copy", url: "https://docs.google.com/document/d/sample-sankranti-captions", by: "sneha", daysAgo: 2 },
+  { job: "Annual day reel", name: "Annual day footage (all cameras)", kind: "video", url: "https://drive.google.com/drive/folders/sample-annual-footage", by: "karthik", daysAgo: 11 },
+  { job: "Annual day reel", name: "Annual day reel cut 1.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-annual-cut1", by: "karthik", daysAgo: 6 },
+  { job: "Annual day reel", name: "Annual day reel cut 2.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-annual-cut2", by: "karthik", daysAgo: 1 },
+  { job: "Pongal offer reel", name: "Pongal reel animatic.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-pongal-animatic", by: "imran", daysAgo: 3 },
+  { job: "Pongal offer reel", name: "Kalanjali logo lock-up.ai", kind: "design", url: "https://drive.google.com/file/d/sample-kalanjali-logo", by: "imran", daysAgo: 7 },
+  { job: "January Instagram grid", name: "Millets month grid plan", kind: "design", url: "https://www.figma.com/design/sample-millets-grid", by: "divya", daysAgo: 1 },
+  { job: "Product shoot", name: "SKU list from Priya.xlsx", kind: "other", url: "https://docs.google.com/spreadsheets/d/sample-sku-list", by: "arjun", daysAgo: 10 },
+  { job: "Product shoot", name: "Product shoot day 1 selects", kind: "photo", url: "https://drive.google.com/drive/folders/sample-shoot-day1", by: "arjun", daysAgo: 4 },
+  { job: "Product shoot", name: "Lifestyle shot list.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-shot-list", by: "pooja", daysAgo: 8 },
+  { job: "Pongal offer posters", name: "Pongal poster A2.png", kind: "photo", url: "https://drive.google.com/file/d/sample-pongal-a2", by: "meera", daysAgo: 2 },
+  { job: "Pongal offer posters", name: "Counter standee.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-standee", by: "pooja", daysAgo: 3 },
+  { job: "Brochure reprint", name: "Service brochure 2027 prices.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-service-prices", by: "ravi", daysAgo: 9 },
+  { job: "Logo refresh", name: "Logo round 1 (three directions).pdf", kind: "design", url: "https://drive.google.com/file/d/sample-logo-r1", by: "anjali", daysAgo: 28 },
+  { job: "Logo refresh", name: "Logo round 2.pdf", kind: "design", url: "https://drive.google.com/file/d/sample-logo-r2", by: "anjali", daysAgo: 18 },
+  { job: "Admit card design", name: "Admit card with QR.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-admit-card", by: "meera", daysAgo: 2 },
+  { job: "Website revamp", name: "Website sitemap", kind: "design", url: "https://www.figma.com/board/sample-apex-sitemap", by: "imran", daysAgo: 66 },
+  { job: "Website revamp", name: "Home page design v1", kind: "design", url: "https://www.figma.com/design/sample-apex-home", by: "imran", daysAgo: 58 },
+  { job: "2027 wall calendar", name: "Calendar grid layout.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-calendar-grid", by: "meera", daysAgo: 24 },
+  { job: "Diwali print ads", name: "Diwali ad Eenadu.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-diwali-eenadu", by: "anjali", daysAgo: 52 },
+  { job: "Diwali print ads", name: "Diwali ad copy.docx", kind: "copy", url: "https://docs.google.com/document/d/sample-diwali-copy", by: "sneha", daysAgo: 70 },
+  { job: "Founders' day film", name: "Founders day interviews (raw)", kind: "video", url: "https://drive.google.com/drive/folders/sample-founders-raw", by: "arjun", daysAgo: 60 },
+  { job: "Founders' day film", name: "Founders day script.docx", kind: "copy", url: "https://docs.google.com/document/d/sample-founders-script", by: "karthik", daysAgo: 66 },
+  { job: "Navratri reels", name: "Navratri reel night 1.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-navratri-1", by: "imran", daysAgo: 30 },
+  { job: "Organic launch posters", name: "Organic launch posters final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-organic-final", final: true, by: "meera", daysAgo: 61 },
+  { job: "Organic launch posters", name: "Store photos (Jubilee Hills)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-jubilee-photos", by: "arjun", daysAgo: 84 },
+  { job: "Wedding season brochure", name: "Wedding brochure final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-wedding-brochure-final", final: true, by: "anjali", daysAgo: 29 },
+  { job: "Wedding season brochure", name: "Banquet hall photos", kind: "photo", url: "https://drive.google.com/drive/folders/sample-banquet-photos", by: "arjun", daysAgo: 50 },
+  { job: "Wedding season brochure", name: "Wedding brochure v2.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-wedding-brochure-v2", by: "anjali", daysAgo: 40 },
+  { job: "Rooftop menu cards", name: "Rooftop menu final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-rooftop-final", final: true, by: "meera", daysAgo: 123 },
+  { job: "Clinic signage", name: "Clinic signage final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-signage-final", final: true, by: "meera", daysAgo: 81 },
+  { job: "Clinic signage", name: "Reception wall mock-up.png", kind: "photo", url: "https://drive.google.com/file/d/sample-reception-mockup", by: "pooja", daysAgo: 92 },
+  { job: "Monsoon service camp ads", name: "Service camp ads final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-camp-final", final: true, by: "sneha", daysAgo: 153 },
+  { job: "Monsoon service camp ads", name: "Service camp posts", kind: "design", url: "https://www.figma.com/design/sample-camp-posts", by: "divya", daysAgo: 160 },
+  { job: "Wedding collection shoot", name: "Wedding selects (Drive)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-wedding-selects", final: true, by: "arjun", daysAgo: 37 },
+  { job: "Wedding collection shoot", name: "Wedding shoot day 2 (raw)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-wedding-raw", by: "pooja", daysAgo: 44 },
+  { job: "Akshaya Tritiya campaign", name: "Akshaya Tritiya ads final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-akshaya-final", final: true, by: "anjali", daysAgo: 227 },
+  { job: "Akshaya Tritiya campaign", name: "Gold coin offer posts", kind: "design", url: "https://www.figma.com/design/sample-akshaya-posts", by: "divya", daysAgo: 238 },
+  { job: "Biryani festival posters", name: "Biryani festival poster final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-biryani-final", final: true, by: "meera", daysAgo: 104 },
+  { job: "Ugadi catalogue", name: "Ugadi catalogue print-ready.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-ugadi-final", final: true, by: "anjali", daysAgo: 255 },
+  { job: "Ugadi catalogue", name: "Ugadi shoot selects", kind: "photo", url: "https://drive.google.com/drive/folders/sample-ugadi-selects", by: "arjun", daysAgo: 275 },
+  { job: "Store opening video", name: "Store opening film final.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-opening-final", final: true, by: "karthik", daysAgo: 161 },
+  { job: "Store opening video", name: "Opening day footage", kind: "video", url: "https://drive.google.com/drive/folders/sample-opening-footage", by: "imran", daysAgo: 175 },
+  { job: "Sports day photos", name: "Sports day edited (200)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-sports-day", final: true, by: "arjun", daysAgo: 71 },
 ];
 
 /** A few changes besides stage moves, so "How it moved" shows them. Store launch video has none (it is compared with its design). */
@@ -165,6 +271,7 @@ async function main() {
   for (const [i, p] of PEOPLE.entries()) {
     const row = await db.person.create({
       data: {
+        id: `person-${p.key}`,
         name: p.name, initials: p.initials, title: p.title, monthlySalary: p.salary,
         role: "role" in p ? p.role : "staff",
         createdAt: new Date(Date.UTC(2018, 0, 1 + i)), // joining order = row order on Home
@@ -175,9 +282,15 @@ async function main() {
 
   const client = {} as Record<ClientKey, string>;
   for (const c of CLIENTS) {
-    const row = await db.client.create({ data: { name: c.name, since: new Date(`${c.since}T00:00:00Z`) } });
+    const row = await db.client.create({
+      data: { id: `client-${c.key}`, name: c.name, kind: c.kind, contact: c.contact, since: new Date(`${c.since}T00:00:00Z`) },
+    });
     client[c.key] = row.id;
   }
+
+  // Store launch video is compared with its design, which shows stage moves only.
+  const QUIET = "Store launch video";
+  const history: { jobId: string; field: JobField; from: string | null; to: string | null; byId: string; at: Date }[] = [];
 
   const jobId: Record<string, string> = {};
   for (const j of JOBS) {
@@ -185,6 +298,7 @@ async function main() {
     const created = at(j.moves[0][1], 10, 30);
     const job = await db.job.create({
       data: {
+        id: `job-${slug(j.title)}`,
         title: j.title, clientId: client[j.client], leadId: person[j.lead], deadline: day(j.due),
         stage, agreedAmount: j.agreed, brief: j.brief, createdAt: created,
         parkedAt: j.parkedDaysAgo !== undefined ? at(j.parkedDaysAgo, 16) : null,
@@ -205,41 +319,67 @@ async function main() {
       },
     });
     jobId[j.title] = job.id;
+    if (j.title === QUIET) continue;
+    // The owner set the amount the day it came in, and recorded each payment as it arrived.
+    history.push({ jobId: job.id, field: "amount", from: null, to: String(j.agreed), byId: person.ravi, at: at(j.moves[0][1], 12) });
+    for (const [amount, , daysAgo] of j.paid ?? []) {
+      history.push({ jobId: job.id, field: "payment", from: null, to: String(amount), byId: person.ravi, at: at(daysAgo, 13, 10) });
+    }
+    if (j.parkedDaysAgo !== undefined) {
+      history.push({ jobId: job.id, field: "parked", from: null, to: at(j.parkedDaysAgo, 16).toISOString(), byId: person.ravi, at: at(j.parkedDaysAgo, 16) });
+    }
   }
 
   for (const f of FILES) {
-    await db.file.create({
+    const file = await db.file.create({
       data: { jobId: jobId[f.job], name: f.name, kind: f.kind, url: f.url, isFinal: !!f.final, addedById: person[f.by], at: at(f.daysAgo, 17) },
     });
+    if (f.job === QUIET) continue;
+    history.push({ jobId: file.jobId, field: "file", from: null, to: file.id, byId: person[f.by], at: at(f.daysAgo, 17) });
+    if (f.final) history.push({ jobId: file.jobId, field: "final", from: null, to: file.id, byId: person[f.by], at: at(f.daysAgo, 17, 5) });
   }
 
   for (const c of CHANGES) {
-    await db.jobChange.create({
-      data: { jobId: jobId[c.job], field: c.field, from: c.from(person), to: c.to(person), byId: person[c.by], at: at(c.daysAgo, 12) },
-    });
+    history.push({ jobId: jobId[c.job], field: c.field, from: c.from(person), to: c.to(person), byId: person[c.by], at: at(c.daysAgo, 12) });
   }
+  await db.jobChange.createMany({ data: history });
 
-  // Leave: Pooja is away today and tomorrow; Karthik is asking for two days in January.
+  // Two months of attendance. Sundays are off. Ravi hasn't marked in today.
+  const thisMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+  const lastMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
+  const inLastMonth = (n: number) => addDays(lastMonth, n - 1); // the nth day of last month
+
+  // Leave: Pooja is away today and tomorrow; Anjali is off after Christmas;
+  // Karthik is asking for two days in January. Last month Anjali took two days
+  // and Imran was told no.
+  const leave: { who: PersonKey; from: Date; to: Date; reason: string; status: "approved" | "pending" | "declined"; asked: Date }[] = [
+    { who: "pooja", from: day(0), to: day(1), reason: "Sister's wedding", status: "approved", asked: at(12) },
+    { who: "karthik", from: day(15), to: day(16), reason: "Cousin's wedding in Madurai", status: "pending", asked: at(1, 18) },
+    { who: "sneha", from: day(-9), to: day(-8), reason: "Fever", status: "approved", asked: at(9, 8) },
+    { who: "anjali", from: day(10), to: day(11), reason: "Family trip to Araku", status: "approved", asked: at(6, 19) },
+    { who: "anjali", from: inLastMonth(10), to: inLastMonth(11), reason: "Moving house", status: "approved", asked: at(45, 10) },
+    { who: "imran", from: inLastMonth(24), to: inLastMonth(26), reason: "Trip with friends", status: "declined", asked: at(30, 17) },
+  ];
   await db.leaveRequest.createMany({
-    data: [
-      { personId: person.pooja, from: day(0), to: day(1), reason: "Sister's wedding", status: "approved", createdAt: at(12) },
-      { personId: person.karthik, from: day(15), to: day(16), reason: "Cousin's wedding in Madurai", status: "pending", createdAt: at(1, 18) },
-      { personId: person.sneha, from: day(-9), to: day(-8), reason: "Fever", status: "approved", createdAt: at(9, 8) },
-    ],
+    data: leave.map((l) => ({ personId: person[l.who], from: l.from, to: l.to, reason: l.reason, status: l.status, createdAt: l.asked })),
   });
 
-  // Attendance for this month so far. Sundays are off. Ravi hasn't marked in today.
-  const monthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
-  const special: Record<string, AttendanceStatus> = {
-    [`sneha:${-9}`]: "leave", [`sneha:${-8}`]: "leave", [`arjun:${-4}`]: "half", [`divya:${-11}`]: "absent", [`pooja:0`]: "leave",
-  };
-  const attendance = [];
-  for (let d = monthStart; d <= today; d = addDays(d, 1)) {
+  const special = new Map<string, AttendanceStatus>([
+    // This month
+    [`sneha:${isoDay(day(-9))}`, "leave"], [`sneha:${isoDay(day(-8))}`, "leave"], [`pooja:${isoDay(day(0))}`, "leave"],
+    [`arjun:${isoDay(day(-4))}`, "half"], [`karthik:${isoDay(day(-2))}`, "half"],
+    [`divya:${isoDay(day(-11))}`, "absent"], [`imran:${isoDay(day(-6))}`, "absent"],
+    // Last month
+    [`anjali:${isoDay(inLastMonth(10))}`, "leave"], [`anjali:${isoDay(inLastMonth(11))}`, "leave"],
+    [`divya:${isoDay(inLastMonth(19))}`, "absent"], [`meera:${isoDay(inLastMonth(6))}`, "half"],
+  ]);
+  const attendance: { personId: string; date: Date; status: AttendanceStatus; markedAt: Date | null }[] = [];
+  for (let d = lastMonth; d <= today; d = addDays(d, 1)) {
     if (d.getUTCDay() === 0) continue;
     const offset = Math.round((d.getTime() - today.getTime()) / 86_400_000);
     for (const [i, p] of PEOPLE.entries()) {
       if (offset === 0 && p.key === "ravi") continue;
-      const status: AttendanceStatus = special[`${p.key}:${offset}`] ?? "in";
+      const status: AttendanceStatus = special.get(`${p.key}:${isoDay(d)}`) ?? "in";
       attendance.push({
         personId: person[p.key], date: d, status,
         markedAt: status === "in" || status === "half" ? at(-offset, 9, 20 + ((i * 7 + d.getUTCDate() * 3) % 50)) : null,
@@ -248,15 +388,21 @@ async function main() {
   }
   await db.attendance.createMany({ data: attendance });
 
-  // Last month's pay run, confirmed. Divya had one unpaid day.
-  const lastMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
-  const daysInLastMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 0)).getUTCDate();
+  // Last month's pay run: confirmed on its last evening, paid the next morning.
+  // Unpaid days are absent days plus half of each half day, as on Office.
+  const daysInLastMonth = Math.round((thisMonth.getTime() - lastMonth.getTime()) / 86_400_000);
+  const unpaidLastMonth = (key: PersonKey) =>
+    attendance
+      .filter((a) => a.personId === person[key] && a.date < thisMonth)
+      .reduce((n, a) => n + (a.status === "absent" ? 1 : a.status === "half" ? 0.5 : 0), 0);
   await db.payRun.create({
     data: {
-      month: lastMonth, confirmedAt: at(today.getUTCDate(), 18), // evening of last month's final day
+      month: lastMonth,
+      confirmedAt: at(today.getUTCDate(), 18),
+      paidAt: at(today.getUTCDate() - 1, 11),
       lines: {
         create: PEOPLE.filter((p) => p.salary > 0).map((p) => {
-          const unpaid = p.key === "divya" ? 1 : 0;
+          const unpaid = unpaidLastMonth(p.key);
           const lop = lossOfPay(p.salary, daysInLastMonth, unpaid);
           return { personId: person[p.key], salary: p.salary, unpaidDays: unpaid, lop, toPay: p.salary - lop };
         }),
@@ -264,8 +410,8 @@ async function main() {
     },
   });
 
-  const counts = await Promise.all([db.person.count(), db.client.count(), db.job.count(), db.payment.count(), db.attendance.count()]);
-  console.log(`Seeded ${counts[0]} people, ${counts[1]} clients, ${counts[2]} jobs, ${counts[3]} payments, ${counts[4]} attendance marks.`);
+  const counts = await Promise.all([db.person.count(), db.client.count(), db.job.count(), db.file.count(), db.payment.count(), db.attendance.count()]);
+  console.log(`Seeded ${counts[0]} people, ${counts[1]} clients, ${counts[2]} jobs, ${counts[3]} files, ${counts[4]} payments, ${counts[5]} attendance marks.`);
 }
 
 main()

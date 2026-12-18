@@ -16,32 +16,53 @@
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-instant) var(--ease-settle), color var(--dur-instant) var(--ease-settle);
+  user-select: none;
+  /* Colour on press and hover is instant (Motion board). */
+  transition:
+    background-color var(--dur-instant) var(--ease-settle),
+    border-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle),
+    transform var(--dur-instant) var(--ease-settle);
 }
 
-.button:hover {
-  color: var(--ink);
+/* Pressing pushes it down into the paper by a pixel: you felt it go. */
+.button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
-/* Black is the only button colour. */
-.primary,
-.primary:hover {
+/* Black is the only button colour. Hover lifts it to the soft ink; press brings it back. */
+.primary {
   border: 0;
   background: var(--ink);
   color: var(--paper);
 }
 
-.primary:active {
+.primary:hover {
   background: var(--text-soft);
+  color: var(--paper);
 }
 
-.secondary:active,
-.ghost:active {
+.primary:active:not(:disabled) {
+  background: var(--ink);
+}
+
+.secondary:hover,
+.ghost:hover {
   background: var(--line-faint);
+  color: var(--ink);
+}
+
+.secondary:active:not(:disabled),
+.ghost:active:not(:disabled) {
+  background: var(--line);
 }
 
 .ghost {
   border-color: var(--control-line);
+}
+
+.ghost:hover {
+  border-color: var(--ink);
 }
 
 .large {
@@ -50,8 +71,33 @@
   font-size: var(--text-button-large);
 }
 
+/* Sort and filter pills: "A to Z", "Video", "Final only". */
+.small {
+  height: 36px;
+  padding: 0 14px;
+  font-size: var(--text-small);
+}
+
+/* A toggle that is on reads as a filled pill. */
+.button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button[aria-pressed="true"]:hover {
+  border-color: var(--text-soft);
+  background: var(--text-soft);
+}
+
 .button:disabled {
   cursor: progress;
+}
+
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  border-color: var(--control-line);
+  color: var(--text-soft);
 }
 
 .link {
@@ -65,4 +111,14 @@
   text-decoration-color: var(--control-line);
   text-underline-offset: 3px;
   cursor: pointer;
+  transition: text-decoration-color var(--dur-instant) var(--ease-settle), color var(--dur-instant) var(--ease-settle);
+}
+
+.link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.link:active {
+  color: var(--text-soft);
 }

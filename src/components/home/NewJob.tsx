@@ -48,11 +48,21 @@ export function NewJob({ title, legend, choices, isOwner }: Props) {
   );
 }
 
-function NewJobForm({ id, choices, isOwner, onClose }: { id: string; choices: NewJobChoices; isOwner: boolean; onClose: () => void }) {
+type NewJobFormProps = {
+  id: string;
+  choices: NewJobChoices;
+  isOwner: boolean;
+  onClose: () => void;
+  /** On a client's own page the client is already known: the form doesn't ask. */
+  fixedClient?: string;
+};
+
+/** The quick form itself. Home opens it under "Who's doing what"; a client's page opens it under its title. */
+export function NewJobForm({ id, choices, isOwner, onClose, fixedClient }: NewJobFormProps) {
   const { onSubmit, pending, error } = useJobForm(createJob);
-  const [client, setClient] = useState("");
+  const [client, setClient] = useState(fixedClient ?? "");
   const clientList = useId();
-  const isNewClient = tidy(client) !== "" && !choices.clients.some((name) => sameClient(name, client));
+  const isNewClient = !fixedClient && tidy(client) !== "" && !choices.clients.some((name) => sameClient(name, client));
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -62,7 +72,7 @@ function NewJobForm({ id, choices, isOwner, onClose }: { id: string; choices: Ne
 
   return (
     <Panel as="section" padded id={id} aria-labelledby={`${id}-title`} className={`${fieldStyles.reveal} ${styles.newJob}`}>
-      <PanelLabel id={`${id}-title`}>New job</PanelLabel>
+      <PanelLabel id={`${id}-title`}>{fixedClient ? `New job for ${fixedClient}` : "New job"}</PanelLabel>
       <form onSubmit={onSubmit} onKeyDown={onKeyDown} className={styles.newJobForm}>
         <div className={fieldStyles.row}>
           <Field label="Job" grow>
@@ -76,24 +86,30 @@ function NewJobForm({ id, choices, isOwner, onClose }: { id: string; choices: Ne
               className={fieldStyles.input}
             />
           </Field>
-          <Field label="Client" grow>
-            <input
-              name="client"
-              list={clientList}
-              required
-              maxLength={CLIENT_MAX}
-              autoComplete="off"
-              placeholder="Pick one, or type a new one"
-              value={client}
-              onChange={(e) => setClient(e.target.value)}
-              className={fieldStyles.input}
-            />
-          </Field>
-          <datalist id={clientList}>
-            {choices.clients.map((name) => (
-              <option key={name} value={name} />
-            ))}
-          </datalist>
+          {fixedClient ? (
+            <input type="hidden" name="client" value={fixedClient} />
+          ) : (
+            <>
+              <Field label="Client" grow>
+                <input
+                  name="client"
+                  list={clientList}
+                  required
+                  maxLength={CLIENT_MAX}
+                  autoComplete="off"
+                  placeholder="Pick one, or type a new one"
+                  value={client}
+                  onChange={(e) => setClient(e.target.value)}
+                  className={fieldStyles.input}
+                />
+              </Field>
+              <datalist id={clientList}>
+                {choices.clients.map((name) => (
+                  <option key={name} value={name} />
+                ))}
+              </datalist>
+            </>
+          )}
           <Field label="Leads it">
             <select name="leadId" defaultValue={choices.team.find((p) => p.isYou)?.id} className={fieldStyles.select}>
               {choices.team.map((p) => (

@@ -1,0 +1,38 @@
+/* Waits a beat before it shows, so a page that arrives quickly never flashes this. */
+.loading {
+  padding-top: 64px;
+  animation: appear var(--dur-quick) var(--ease-settle) var(--dur-slow) backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--display-word);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  color: var(--line);
+}
+
+.long {
+  font-size: var(--display-name);
+}
+
+.sentence {
+  margin-top: 26px;
+  width: min(520px, 80%);
+  height: 26px;
+  border-radius: var(--radius-tag);
+  background: var(--line-faint);
+}
+
+.block {
+  margin-top: 28px;
+  border: 1px solid var(--line-faint);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+}

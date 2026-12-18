@@ -68,6 +68,6 @@ export async function createJob(_: ActionResult, form: FormData): Promise<Action
     }
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   redirect(`/jobs/${jobId}`);
 }

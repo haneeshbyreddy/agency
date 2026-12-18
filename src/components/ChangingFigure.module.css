@@ -1,0 +1,43 @@
+.figure {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.figure > span {
+  display: inline-block;
+}
+
+/* The old value leaves upwards while the new one arrives from below. */
+.leave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: leave var(--dur-base) var(--ease-settle) forwards;
+}
+
+.arrive {
+  animation: arrive var(--dur-base) var(--ease-settle);
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-0.7em);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+}
+
+/* With Reduce Motion the old value would never end its animation: hide it. */
+@media (prefers-reduced-motion: reduce) {
+  .leave {
+    display: none;
+  }
+}

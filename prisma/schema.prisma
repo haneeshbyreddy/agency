@@ -79,6 +79,11 @@ model Person {
 model Client {
   id       String    @id @default(cuid())
   name     String
+  /// What kind of business it is ("Jewellery shop"). Not in CLAUDE.md §6 at
+  /// first; the Clients and Client designs show it.
+  kind     String    @default("")
+  /// Who to talk to there ("Venkatesh, owner"): who to call next.
+  contact  String    @default("")
   since    DateTime  @db.Date
   jobs     Job[]
   payments Payment[]
@@ -231,7 +236,10 @@ model PayRun {
   id          String    @id @default(cuid())
   /// First day of the month this run pays for.
   month       DateTime  @unique @db.Date
+  /// Confirming locks the amounts, and that month's attendance.
   confirmedAt DateTime?
+  /// Everyone on the run was paid (step 3, "Mark paid").
+  paidAt      DateTime?
   lines       PayLine[]
 }
 

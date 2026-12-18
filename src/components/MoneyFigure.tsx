@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import { ChangingFigure } from "./ChangingFigure";
 import styles from "./MoneyFigure.module.css";
 
 type MoneyFigureProps = {
@@ -20,16 +18,10 @@ type MoneyFigureProps = {
  * Never on page load: that would be decoration.
  */
 export function MoneyFigure({ figure, caption, percent, foot }: MoneyFigureProps) {
-  // Adjust state while rendering when the prop changes (React's own pattern), so only a change moves.
-  const [shown, setShown] = useState({ figure, changed: false });
-  if (shown.figure !== figure) setShown({ figure, changed: true });
-
   return (
     <div>
-      <div className={styles.figure} aria-live="polite">
-        <span key={shown.figure} className={shown.changed ? styles.arrive : undefined}>
-          {figure}
-        </span>
+      <div className={styles.figure}>
+        <ChangingFigure value={figure} />
       </div>
       <div className={styles.caption}>{caption}</div>
       <div className={styles.bar} aria-hidden="true">

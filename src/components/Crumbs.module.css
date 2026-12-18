@@ -1,0 +1,23 @@
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.step {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.crumbs a {
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition: color var(--dur-instant) var(--ease-settle), text-decoration-color var(--dur-instant) var(--ease-settle);
+}
+
+.crumbs a:hover {
+  text-decoration-color: currentColor;
+}

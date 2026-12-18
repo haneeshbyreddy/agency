@@ -1,0 +1,75 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+
+// Motion helpers for things that move between places (CLAUDE.md §3, Motion
+// board). Durations and curves are read from the tokens, never written here.
+
+/** Live, not only at load: the operating system setting can change while a page is open. */
+export function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** A motion token's value, read from tokens.css: `token("--dur-base")` → 240. */
+export function durationToken(name: `--dur-${string}`): number {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = parseFloat(raw);
+  return raw.endsWith("ms") ? ms : ms * 1000;
+}
+
+export function curveToken(name: "--ease-settle" | "--ease-move"): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+type Box = { x: number; y: number };
+
+/**
+ * FLIP: when a list re-renders, every child marked `data-flip="<key>"` slides
+ * from where it was to where it is now (base, move curve), so the eye follows
+ * the same thing; the others close the gap. Something new fades in where it
+ * lands. Nothing moves on the first render, or with Reduce Motion on: the list
+ * is simply in its new order.
+ *
+ *   const ref = useFlip<HTMLUListElement>();
+ *   <ul ref={ref}>{items.map((i) => <li key={i.id} data-flip={i.id}>…</li>)}</ul>
+ */
+export function useFlip<T extends HTMLElement>(enabled = true) {
+  const ref = useRef<T>(null);
+  const last = useRef<{ width: number; boxes: Map<string, Box> } | null>(null);
+
+  // After every commit: compare with the last layout.
+  useLayoutEffect(() => {
+    const container = ref.current;
+    if (!container || !enabled) return;
+    const origin = container.getBoundingClientRect();
+    const boxes = new Map<string, Box>();
+    const items = container.querySelectorAll<HTMLElement>("[data-flip]");
+    for (const el of items) {
+      const r = el.getBoundingClientRect();
+      boxes.set(el.dataset.flip!, { x: r.left - origin.left, y: r.top - origin.top });
+    }
+
+    const before = last.current;
+    last.current = { width: origin.width, boxes };
+    // First render, or the page was resized: nothing moved because of a change.
+    if (!before || before.width !== origin.width || prefersReducedMotion()) return;
+
+    const move = { duration: durationToken("--dur-base"), easing: curveToken("--ease-move") };
+    const arrive = { duration: durationToken("--dur-quick"), easing: curveToken("--ease-settle") };
+    for (const el of items) {
+      const key = el.dataset.flip!;
+      const was = before.boxes.get(key);
+      const now = boxes.get(key)!;
+      if (!was) {
+        el.animate([{ opacity: 0 }, { opacity: 1 }], arrive);
+        continue;
+      }
+      const dx = was.x - now.x;
+      const dy = was.y - now.y;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], move);
+    }
+  });
+
+  return ref;
+}

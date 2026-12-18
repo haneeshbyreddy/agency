@@ -1,0 +1,22 @@
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px dashed var(--control-line);
+  border-radius: var(--radius-panel);
+}
+
+.text {
+  margin: 0 auto;
+  max-width: 46ch;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+.action {
+  margin-top: 16px;
+}

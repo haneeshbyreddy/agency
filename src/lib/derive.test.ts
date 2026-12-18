@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { balance, daysWithClient, isOverdue, lossOfPay, revisionRound } from "./derive";
+import { balance, clientMoney, daysWithClient, isOverdue, lossOfPay, revisionRound, type JobMoneyFacts } from "./derive";
 
 const today = new Date("2026-12-18T00:00:00Z");
 /** A moment n days before `today`, at 3:30 pm in India. */
@@ -80,5 +80,52 @@ describe("loss of pay", () => {
   });
   it("rounds to the rupee", () => {
     assert.equal(lossOfPay(35000, 30, 1), 1167);
+  });
+});
+
+describe("client money", () => {
+  const job = (over: Partial<JobMoneyFacts>): JobMoneyFacts => ({
+    stage: "making",
+    parked: false,
+    agreed: 0,
+    payments: [],
+    events: [],
+    ...over,
+  });
+  const paid = (amount: number, daysAgo: number) => ({ amount, date: new Date(today.getTime() - daysAgo * 86_400_000) });
+
+  it("adds up billed, received and due across jobs", () => {
+    const m = clientMoney(
+      [job({ agreed: 85000, payments: [paid(45000, 20), paid(30000, 8)] }), job({ agreed: 35000 })],
+      today,
+    );
+    assert.deepEqual([m.billed, m.received, m.due, m.jobs], [120000, 75000, 45000, 2]);
+  });
+
+  it("leaves parked jobs out of the money, but not out of when they last paid", () => {
+    const m = clientMoney([job({ agreed: 200000, parked: true, payments: [paid(50000, 3)] }), job({ agreed: 10000 })], today);
+    assert.deepEqual([m.billed, m.received, m.due, m.jobs], [10000, 0, 10000, 1]);
+    assert.equal(m.lastPaid?.toISOString().slice(0, 10), "2026-12-15");
+  });
+
+  it("doesn't let an overpaid job hide another job's balance", () => {
+    const m = clientMoney([job({ agreed: 10000, payments: [paid(12000, 1)] }), job({ agreed: 5000 })], today);
+    assert.equal(m.due, 5000);
+  });
+
+  it("counts a balance as overdue only after 30 days in Done, and says how old it is", () => {
+    const m = clientMoney(
+      [
+        job({ stage: "done", agreed: 85000, payments: [paid(50000, 60)], events: [{ to: "done", at: ago(36) }] }),
+        job({ stage: "done", agreed: 70000, payments: [paid(30000, 40)], events: [{ to: "done", at: ago(12) }] }),
+      ],
+      today,
+    );
+    assert.deepEqual([m.due, m.overdue, m.oldestOverdueDays], [75000, 35000, 36]);
+  });
+
+  it("has nothing overdue and no age when everything is paid", () => {
+    const m = clientMoney([job({ stage: "done", agreed: 5000, payments: [paid(5000, 50)], events: [{ to: "done", at: ago(60) }] })], today);
+    assert.deepEqual([m.due, m.overdue, m.oldestOverdueDays], [0, 0, null]);
   });
 });

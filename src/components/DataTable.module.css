@@ -1,0 +1,84 @@
+/* A section of a page holding one table: a white panel that scrolls sideways on a phone. */
+.panel {
+  overflow-x: auto;
+  padding: 18px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-body);
+}
+
+.table thead th {
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.table tbody td,
+.table tbody th {
+  padding: 13px 12px;
+  text-align: left;
+  font-weight: var(--weight-regular);
+  vertical-align: middle;
+}
+
+.table tbody tr + tr td,
+.table tbody tr + tr th {
+  border-top: 1px solid var(--line-faint);
+}
+
+.table tfoot td,
+.table tfoot th {
+  padding: 14px 12px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: var(--weight-bold);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.soft {
+  color: var(--text-soft);
+}
+
+.strong {
+  font-weight: var(--weight-semibold);
+}
+
+/* A name in the first column that opens its own page. */
+.link {
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  transition: color var(--dur-instant) var(--ease-settle);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 14px 6px;
+  }
+}
