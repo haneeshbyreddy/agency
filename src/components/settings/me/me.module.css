@@ -1,12 +1,17 @@
 /* Me: your own profile and account (SettingsMe board). */
 
 /* Two panels side by side on a laptop, one over the other on a phone. */
+/* Under the headline a part's space away; under an owner's tabs, as close as People's and Agency's. */
 .panels {
-  margin-top: 36px;
+  margin-top: var(--space-part);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 24px;
   align-items: start;
+}
+
+.afterTabs {
+  margin-top: 24px;
 }
 
 .soft {
@@ -16,7 +21,7 @@
 /* ── How the team sees you ────────────────────────────── */
 
 .look {
-  margin-top: 20px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -26,12 +31,12 @@
 .lookChoice {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
 .fields {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .saveArea {
@@ -79,22 +84,22 @@
 }
 
 .bar {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .askLeave {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .signOut {
   margin-top: 20px;
-  padding-top: 18px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .signOut form {

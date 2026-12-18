@@ -17,8 +17,9 @@
   font-size: var(--title-size);
   line-height: var(--display-leading);
   letter-spacing: var(--display-tracking);
-  /* A long job or client name may wrap on a phone; a single long word must too. */
+  /* A long job or client name may wrap on a phone, in even lines; a single long word must too. */
   overflow-wrap: break-word;
+  text-wrap: balance;
   animation: titleIn var(--dur-slow) var(--ease-settle) backwards;
 }
 
@@ -59,7 +60,7 @@
 }
 
 .sentence {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   font-family: var(--font-display);
   font-weight: var(--weight-regular);
   font-size: var(--display-sentence);

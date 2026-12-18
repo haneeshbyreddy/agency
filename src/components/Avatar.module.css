@@ -1,4 +1,4 @@
-/* The border sits outside the size, as in the design: a 40px avatar is 43px across. */
+/* The border sits outside the size, as in the design; each size is set so it measures a step of 4 across: 32, 44, 48, 96. */
 .avatar {
   box-sizing: content-box;
   flex: none;
@@ -20,14 +20,16 @@
   font-size: var(--text-label);
 }
 
+/* 44px across: a row's avatar. */
 .md {
-  width: 40px;
-  height: 40px;
+  width: 41px;
+  height: 41px;
 }
 
+/* 48px across: yours, in the header. */
 .lg {
-  width: 44px;
-  height: 44px;
+  width: 45px;
+  height: 45px;
 }
 
 /* At its largest, on Me: 96px across with its edge, as on the board. */

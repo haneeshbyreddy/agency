@@ -1,11 +1,11 @@
 /* The door's words: the one thing to do, and the quiet lines around it. */
 
 .actions {
-  margin-top: 30px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 18px;
+  gap: 16px;
 }
 
 /* Two buttons side by side sit a little closer. */
@@ -16,8 +16,8 @@
 /* The G in a white disc, on the black Continue with Google. */
 .g {
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -35,7 +35,7 @@
 }
 
 .under {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
 }
 
 .dev {
@@ -44,7 +44,7 @@
 
 /* The welcome moment: Open Home rises once the name is written, in case Home is slow to open itself. */
 .later {
-  margin-top: 30px;
+  margin-top: 32px;
   animation: rise var(--dur-base) var(--ease-settle) calc(var(--dur-slow) * 2) backwards;
 }
 

@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
   font-size: var(--text-small);
   color: var(--text-soft);
   text-align: right;
@@ -51,8 +51,8 @@
 .leaveFields {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .leaveHint {

@@ -38,7 +38,7 @@ export default async function MePage() {
 
       {owner && <SettingsTabs />}
 
-      <div className={styles.panels}>
+      <div className={owner ? `${styles.panels} ${styles.afterTabs}` : styles.panels}>
         <ProfilePanel form={form} />
         <AccountPanel {...account} />
       </div>

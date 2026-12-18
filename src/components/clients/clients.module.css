@@ -6,8 +6,8 @@
 .formBody {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 /* Holds its line, so the buttons don't jump when the note comes and goes. */
@@ -28,8 +28,9 @@
 }
 
 /* ── Sort ───────────────────────────────────────────────── */
+/* The cards' own controls: the part starts here, as Files' search and the settings tabs do. */
 .sort {
-  margin-top: 28px;
+  margin-top: var(--space-part);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -37,25 +38,25 @@
 }
 
 .sortLabel {
-  margin-right: 6px;
+  margin-right: 8px;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
 
 /* No clients at all: where the cards would be. */
 .empty {
-  margin-top: 28px;
+  margin-top: var(--space-part);
 }
 
 /* ── The cards ──────────────────────────────────────────── */
 .grid {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
   /* Never wider than the page on a phone. */
   grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 /* The card fills its row, so the bottom lines of a row line up. */
@@ -71,8 +72,8 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 22px 24px;
+  gap: 16px;
+  padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
   background: var(--paper);
@@ -144,19 +145,13 @@
   margin-left: -8px;
 }
 
+/* The same stage pills as a chip and a table: one size for one job. */
 .stages {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 24px;
-}
-
-/* A card has more room than a chip: its pills are a size up, as the design draws them. */
-.stages > :not(.quiet) {
-  padding: 2px 8px;
-  font-size: var(--text-tag);
-  line-height: 1.4;
 }
 
 .quiet {
@@ -171,7 +166,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 4px 10px;
+  gap: 4px 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line-faint);
   font-size: var(--text-body);

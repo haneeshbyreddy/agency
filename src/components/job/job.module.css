@@ -6,7 +6,6 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  padding-top: 28px;
 }
 
 .heroTitle {
@@ -23,7 +22,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 14px;
+  gap: 12px;
   padding-bottom: 4px;
 }
 
@@ -31,7 +30,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: 12px;
 }
 
 .clientLink {
@@ -47,7 +46,7 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 24px;
-  margin-top: 44px;
+  margin-top: var(--space-part);
 }
 
 .main {
@@ -78,20 +77,20 @@
 }
 
 .hint {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
 
 .after {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .stack {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 /* A line closing up as it goes (GoesAway): what is outside the moving edge is hidden. */
@@ -103,7 +102,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* ── Files ────────────────────────────────────────────── */
@@ -113,7 +112,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: 4px 12px;
   padding-right: 56px;
 }
 
@@ -126,8 +125,9 @@
   min-width: 0;
 }
 
+/* The rows bring their own 12px, so the first name sits where a sentence under a label would. */
 .fileList {
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -152,8 +152,8 @@
 
 /* Where a new file comes in: a dashed edge, like a place to drop something. */
 .addFile {
-  margin-top: 14px;
-  padding: 6px 16px;
+  margin-top: 16px;
+  padding: 4px 16px;
   border: 1.5px dashed var(--control-line);
   border-radius: var(--radius-card);
   color: var(--text-soft);
@@ -172,7 +172,7 @@
 .addFileLine {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: text;
 }
 
@@ -206,7 +206,7 @@
 }
 
 .addFile > [role="alert"] {
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
 /* ── Stage ────────────────────────────────────────────── */
@@ -216,7 +216,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-top: 22px;
+  margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid var(--line-faint);
 }
@@ -236,7 +236,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .moves > [role="alert"] {
@@ -251,34 +251,37 @@
 /* ── Brief and history ────────────────────────────────── */
 
 .briefText {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: var(--text-body);
   line-height: 1.6;
   white-space: pre-line;
   overflow-wrap: break-word;
 }
 
+/* The dates line up down the list. */
 .history {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  margin: 14px 0 0;
+  gap: 12px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
   font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
 }
 
 .history li {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
 }
 
+/* The DueDot's size, in the stage's pastel. */
 .dot {
   flex: none;
   align-self: center;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   border: 1px solid var(--bubble-edge);
   background: var(--tone);
@@ -297,7 +300,7 @@
 
 /* "Show 4 earlier changes" (Fold) sits above the latest lines; open, the earlier ones lead into them. */
 .earlier + .history {
-  margin-top: 11px;
+  margin-top: 12px;
 }
 
 /* ── People ───────────────────────────────────────────── */
@@ -305,7 +308,7 @@
 .people {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
@@ -320,7 +323,7 @@
 .personText {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -349,7 +352,7 @@
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 16px;
 }
 
 .helperSet {
@@ -384,27 +387,19 @@
 
 /* ── Money (owner only) ───────────────────────────────── */
 
-.money {
-  margin-top: 12px;
-}
-
-.onlyYou {
+/* Straddles the panel's top edge, as on the board (doubled, to beat the Bubble's own position: relative). Its lower half sits in the panel's padding, so the label keeps its place, level with the panel beside it. */
+.onlyYou.onlyYou {
   position: absolute;
   left: 20px;
   top: -14px;
 }
 
-/* Room under the "Only you see this" bubble. */
-.money h2 {
-  margin-top: 8px;
-}
-
 .moneyBody {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .overdue {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: var(--text-body);
   font-weight: var(--weight-semibold);
 }
@@ -414,8 +409,8 @@
 }
 
 .paymentsBlock {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--line-faint);
 }
 
@@ -453,23 +448,15 @@
 
 .wide {
   width: 100%;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .payForm {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 /* On a phone the page tightens up, and the Park button lines up on the left under the title. */
 @media (max-width: 640px) {
-  .hero {
-    padding-top: 20px;
-  }
-
-  .columns {
-    margin-top: 32px;
-  }
-
   .inlineForm,
   .heroSide,
   .heroForm {

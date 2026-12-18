@@ -3,12 +3,12 @@
 }
 
 .back {
-  margin-top: 36px;
+  margin-top: 40px;
 }
 
 .actions {
-  margin-top: 36px;
+  margin-top: 40px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }

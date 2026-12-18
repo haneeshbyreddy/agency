@@ -14,11 +14,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
+  gap: 12px;
+  padding: 12px 24px;
   /* The drawer's own radius: a summary inherits from its slot, not from <details>. */
   border-radius: var(--radius-panel);
-  font-size: var(--text-name);
+  font-size: var(--text-body);
   font-weight: var(--weight-semibold);
   list-style: none;
   cursor: pointer;
@@ -71,7 +71,7 @@
 }
 
 .body {
-  padding: 0 20px 14px;
+  padding: 0 24px 16px;
   opacity: 0;
   transition: opacity var(--dur-quick) var(--ease-move);
 }

@@ -7,7 +7,7 @@
 /* A panel that holds a section of a page; stickers and tags hang off its corners. */
 .padded {
   position: relative;
-  padding: 22px 24px;
+  padding: 24px;
 }
 
 .label {
@@ -21,6 +21,6 @@
 
 @media (max-width: 640px) {
   .padded {
-    padding: 20px 18px;
+    padding: 20px;
   }
 }

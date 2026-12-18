@@ -23,7 +23,7 @@ export function PaymentsPanel({ payments }: { payments: ClientPayment[] }) {
   const latest = payments.slice(0, LATEST);
   const older = payments.slice(LATEST);
   return (
-    <Panel as="section" padded aria-labelledby="client-payments-title" className={styles.payments}>
+    <Panel as="section" padded aria-labelledby="client-payments-title">
       <Bubble className={styles.onlyYou}>Only you see this</Bubble>
       <PanelLabel id="client-payments-title">Payments</PanelLabel>
       {payments.length === 0 ? (

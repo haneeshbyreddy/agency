@@ -5,7 +5,7 @@ import { closePersonLogin, reopenPersonLogin } from "@/app/(app)/settings/people
 import { Button } from "@/components/Button";
 import { FormError, fieldStyles } from "@/components/Field";
 import { Panel, PanelLabel } from "@/components/Panel";
-import { SaveButton, Sheet, useSave } from "@/components/form";
+import { SaveButton, Sheet, sheetStyles, useSave } from "@/components/form";
 import { parseIsoDay } from "@/lib/dates";
 import { handoverHint, handoverSentence, lastDayHint } from "@/lib/person";
 import { useOwnWrites } from "./OwnWrites";
@@ -92,10 +92,10 @@ function CloseSheet({ personId, name, login, onClose }: { personId: string; name
 
   return (
     <form onSubmit={submit} aria-labelledby={titleId} noValidate>
-      <h2 id={titleId} className={styles.sheetTitle}>
+      <h2 id={titleId} className={sheetStyles.title}>
         Before {name}&apos;s login closes.
       </h2>
-      <p className={styles.sheetText}>{handoverSentence(name, login.leads.length, login.helps)}</p>
+      <p className={sheetStyles.text}>{handoverSentence(name, login.leads.length, login.helps)}</p>
 
       {login.leads.length > 0 && (
         <ul className={styles.handovers}>

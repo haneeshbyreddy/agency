@@ -5,14 +5,14 @@
 .choices {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .choice {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  padding: 14px 16px;
+  padding: 16px;
   border: 1px solid var(--control-line);
   border-radius: var(--radius-card);
   background: var(--paper);
@@ -26,7 +26,7 @@
 
 /* The chosen card: a heavier ink edge, with the padding giving back the half pixel so nothing shifts. */
 .choice:has(input:checked) {
-  padding: 13.5px 15.5px;
+  padding: 15.5px;
   border: 1.5px solid var(--ink);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .choiceHint {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 /* ── Segmented pills ─────────────────────────────────── */
@@ -90,7 +90,7 @@
   justify-content: center;
   height: 40px;
   min-width: 52px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--control-line);
   border-radius: var(--radius-pill);
   background: var(--paper);
@@ -168,6 +168,33 @@
   padding: 28px;
 }
 
+/*
+ * A big title inside a sheet ("Before Anjali's login closes.") or where a
+ * form's result takes its panel ("Neha is on the list."), and the sentence
+ * under it. The display face at the summary-figure size: it is the panel's edge.
+ */
+.sheetTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-section);
+  text-wrap: balance;
+}
+
+.sheetTitle:focus {
+  outline: none;
+}
+
+.sheetText {
+  max-width: 60ch;
+  margin: 8px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
 @keyframes sheetIn {
   from {
     opacity: 0;
@@ -186,14 +213,14 @@
 .saveColumn {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .saveRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   /* As tall as a button, so "Saved" takes its place without the panel jumping. */
   min-height: 44px;
 }
@@ -210,7 +237,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  padding: 16px 18px;
+  padding: 16px;
   border: 1px solid var(--ink);
   border-radius: var(--radius-card);
   background: var(--paper);

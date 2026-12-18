@@ -233,3 +233,29 @@ One pass over every screen for the same thing drawn or said the same way. Each c
 | The head row on nav and settings pages | One row (`pageHeadStyles`), with the side note under the headline on a phone | Seven pages each had a copy with gaps of 16 to 24px and three bottom paddings. |
 | The Office month links, a client's "See all files", the door's development link | TextLink: ink, underlined, small and semibold | Each was hand-drawn; the door's was soft, the rest ink. |
 | Closed logins and Parked | One Drawer | The same dashed drawer was written twice. |
+
+## Polish, layout and type (19 December 2026)
+
+One pass over every screen for hierarchy, rhythm, type, measure and alignment, at laptop and phone widths. Nothing new is shown; the calls that change how something sits or reads:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The space between the parts of a page | One token, `--space-part`: 48px (40px on a phone), from the head to the first part and between parts, on every screen | It was 32 to 56px, page by page. One value used everywhere, with its own phone step, is what a token is for. It isn't a scale: every other space is a plain step of 4. |
+| Controls that belong to a list: Clients' sort pills, Files' search, the settings tabs | They start their part, a part's space under the headline, and sit 24px over what they control | The tabs were 28px under the headline and 24px or 36px over the panels; now tabs, sort and search work one way. |
+| The 4px rhythm | Every margin, padding, gap, inset and fixed height steps by 4, snapped to the nearest step that kept the look. Left as they are: 1px and 1.5px edges and the half pixels that make up for them, radii, bubble tails, the tilted tags' and stickers' offsets, the rail through the stage tags, widths | An even rhythm reads as calm; 6, 10, 14, 18 and 22px had crept in everywhere. |
+| Pills (stage, role, Final, Today) | 2px above and below their words, 8px at the sides; speech bubbles 4px by 12px | Pills are drawn to their type: a 4px step would make every pill a size heavier. The one half step kept. |
+| The header and the door's bar | Both 88px: 20px above and below the 48px avatar | They were 91px and 88px; the door wears the same frame. |
+| Avatars | Measured across with their edge: 32, 44, 48 and 96px (were 32, 43, 47, 96) | Fixed heights on the rhythm; a row's avatar grows by a pixel. |
+| Panel padding | 24px all round (20px on a phone). A table's words, a file list, Home's rows and the Parked and Closed logins drawers start 24px in too | Words in neighbouring panels started at 20, 22, 24 or 36px from the edge. |
+| A table inside a padded panel (Office's money and pay, a client's payments, holidays) | Reaches 12px into the panel's padding, so its words line up with the panel's label; the pay run sits in an ordinary 24px panel | The words sat 12px further in than the label above them. |
+| "Only you see this" on a job's Money and a client's Payments | Straddles the panel's top edge, as the board draws it; the panel's top and label are level with the panel beside it | A rule-order slip had the bubble sitting inside the panel, pushing its label down, and the panel was set 12px lower than Files beside it. |
+| The same gaps for the same jobs inside a panel | Label to content 16px (a file list 8px, its rows bring 12); fields 16px apart, across and down; a label, its field and its hint 8px; buttons side by side 12px; a faint rule 20px from what's above and below; a section title to its panel 20px | They ran from 10 to 22px for the same job. |
+| Type sizes | The Parked and Closed logins drawers read at 14px (were 15, a person's name); the dates under the stage track at 13px (were 12, bubbles and a chip's second line); a client card's stage pills are the 11.5px pills of a chip and a table (were 12) | One size per job, from §3. |
+| Tabular figures | Every number in a table, and the dates down How it moved | Amounts, counts and dates line up in their columns. |
+| Measure and wrapping | Titles and headlines balance their lines; every paragraph wraps `pretty`, so it never ends on one word; a sentence in a panel stops at 60ch, about 70 characters (the pay run's explanation, a leave request, closing a login, the sheet) | The pay run's explanation ran to 100 characters a line. One-line notes under a panel keep their line. |
+| The squint test on Job | Record payment is outlined, not black | The black button is the one next action (Start making, Send to client, Client approved). A full-width black button in the side column read before it. |
+| Job chips | 220px wide (were 214) | On the rhythm, and wide enough that the stage pill's 8px sides don't push "January Instagram grid" onto two lines. |
+| The attendance grid | 24px days, 4px apart: a day every 28px, the page's own grid; a person every 32px as before | 26px days 2px apart, with 6px between rows, sat off the rhythm. |
+| The sheet's title and Invite's "Neha is on the list." | One style, `sheetStyles` from the form pieces | They were copies of each other. |
+| The space around "← People" and the crumbs | The line keeps it: 24px above and below (20px on a phone), on Job, a client, a person and Invite | Invite and a person each set their own, and the crumbs sat 4px nearer the header than "← People". |
+| Notes under a panel (Office's grid note, People's footnote) | Start at the panel's edge, 12px under it | People's was inset by 4px. |

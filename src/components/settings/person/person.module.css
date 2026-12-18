@@ -2,13 +2,13 @@
 
 /* ── The top ─────────────────────────────────────────── */
 
+/* Under "← People", which keeps the space above it (Crumbs.module.css). */
 .hero {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
-  padding-top: 18px;
+  gap: 24px;
 }
 
 .heroTitle {
@@ -22,7 +22,7 @@
 
 .side {
   margin: 0;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
@@ -30,7 +30,7 @@
 /* ── Panels ──────────────────────────────────────────── */
 
 .grid {
-  margin-top: 40px;
+  margin-top: var(--space-part);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
   gap: 24px;
@@ -52,7 +52,7 @@
 /* ── Profile ─────────────────────────────────────────── */
 
 .fields {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .formEnd {
@@ -71,11 +71,11 @@
 /* ── Pay and paid leave ──────────────────────────────── */
 
 .figureRow {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px 12px;
+  gap: 8px 12px;
 }
 
 .figure {
@@ -109,17 +109,17 @@
 }
 
 .links {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 8px 16px;
   min-height: 28px;
 }
 
 /* A form opened in place: an ink edge says "you're changing this now". */
 .box {
-  margin-top: 18px;
+  margin-top: 16px;
   padding: 16px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-card);
@@ -133,11 +133,10 @@
 
 .boxFields {
   margin-top: 12px;
-  gap: 12px;
 }
 
 .boxHint {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .boxEnd {
@@ -154,7 +153,7 @@
 
 /* The pills sit level with the field beside them, under its label's line. */
 .adjustRow > [role="radiogroup"] {
-  margin-top: 25px;
+  margin-top: 24px;
 }
 
 .daysField {
@@ -181,29 +180,14 @@
 }
 
 .loginBody {
-  margin: 10px 0 0;
+  max-width: 60ch;
+  margin: 8px 0 0;
   font-size: var(--text-body);
   line-height: 1.55;
-}
-
-.sheetTitle {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--weight-regular);
-  font-size: var(--display-figure);
-  line-height: 1.05;
-  letter-spacing: var(--tracking-section);
-}
-
-.sheetText {
-  margin: 10px 0 0;
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--text-soft);
 }
 
 .handovers {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -216,7 +200,7 @@
   grid-template-columns: minmax(0, 1fr) 200px;
   gap: 12px;
   align-items: center;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
 }
@@ -235,17 +219,13 @@
 }
 
 .sheetProblem {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 @media (max-width: 640px) {
   /* A long tag tilts down over a 64px name: give it a few more pixels so the letters stay whole. */
   .hero .heroTitle {
     --title-top: 32px;
-  }
-
-  .grid {
-    margin-top: 32px;
   }
 
   .handover {

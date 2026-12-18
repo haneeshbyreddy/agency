@@ -37,7 +37,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 16px;
 }
 
 .saveLine + [role="alert"] {
@@ -62,7 +62,7 @@
 
 .monthSelect {
   height: 36px;
-  padding: 0 10px 0 14px;
+  padding: 0 12px 0 16px;
   border: 1px solid var(--control-line);
   border-radius: var(--radius-pill);
   background: var(--paper);
@@ -85,7 +85,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 16px 20px;
+  gap: 16px 24px;
 }
 
 .preview {
@@ -120,7 +120,7 @@
 }
 
 .holidays {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .holidayDay {
@@ -139,15 +139,15 @@
 }
 
 .addRow {
-  margin-top: 14px;
+  margin-top: 16px;
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr) auto;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
   align-items: end;
-  gap: 10px;
+  gap: 12px;
 }
 
 .addRow + [role="alert"] {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* ── Pay ── */
@@ -166,15 +166,16 @@
   gap: 16px;
 }
 
+/* A label, its field and its note, 8px apart, as in Field. */
 .pair > div {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
 .pair .planned {
-  margin-top: 2px;
+  margin-top: 0;
 }
 
 /* A number with its unit inside the field: "12 days". */
@@ -190,7 +191,7 @@
 .unit {
   position: absolute;
   top: 50%;
-  right: 18px;
+  right: 16px;
   transform: translateY(-50%);
   color: var(--text-soft);
   pointer-events: none;
@@ -217,7 +218,7 @@
 .carryInput {
   width: 72px;
   height: 36px;
-  padding: 0 14px;
+  padding: 0 12px;
   text-align: center;
 }
 

@@ -63,7 +63,7 @@ export function RecordPayment({ jobId, today }: { jobId: string; today: string }
         </form>
       ) : (
         <>
-          <Button ref={opener} variant="primary" className={styles.wide} onClick={() => setOpen(true)}>
+          <Button ref={opener} variant="secondary" className={styles.wide} onClick={() => setOpen(true)}>
             Record payment
           </Button>
           <p className={styles.hint}>Amount, date and mode. No invoice, no GST.</p>

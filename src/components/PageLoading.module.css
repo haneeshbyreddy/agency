@@ -43,13 +43,13 @@
 /* Stands in for a nav page's headline and the bubble over it. */
 .tagBar {
   width: 150px;
-  height: 26px;
+  height: 24px;
   border-radius: var(--radius-pill);
   background: var(--line);
 }
 
 .headlineBar {
-  margin-top: 10px;
+  margin-top: 8px;
   width: min(640px, 85%);
   height: calc(var(--display-headline) * 1.15);
   border-radius: var(--radius-panel);
@@ -57,9 +57,9 @@
 }
 
 .sentence {
-  margin-top: 26px;
+  margin-top: 24px;
   width: min(520px, 80%);
-  height: 26px;
+  height: 28px;
   border-radius: var(--radius-tag);
   background: var(--line);
 }

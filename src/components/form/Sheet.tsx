@@ -52,3 +52,6 @@ export function Sheet({ open, onClose, label, children }: Props) {
     </dialog>
   );
 }
+
+/** The sheet's big title and the sentence under it; a form's result that takes its panel ("Neha is on the list.") uses the same. */
+export const sheetStyles = { title: styles.sheetTitle, text: styles.sheetText };

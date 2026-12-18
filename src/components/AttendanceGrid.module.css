@@ -6,9 +6,10 @@
   min-width: 1080px;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: 2px 6px;
+  /* A day every 28px across, the page's own grid; a person every 32px down. */
+  border-spacing: 4px 8px;
   /* Cancel the spacing around the outside, so the panel's padding is the edge. */
-  margin: -6px -2px;
+  margin: -8px -4px;
 }
 
 .name {
@@ -24,17 +25,17 @@
 
 /*
  * The browser puts the row spacing on both sides of the head/body boundary
- * (12px, not 6): the head row is 6px shorter and drawn 6px lower, so the day
- * numbers sit 6px above the first row, as in the design.
+ * (16px, not 8): the head row is drawn 8px lower, so the day numbers sit 8px
+ * above the first row.
  */
 .dayHead,
 .sumHead {
   position: relative;
-  top: 6px;
+  top: 8px;
 }
 
 .dayHead {
-  width: 26px;
+  width: 24px;
   height: 28px;
   padding: 0;
   vertical-align: bottom;
@@ -58,7 +59,7 @@
 }
 
 .todayTag > span {
-  padding: 2px 7px;
+  padding: 2px 8px;
   font-size: var(--text-label);
 }
 
@@ -73,7 +74,7 @@
 }
 
 .day {
-  width: 26px;
+  width: 24px;
   padding: 0;
 }
 
@@ -91,8 +92,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   padding: 0;
   border: 0;

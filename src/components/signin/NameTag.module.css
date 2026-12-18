@@ -26,7 +26,7 @@
 }
 
 .im {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: var(--text-body);
   font-weight: var(--weight-bold);
   line-height: 1.2;
@@ -38,7 +38,7 @@
   height: 156px;
   display: flex;
   align-items: center;
-  padding: 0 30px;
+  padding: 0 28px;
   border: 1.5px solid var(--ink);
   border-top: 0;
   border-radius: 0 0 var(--radius-panel) var(--radius-panel);
@@ -52,8 +52,8 @@
   position: absolute;
   right: -1px;
   bottom: -1px;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-top: 1.5px solid var(--ink);
   border-left: 1.5px solid var(--ink);
   border-radius: var(--radius-card) 0 var(--radius-panel) 0;
@@ -143,12 +143,12 @@
   }
 
   .top {
-    padding: 16px 22px 12px;
+    padding: 16px 20px 12px;
   }
 
   .body {
     height: 120px;
-    padding: 0 22px;
+    padding: 0 20px;
   }
 
   .blank {

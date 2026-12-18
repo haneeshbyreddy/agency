@@ -3,6 +3,6 @@ export { ChoiceCards, type Choice } from "./ChoiceCards";
 export { ConflictNote } from "./ConflictNote";
 export { SaveButton, Saved, fieldProblem } from "./SaveButton";
 export { Segmented } from "./Segmented";
-export { Sheet } from "./Sheet";
+export { Sheet, sheetStyles } from "./Sheet";
 export { TextField } from "./TextField";
 export { useSave, type SaveOutcome, type SaveState } from "./useSave";

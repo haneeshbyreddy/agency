@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/Crumbs";
 import { PageHead } from "@/components/PageHead";
 import { InviteForm } from "@/components/settings/people/InviteForm";
-import styles from "@/components/settings/people/people.module.css";
 import { agencyToday, isoDay } from "@/lib/dates";
 import { requireOwner } from "@/lib/viewer";
 
@@ -18,7 +17,7 @@ export default async function InvitePage() {
   return (
     <>
       <BackLink href="/settings/people">People</BackLink>
-      <section className={styles.inviteHead} aria-label="Add someone">
+      <section aria-label="Add someone">
         <PageHead name="Add someone" tag="Settings · only owners">
           Add someone to the list.
         </PageHead>

@@ -68,14 +68,14 @@
 
 .large {
   height: 56px;
-  padding: 0 30px;
+  padding: 0 28px;
   font-size: var(--text-button-large);
 }
 
 /* Sort and filter pills: "A to Z", "Video", "Final only". */
 .small {
   height: 36px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: var(--text-small);
 }
 

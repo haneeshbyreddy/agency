@@ -17,7 +17,7 @@
 /* ── Two panels: leave, and money due ─────────────────── */
 
 .panels {
-  margin-top: 52px;
+  margin-top: var(--space-part);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
   gap: 24px;
@@ -27,7 +27,7 @@
 .padded {
   position: relative;
   min-width: 0;
-  padding: 22px 24px;
+  padding: 24px;
 }
 
 /* A sticker half off a panel's corner. */
@@ -78,7 +78,7 @@
 .askLines {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -93,6 +93,7 @@
 }
 
 .askHelp {
+  max-width: 60ch;
   margin: 16px 0 0;
   font-size: var(--text-body);
   line-height: 1.55;
@@ -101,12 +102,12 @@
 .askActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .askError {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* The last request sits close to the note under it, as in the design. */
@@ -119,6 +120,7 @@
 }
 
 .leaveNote {
+  max-width: 60ch;
   margin: 0;
   font-size: var(--text-small);
   line-height: 1.5;
@@ -126,8 +128,8 @@
 }
 
 .subLabel {
-  margin: 22px 0 0;
-  padding-top: 18px;
+  margin: 20px 0 0;
+  padding-top: 20px;
   border-top: 1px solid var(--line-faint);
   font-size: var(--text-label);
   font-weight: var(--weight-bold);
@@ -146,7 +148,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 10px;
+  gap: 4px 12px;
   padding: 8px 0;
   font-size: var(--text-body);
 }
@@ -166,11 +168,11 @@
 
 /* Money due */
 .moneyHead {
-  margin-top: 14px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* A big summary figure: the display face, at the edge of a panel, never in its rows. */
@@ -207,7 +209,7 @@
 /* ── A big section: title, then its panel ─────────────── */
 
 .section {
-  margin-top: 56px;
+  margin-top: var(--space-part);
   /* "Open December pay" lands with the title in view, not under the header's edge. */
   scroll-margin-top: 24px;
 }
@@ -217,7 +219,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 14px 24px;
+  gap: 16px 24px;
 }
 
 .titleGroup {
@@ -237,11 +239,11 @@
 }
 
 .sectionBody {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .sectionNote {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
@@ -254,8 +256,8 @@
 /* ── Who came in ──────────────────────────────────────── */
 
 .gridPanel {
-  margin-top: 18px;
-  padding: 22px 20px;
+  margin-top: 20px;
+  padding: 24px;
   overflow-x: auto;
 }
 
@@ -271,7 +273,7 @@
 .key {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 /* Each swatch is a small copy of the day it explains. */
@@ -341,8 +343,9 @@
   }
 }
 
+/* The title, the hint and each choice's words start 12px in, one edge. */
 .menuTitle {
-  margin: 0 4px 8px;
+  margin: 0 12px 8px;
   font-size: var(--text-label);
   font-weight: var(--weight-bold);
   letter-spacing: var(--label-tracking);
@@ -351,7 +354,7 @@
 }
 
 .menuHint {
-  margin: 0 4px 8px;
+  margin: 0 12px 8px;
   font-size: var(--text-small);
   line-height: 1.4;
   color: var(--text-soft);
@@ -360,17 +363,16 @@
 .menuChoices {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-bottom: 2px;
+  gap: 4px;
 }
 
 .choice {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   height: 36px;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 0;
   border-radius: var(--radius-tag);
   background: transparent;
@@ -424,7 +426,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -434,7 +436,7 @@
 .stepItem {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stepArrow {
@@ -443,7 +445,7 @@
 
 .step {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border: 1px solid var(--control-line);
   border-radius: var(--radius-tag-small);
   background: var(--paper);
@@ -470,25 +472,26 @@
   border-color: var(--ink);
 }
 
+/* A panel like any other: the table reaches into its padding (DataTable), the foot doesn't. */
 .payPanel {
-  margin-top: 18px;
-  padding: 18px 12px;
+  margin-top: 20px;
+  padding: 24px;
 }
 
+/* Under the Total row's line, the way the rows above sit under theirs. */
 .payFoot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 24px;
-  margin: 18px 12px 0;
-  padding-top: 16px;
+  gap: 16px 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
 .payTotal {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .payCaption {
@@ -498,6 +501,7 @@
 
 .payExplain {
   flex: 1 1 280px;
+  max-width: 60ch;
   margin: 0;
   font-size: var(--text-small);
   line-height: 1.5;
@@ -509,6 +513,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+  margin-left: auto;
 }
 
 .paidTag {
@@ -531,23 +536,18 @@
     max-width: none;
   }
 
-  .padded {
-    padding: 20px 18px;
-  }
-
-  .gridPanel {
-    padding: 22px 14px;
-  }
-
+  .padded,
+  .gridPanel,
   .payPanel {
-    padding: 14px 6px;
-  }
-
-  .payFoot {
-    margin: 18px 6px 0;
+    padding: 20px;
   }
 
   .payAction {
     align-items: flex-start;
+    margin-left: 0;
+  }
+
+  .payOpens {
+    text-align: left;
   }
 }

@@ -1,8 +1,9 @@
+/* The line above a title (crumbs, or "← People"): 24px under the header and 24px over the title's tag, 20px each on a phone. */
 .crumbs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 20px;
+  margin: 24px 0;
   font-size: var(--text-small);
   color: var(--text-soft);
 }
@@ -27,12 +28,14 @@
 }
 
 .back {
-  display: inline-block;
-  margin-top: 28px;
+  display: block;
+  width: fit-content;
+  margin: 24px 0;
 }
 
 @media (max-width: 640px) {
+  .crumbs,
   .back {
-    margin-top: 20px;
+    margin: 20px 0;
   }
 }

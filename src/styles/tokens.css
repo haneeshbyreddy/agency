@@ -107,6 +107,8 @@
   --page-width: 1280px;
   --page-gutter: 40px;
   --grid-size: 28px;
+  /* The space that sets the parts of a page apart (the head, the owner's strip, a section): the same on every screen. Every other space steps by 4px. */
+  --space-part: 48px;
 }
 
 /*
@@ -124,5 +126,6 @@
     --display-wordmark: 32px;
     --display-sentence: 26px;
     --page-gutter: 20px;
+    --space-part: 40px;
   }
 }

@@ -41,6 +41,11 @@ input {
   font: inherit;
 }
 
+/* A sentence doesn't leave one word on its last line. Titles and headlines balance instead (their own rules). */
+p {
+  text-wrap: pretty;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

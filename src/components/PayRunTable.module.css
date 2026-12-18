@@ -7,7 +7,7 @@
 /* "Joined 14 Dec": quiet, under the name. */
 .note {
   display: block;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: var(--text-small);
   font-weight: var(--weight-regular);
   color: var(--text-soft);

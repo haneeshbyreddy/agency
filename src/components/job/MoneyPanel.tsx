@@ -26,7 +26,7 @@ export function MoneyPanel({ jobId, money }: { jobId: string; money: JobMoney })
           : { figure: formatRupees(-balance), caption: `paid over the ${formatRupees(agreed)} agreed` };
 
   return (
-    <Panel as="section" padded aria-labelledby="money-title" className={styles.money}>
+    <Panel as="section" padded aria-labelledby="money-title">
       <Bubble className={styles.onlyYou}>Only you see this</Bubble>
       <Sticker name="money" className={styles.corner} style={{ right: -14, top: -26 }} />
       <PanelLabel id="money-title">Money</PanelLabel>

@@ -1,6 +1,6 @@
 .track {
   position: relative;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .steps {
@@ -14,7 +14,7 @@
   text-align: center;
 }
 
-/* The rail the stages sit on, from the middle of the first to the middle of the last. */
+/* The rail the stages sit on, from the middle of the first to the middle of the last, through the middle of the 28px tags (8px down). */
 .steps::before {
   content: "";
   position: absolute;
@@ -30,7 +30,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding-top: 10px;
+  padding-top: 8px;
   min-width: 0;
 }
 
@@ -38,8 +38,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 4px;
+  padding: 4px 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-tag-small);
   background-color: var(--tone);
@@ -56,13 +56,13 @@
 }
 
 .note {
-  font-size: var(--text-tag);
+  font-size: var(--text-small);
   color: var(--text-soft);
 }
 
 /* Not reached yet: an empty dashed outline. */
 .ahead .tag {
-  padding: 2.5px 9.5px;
+  padding: 3.5px 11.5px;
   border: 1.5px dashed var(--control-line);
   background-color: var(--paper);
   color: var(--text-soft);
@@ -75,7 +75,7 @@
 }
 
 .current .tag {
-  padding: 9px 16px;
+  padding: 8px 16px;
   border-color: var(--ink);
   border-radius: var(--radius-tag);
   font-size: var(--text-body);
@@ -105,7 +105,7 @@
 .loop {
   position: relative;
   margin-top: 8px;
-  padding-top: 34px;
+  padding-top: 32px;
   color: var(--ink);
 }
 
@@ -114,7 +114,7 @@
   top: 0;
   left: 37.5%;
   width: 25%;
-  height: 30px;
+  height: 28px;
   overflow: visible;
 }
 
@@ -156,11 +156,11 @@
   }
 
   .current .tag {
-    padding: 6px 12px;
+    padding: 4px 12px;
   }
 
   .loop {
-    margin-top: 14px;
+    margin-top: 16px;
     padding-top: 0;
   }
 

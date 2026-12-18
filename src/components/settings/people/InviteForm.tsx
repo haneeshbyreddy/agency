@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { invite, type InviteResult } from "@/app/(app)/settings/people/actions";
 import { Button, ButtonLink } from "@/components/Button";
 import { FormError, fieldStyles } from "@/components/Field";
-import { ChoiceCards, SaveButton, TextField, fieldProblem, useSave } from "@/components/form";
+import { ChoiceCards, SaveButton, TextField, fieldProblem, sheetStyles, useSave } from "@/components/form";
 import { Panel, PanelLabel } from "@/components/Panel";
 import styles from "./people.module.css";
 
@@ -118,10 +118,10 @@ function AddedNote({ added }: { added: Added }) {
 
   return (
     <Panel as="section" padded className={styles.added} aria-labelledby={`${ids}-title`}>
-      <h2 id={`${ids}-title`} ref={heading} tabIndex={-1} className={styles.addedTitle}>
+      <h2 id={`${ids}-title`} ref={heading} tabIndex={-1} className={sheetStyles.title}>
         {added.name} is on the list.
       </h2>
-      <p className={styles.addedText}>
+      <p className={sheetStyles.text}>
         Send this to {added.name} on WhatsApp. They show as Invited until they first sign in.
       </p>
       <div id={`${ids}-note`} className={styles.note} aria-label={`The note for ${added.name}`} role="note">

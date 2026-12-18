@@ -1,7 +1,7 @@
 /* Owner strip card. May tilt up to 1°; the sticker sits half off a corner. */
 .card {
   position: relative;
-  padding: 20px 22px;
+  padding: 20px 24px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -16,7 +16,7 @@
 }
 
 .caption {
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: var(--text-body);
   color: var(--text-soft);
 }

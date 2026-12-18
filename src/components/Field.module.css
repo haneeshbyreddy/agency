@@ -1,7 +1,8 @@
+/* A label, its field and its hint, 8px apart. */
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -37,8 +38,9 @@
   padding-right: 12px;
 }
 
+/* Its words start where an input's do. */
 .textarea {
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-card);
   line-height: 1.6;
   resize: vertical;
@@ -86,19 +88,20 @@
   grid-column: 1 / -1;
 }
 
-/* A row of fields that wraps on a phone. */
+/* A row of fields that wraps on a phone: fields are 16px apart, across or down. */
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 12px;
+  gap: 16px;
 }
 
+/* Buttons side by side, 12px apart. */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 /* Errors are ink and bold, never red. */

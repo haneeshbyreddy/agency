@@ -8,7 +8,6 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  padding-top: 28px;
 }
 
 .heroTitle {
@@ -20,7 +19,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 14px;
+  gap: 12px;
   padding-bottom: 4px;
 }
 
@@ -36,8 +35,8 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .formHint {
@@ -48,14 +47,14 @@
 /* ── Money (owner only) ──────────────────────────────── */
 
 .money {
-  margin-top: 48px;
+  margin-top: var(--space-part);
 }
 
 .cards {
   margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 20px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -63,7 +62,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   padding: 8px 4px;
 }
 
@@ -101,7 +100,7 @@
 /* ── Jobs ─────────────────────────────────────────────── */
 
 .jobs {
-  margin-top: 56px;
+  margin-top: var(--space-part);
 }
 
 .sectionHead {
@@ -109,7 +108,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 14px 24px;
+  gap: 16px 24px;
 }
 
 .sectionTitle {
@@ -127,7 +126,7 @@
 }
 
 .tableSlot {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 /* Finished work reads a little lighter than work in progress. */
@@ -163,7 +162,7 @@ a.doneJob {
 /* ── Files and payments, side by side ─────────────────── */
 
 .bottom {
-  margin-top: 40px;
+  margin-top: var(--space-part);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
   gap: 24px;
@@ -180,7 +179,7 @@ a.doneJob {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: 4px 12px;
   padding-right: 56px;
 }
 
@@ -190,7 +189,7 @@ a.doneJob {
 }
 
 .search {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .searchInput {
@@ -206,7 +205,7 @@ a.doneJob {
 }
 
 .listLabel {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
 }
@@ -225,26 +224,18 @@ a.doneJob {
 }
 
 .filesEmpty {
-  margin-top: 6px;
-}
-
-/* Room for the "Only you see this" bubble on its top edge. */
-.payments {
-  margin-top: 12px;
-}
-
-.payments h2 {
   margin-top: 8px;
 }
 
-.onlyYou {
+/* Straddles the panel's top edge, as on the board (doubled, to beat the Bubble's own position: relative). Its lower half sits in the panel's padding, so the label keeps its place, level with the panel beside it. */
+.onlyYou.onlyYou {
   position: absolute;
   left: 20px;
   top: -14px;
 }
 
 .paymentsTable {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .rowLink {
@@ -260,23 +251,7 @@ a.doneJob {
 
 /* On a phone the page tightens up, and the buttons line up on the left under the name. */
 @media (max-width: 640px) {
-  .hero {
-    padding-top: 20px;
-  }
-
   .heroSide {
     align-items: flex-start;
-  }
-
-  .money {
-    margin-top: 36px;
-  }
-
-  .jobs {
-    margin-top: 44px;
-  }
-
-  .bottom {
-    margin-top: 32px;
   }
 }
