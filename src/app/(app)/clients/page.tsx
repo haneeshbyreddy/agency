@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Divider } from "@/components/Divider";
 import { EmptyState } from "@/components/EmptyState";
 import { Highlight } from "@/components/Highlight";
-import { PageTitle } from "@/components/PageTitle";
+import { PageHead } from "@/components/PageHead";
 import { ClientCard } from "@/components/clients/ClientCard";
 import { ClientGrid } from "@/components/clients/ClientGrid";
 import { NewClient } from "@/components/clients/NewClient";
@@ -55,15 +54,14 @@ export default async function ClientsPage() {
     <>
       <NewClient
         title={
-          <PageTitle title="Clients." tag={page.tag} tagAt={2}>
+          <PageHead name="Clients" tag={page.tag}>
             <Sentence sentence={page.sentence} />
-          </PageTitle>
+          </PageHead>
         }
         hint={viewer.role === "owner" ? "Money lines show only for you" : null}
         existing={rows.map((r) => ({ id: r.id, name: r.name }))}
       />
 
-      <Divider />
       {page.cards.length > 0 ? (
         <ClientGrid orders={page.orders} items={page.cards.map((card) => ({ id: card.id, card: <ClientCard card={card} /> }))} />
       ) : (

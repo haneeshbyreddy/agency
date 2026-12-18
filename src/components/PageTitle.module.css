@@ -58,13 +58,6 @@
   animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
 }
 
-@media (max-width: 640px) {
-  .tagEnd {
-    left: auto;
-    right: 0;
-  }
-}
-
 .sentence {
   margin: 22px 0 0;
   font-family: var(--font-display);

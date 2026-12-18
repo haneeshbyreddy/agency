@@ -35,6 +35,27 @@
   height: calc(var(--display-name) * 0.86);
 }
 
+/* A nav page's headline starts higher: it has no crumbs above it. */
+.headlineMode {
+  padding-top: 40px;
+}
+
+/* Stands in for a nav page's headline and the bubble over it. */
+.tagBar {
+  width: 150px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.headlineBar {
+  margin-top: 10px;
+  width: min(640px, 85%);
+  height: calc(var(--display-headline) * 1.15);
+  border-radius: var(--radius-panel);
+  background: var(--line);
+}
+
 .sentence {
   margin-top: 26px;
   width: min(520px, 80%);

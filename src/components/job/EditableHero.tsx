@@ -24,7 +24,7 @@ type Props = Pick<JobData, "title" | "deadline" | "clientName" | "tag" | "when">
 
 type Mode = "view" | "rename" | "deadline";
 
-/** "Today.", "Clients.": page titles end in a full stop. A job's name does too. */
+/** "Lost.", "Stuck.": big titles end in a full stop. A job's name does too. */
 const withStop = (title: string) => (/[.!?]$/.test(title) ? title : `${title}.`);
 
 /** Escape puts it back as it was. */

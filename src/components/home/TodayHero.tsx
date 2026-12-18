@@ -5,8 +5,7 @@ import { markIn, type MarkInResult } from "@/app/(app)/actions";
 import { Bubble } from "@/components/Bubble";
 import { Button, LinkButton } from "@/components/Button";
 import { Highlight } from "@/components/Highlight";
-import { PageTitle, titleOffset } from "@/components/PageTitle";
-import { Sticker } from "@/components/Sticker";
+import { PageHead } from "@/components/PageHead";
 import type { MyLeave, YouToday } from "@/lib/home";
 import { durationToken, prefersReducedMotion } from "@/lib/motion";
 import { AskLeaveForm } from "./AskLeave";
@@ -21,7 +20,7 @@ type Props = {
 };
 
 /**
- * "Today." and the one ask: mark in.
+ * The top of Home: the date, and the one ask: mark in.
  * When it's done the pink erases right to left, the sentence fades to its new
  * words, and the button becomes a quiet "In at 9:42". No toast, no confetti.
  */
@@ -81,14 +80,13 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
   return (
     <>
       <section className={styles.hero} aria-label="Today">
-        <PageTitle
-          title="Today."
+        <PageHead
+          name="Today"
           tag={todayLabel}
-          tagAt={1.667}
-          // The star sits on the title, between the d and the y; it scales with it.
-          sticker={<Sticker name="star" className={styles.star} style={titleOffset(1.547, 0.267)} />}
+          // The star (today) lands beside the date.
+          sticker="star"
           live
-          sentenceClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
+          headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
         >
           {onLeave ? (
             "You're on leave today."
@@ -103,7 +101,7 @@ export function TodayHero({ todayLabel, you, meta, leave, ownerName }: Props) {
           ) : (
             `You marked in at ${markedAt}.`
           )}
-        </PageTitle>
+        </PageHead>
 
         <div className={styles.side}>
           {onLeave ? (

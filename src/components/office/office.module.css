@@ -1,4 +1,4 @@
-/* ── The title and the one button ─────────────────────── */
+/* ── The headline and the one button ──────────────────── */
 
 .hero {
   display: flex;
@@ -26,9 +26,12 @@
   padding-bottom: 4px;
 }
 
+/* Wraps to two short lines rather than taking width from the headline. */
 .heroNote {
+  max-width: 260px;
   font-size: var(--text-small);
   color: var(--text-soft);
+  text-align: right;
 }
 
 /* ── Two panels: leave, and money due ─────────────────── */
@@ -567,6 +570,11 @@
 @media (max-width: 640px) {
   .heroSide {
     align-items: flex-start;
+  }
+
+  .heroNote {
+    max-width: none;
+    text-align: left;
   }
 
   .padded {

@@ -7,12 +7,6 @@
   padding-top: 40px;
 }
 
-.star {
-  position: absolute;
-  width: calc(var(--title-size) * 0.387);
-  height: auto;
-}
-
 /* The sentence fades to its new words. */
 .sentence {
   transition: opacity var(--dur-quick) var(--ease-settle);
@@ -96,4 +90,13 @@
 .leaveHint {
   font-size: var(--text-small);
   color: var(--text-soft);
+}
+
+/* On a phone the button wraps under the headline: it starts at the left edge, like everything else there. */
+@media (max-width: 640px) {
+  .side,
+  .leaveLines {
+    align-items: flex-start;
+    text-align: left;
+  }
 }

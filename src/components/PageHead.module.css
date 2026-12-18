@@ -1,0 +1,56 @@
+/*
+ * Takes the room the button beside it leaves; on a phone it has a line of its
+ * own and the button wraps under it.
+ */
+.head {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+/* The bubble sits over the headline's first words, its tail pointing at them; its tilt clears the first letter. */
+.tagRow {
+  position: relative;
+  display: inline-flex;
+  margin: 0 0 6px 2px;
+}
+
+.tag {
+  transform: rotate(-4deg);
+  animation: tagIn var(--dur-base) var(--ease-settle) var(--dur-instant) backwards;
+}
+
+/* Lands just past the bubble, a little above it. */
+.sticker {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 40px;
+  height: auto;
+  margin: -26px 0 0 8px;
+}
+
+.headline {
+  margin: 0;
+  max-width: 20em;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-headline);
+  line-height: var(--leading-sentence);
+  letter-spacing: var(--tracking-section);
+  text-wrap: balance;
+  animation: headlineIn var(--dur-slow) var(--ease-settle) backwards;
+}
+
+@keyframes headlineIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes tagIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(-12deg);
+  }
+}

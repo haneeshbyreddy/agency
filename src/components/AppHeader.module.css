@@ -27,31 +27,46 @@
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
+/*
+ * Each place is a pill you can press, drawn like the sort pills and the
+ * Final-only toggle: an outline at rest, the faint fill and an ink edge on
+ * hover, a pixel down on press. The page you are on is the filled one.
+ */
 .navLink {
-  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border: 1.5px solid var(--control-line);
   border-radius: var(--radius-pill);
+  background: var(--paper);
   font-size: var(--text-body);
   font-weight: var(--weight-medium);
   text-decoration: none;
   transition:
     background-color var(--dur-instant) var(--ease-settle),
-    color var(--dur-instant) var(--ease-settle);
+    border-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle),
+    transform var(--dur-instant) var(--ease-settle);
 }
 
 .navLink:hover {
+  border-color: var(--ink);
   background: var(--line-faint);
   color: var(--ink);
 }
 
 .navLink:active {
   background: var(--line);
+  transform: translateY(1px);
 }
 
 .navLink[aria-current="page"],
 .navLink[aria-current="page"]:hover {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
   font-weight: var(--weight-semibold);

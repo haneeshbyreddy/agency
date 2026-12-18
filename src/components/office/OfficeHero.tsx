@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/Button";
 import { Highlight } from "@/components/Highlight";
-import { PageTitle } from "@/components/PageTitle";
+import { PageHead } from "@/components/PageHead";
 import { plural } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";
 import { durationToken, prefersReducedMotion } from "@/lib/motion";
@@ -53,7 +53,7 @@ function Sentence({ needs, erased }: { needs: Needs; erased: boolean }) {
 type Phase = "still" | "erasing" | "fading";
 
 /**
- * "Office." and what needs the owner. When the last leave request is answered
+ * The top of Office: what needs the owner. When the last leave request is answered
  * the pink erases right to left, then the sentence fades to its new words
  * (Motion board: the ask goes away). No toast.
  */
@@ -89,17 +89,9 @@ export function OfficeHero({ tag, needs, monthName, payNote }: Props) {
 
   return (
     <section className={styles.hero} aria-label="Office">
-      <PageTitle
-        title="Office."
-        tag={tag}
-        tagAt={1.933}
-        tagEndOnPhone
-        live
-        className={styles.heroTitle}
-        sentenceClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}
-      >
+      <PageHead name="Office" tag={tag} live headlineClassName={[styles.sentence, phase === "fading" && styles.fading].filter(Boolean).join(" ")}>
         <Sentence needs={shown} erased={phase !== "still"} />
-      </PageTitle>
+      </PageHead>
 
       <div className={styles.heroSide}>
         <ButtonLink href="#payrun" variant="primary" size="large">

@@ -166,10 +166,10 @@ describe("sorting", () => {
 
 describe("the sentence for staff", () => {
   it("names one or two clients, and counts more", () => {
-    assert.equal(yoursSentence([]), "None of them has work on with you right now.");
+    assert.equal(yoursSentence([]), "No client has work on with you right now.");
     assert.equal(yoursSentence(["Little Oaks"]), "You have work on with Little Oaks.");
     assert.equal(yoursSentence(["Little Oaks", "Spice Route"]), "You have work on with Little Oaks and Spice Route.");
-    assert.equal(yoursSentence(["A", "B", "C"]), "You have work on with 3 of them.");
+    assert.equal(yoursSentence(["A", "B", "C"]), "You have work on with 3 clients.");
   });
 });
 

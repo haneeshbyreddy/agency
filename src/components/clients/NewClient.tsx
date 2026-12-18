@@ -13,7 +13,7 @@ import styles from "./clients.module.css";
 type Known = { id: string; name: string };
 
 type Props = {
-  /** "Clients." with its tag and sentence, drawn on the server. */
+  /** The page's headline with its tag, drawn on the server. */
   title: ReactNode;
   /** The quiet line under the button (owner: "Money lines show only for you"). */
   hint: string | null;

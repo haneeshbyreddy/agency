@@ -48,8 +48,9 @@
   --font-ui: var(--font-public-sans), system-ui, sans-serif;
 
   /* Display (Bacasime). The scale jumps, it doesn't step: 150 → 52 → 42 → 32 → 26. */
-  --display-word: 150px; /* one-word page titles: "Today." */
+  --display-word: 150px; /* one-word titles on pages the nav doesn't name: "Lost.", "Stuck.", "Hello." */
   --display-name: 104px; /* long names on their own page */
+  --display-headline: 64px; /* the headline of a page the nav names (Home, Clients, Files, Office): "You haven't marked in yet." */
   --display-section: 52px; /* + a section title: "Who's doing what" */
   --display-figure: 42px; /* + big summary figures: "₹3,10,000", "4 jobs" */
   --display-wordmark: 38px; /* + "agency." (a stand-in) */
@@ -111,6 +112,7 @@
   :root {
     --display-word: 96px;
     --display-name: 64px;
+    --display-headline: 40px;
     --display-section: 40px;
     --display-figure: 36px;
     --display-wordmark: 32px;

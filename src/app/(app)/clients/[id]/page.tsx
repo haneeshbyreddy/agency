@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/Crumbs";
-import { Divider } from "@/components/Divider";
 import { OwnerOnly } from "@/components/OwnerOnly";
 import { ClientFiles } from "@/components/client/ClientFiles";
 import { ClientForms } from "@/components/client/ClientForms";
@@ -42,15 +41,7 @@ export default async function ClientPage({ params }: Props) {
       <Crumbs trail={[{ href: "/clients", label: "Clients" }]} here={client.name} />
       <ClientHero client={hero} newJob={newJob} isOwner={viewer.role === "owner"} />
 
-      <Divider />
-      <OwnerOnly viewer={viewer}>
-        {money && (
-          <>
-            <MoneyStrip money={money} />
-            <Divider />
-          </>
-        )}
-      </OwnerOnly>
+      <OwnerOnly viewer={viewer}>{money && <MoneyStrip money={money} />}</OwnerOnly>
 
       <JobsTable
         name={client.name}
@@ -59,7 +50,6 @@ export default async function ClientPage({ params }: Props) {
         money={money && { billed: money.billed, due: money.due, parked: money.parked }}
       />
 
-      <Divider />
       <div className={styles.bottom}>
         <ClientFiles clientId={client.id} name={client.name} files={client.files} />
         <OwnerOnly viewer={viewer}>{money && <PaymentsPanel payments={money.payments} />}</OwnerOnly>

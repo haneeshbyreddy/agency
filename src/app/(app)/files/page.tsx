@@ -1,8 +1,6 @@
 import { ButtonLink } from "@/components/Button";
-import { Divider } from "@/components/Divider";
 import { EmptyState } from "@/components/EmptyState";
-import { PageTitle, titleOffset } from "@/components/PageTitle";
-import { Sticker } from "@/components/Sticker";
+import { PageHead } from "@/components/PageHead";
 import { FileSearch } from "@/components/files/FileSearch";
 import styles from "@/components/files/files.module.css";
 import { kindsOnOffer, readFilters, tagWords } from "@/lib/fileSearch";
@@ -31,18 +29,11 @@ export default async function FilesPage({ searchParams }: Props) {
   return (
     <>
       <section className={styles.hero} aria-label="Files">
-        <PageTitle
-          title="Files."
-          tag={tagWords(files.length, finals)}
-          tagAt={1.667}
-          // The folder (files) sits just past the full stop.
-          sticker={<Sticker name="folder" tilt={10} className={styles.folder} style={titleOffset(1.844, 0.133)} />}
-        >
-          Every file lives on its job. Find it here by file, job or client.
-        </PageTitle>
+        <PageHead name="Files" tag={tagWords(files.length, finals)} sticker="folder">
+          Every file on every job, in one search.
+        </PageHead>
       </section>
 
-      <Divider />
       {files.length === 0 ? (
         <div className={styles.empty}>
           <EmptyState action={<ButtonLink href="/">Back to Today</ButtonLink>}>

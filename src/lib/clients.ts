@@ -65,7 +65,7 @@ export type CardNote = { label: string; job: string | null; when: string | null;
 
 export type Viewer = { id: string; role: "owner" | "staff" };
 
-/** The sentence under "Clients.": what's due for the owner, what's yours for staff. */
+/** The headline on Clients: what's due for the owner, what's yours for staff. */
 export type ClientsSentence =
   | { kind: "money"; due: string; overdue: string | null }
   | { kind: "nothing-due" }
@@ -200,9 +200,9 @@ export function orderClients(facts: SortFacts[], mode: SortMode): string[] {
 
 /** For staff: which clients have work on with them, said in one sentence. */
 export function yoursSentence(names: string[]): string {
-  if (names.length === 0) return "None of them has work on with you right now.";
+  if (names.length === 0) return "No client has work on with you right now.";
   if (names.length <= 2) return `You have work on with ${andList.format(names)}.`;
-  return `You have work on with ${names.length} of them.`;
+  return `You have work on with ${names.length} clients.`;
 }
 
 /**

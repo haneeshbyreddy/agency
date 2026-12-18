@@ -142,3 +142,13 @@ An independent read-only pass over every screen, as owner and staff, at laptop a
 | The page, panels and header merged into one white | The page is a step darker (`--page` `#F0EFEB`, warm like the stone lines); panels, cards, the header bar, bubbles and buttons stay white; the grid moves to `#E9E8E3` | Tone separates layers with less ink than heavier lines. Thicker borders on every panel and row would add weight everywhere and make the plain areas louder, against "calm where people work". |
 | Add shadows to panels now that the page is tinted? | No: panels stay flat with their 1px line | A shadow means "lifted" (a hovered chip, the peek card, the day menu). Put on every panel, it would stop meaning that. |
 | Lines that were tuned for a white page | The Divider and the loading placeholders go one step darker (`--control-line`, `--line`); the "Helping" legend swatch gets a white fill like the chip it explains | On the darker page they read at half their old strength, or showed the page colour instead of the chip's white. |
+
+## Headlines, nav pills, no section lines (19 December 2026, your feedback)
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| The lines between sections, now that panels stand off a darker page | Removed. The header keeps its line; parts are set apart by space and their own panels | The change in tone already separates the parts; the lines had become a second, redundant frame. |
+| Nav items didn't look pressable at rest | Each is an outlined pill, drawn like the sort pills and the Final-only toggle; the current page is filled ink | One look for every pill you can press, so the nav reads as buttons without being louder than the rest. |
+| "Today.", "Clients.", "Files.", "Office." repeated the nav and took about 250px | On pages the nav names, the sentence becomes the headline (`PageHead`, 64px display, 40px on a phone), with the tag bubble and sticker riding on it and the button on the same row; the page name stays as a screen-reader-only `h1` | The nav's filled pill already says where you are. The sentence is the part that says what needs you, so it gets the loud type. The top of the page drops to about 110px. |
+| Job and client pages | Keep their big names (`PageTitle`, 104px) | The nav can't say which job or client you're on, so there the name isn't redundant. |
+| Wording that leaned on the old titles | Clients for staff: "You have work on with 3 clients." / "No client has work on with you right now."; Files: "Every file on every job, in one search." | "of them" needed "Clients." above it; the Files sentence was a description, and as a headline it should fit one line on a laptop. |

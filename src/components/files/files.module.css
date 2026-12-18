@@ -1,14 +1,7 @@
-/* ── Title ────────────────────────────────────────────── */
+/* ── Headline ─────────────────────────────────────────── */
 
 .hero {
   padding-top: 40px;
-}
-
-/* The folder lands just past the full stop. Sized and placed in fractions of the title, so it keeps its place on a phone. */
-.folder {
-  position: absolute;
-  width: calc(var(--title-size) * 0.52);
-  height: auto;
 }
 
 /* ── The one big search ───────────────────────────────── */

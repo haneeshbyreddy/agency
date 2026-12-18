@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Divider } from "@/components/Divider";
 import { OwnerOnly } from "@/components/OwnerOnly";
 import { BriefPanel } from "@/components/job/BriefPanel";
 import { FilesPanel } from "@/components/job/FilesPanel";
@@ -36,7 +35,6 @@ export default async function JobPage({ params }: Props) {
   return (
     <>
       <JobHero job={job} />
-      <Divider />
       <div className={styles.columns}>
         <div className={styles.main}>
           <FilesPanel job={job} />

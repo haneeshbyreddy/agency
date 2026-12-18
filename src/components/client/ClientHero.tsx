@@ -22,7 +22,7 @@ type Props = {
   isOwner: boolean;
 };
 
-/** "Today.", "Clients.": page titles end in a full stop. A client's name does too. */
+/** "Lost.", "Stuck.": big titles end in a full stop. A client's name does too. */
 const withStop = (title: string) => (/[.!?]$/.test(title) ? title : `${title}.`);
 
 /**
