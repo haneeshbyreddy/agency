@@ -121,10 +121,10 @@ export async function loadJob(viewer: Viewer, id: string): Promise<JobData | nul
       },
     }),
     // Everyone, including people who have left, so old history still has their names.
-    db.person.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true, active: true } }),
+    db.person.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true, status: true } }),
   ]);
   if (!job) return null;
-  const team = people.filter((p) => p.active).map(({ id, name, title }) => ({ id, name, title }));
+  const team = people.filter((p) => p.status !== "closed").map(({ id, name, title }) => ({ id, name, title }));
 
   const events = job.stageEvents;
   const day = (at: Date) => formatDayMonth(agencyDateOf(at));

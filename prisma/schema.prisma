@@ -16,6 +16,65 @@ enum Role {
   staff
 }
 
+/// Where someone is on the list. Nobody is ever deleted: a login is closed,
+/// and an owner can reopen it.
+enum PersonStatus {
+  /// On the list, hasn't signed in yet.
+  invited
+  active
+  /// Can't sign in. Their history stays, with their name on it.
+  closed
+}
+
+/// What a PersonChange is about.
+enum PersonField {
+  /// Added to the list.
+  invited
+  role
+  /// The Google address they sign in with.
+  email
+  /// Closed or reopened: from and to are the status before and after.
+  status
+  fullName
+  name
+  title
+  joinedOn
+  /// From and to are left empty: a number is not history.
+  phone
+}
+
+/// What the team sees on rows and chips: initials, or their Google photo.
+enum AvatarMode {
+  initials
+  google
+}
+
+/// What one unpaid day costs: salary ÷ days in the month, or ÷ working days.
+enum LopRule {
+  calendar_days
+  working_days
+}
+
+/// What a half day costs: half an unpaid day, a full one, or nothing.
+enum HalfDayRule {
+  half
+  full
+  none
+}
+
+/// What a SettingChange is about. Values are written as text (see SettingChange).
+enum SettingKey {
+  name
+  workingDays
+  payDay
+  paidLeaveDaysPerYear
+  lopRule
+  carryOverCap
+  halfDayRule
+  holidayAdded
+  holidayRemoved
+}
+
 enum Stage {
   brief
   making
@@ -52,17 +111,49 @@ enum PaymentMethod {
   cash
 }
 
+/// Everyone on the list, and the user Auth.js signs in (src/lib/auth/adapter.ts).
 model Person {
-  id            String   @id @default(cuid())
-  name          String
-  initials      String
-  /// What they do, shown under their name ("Designer"). Not in CLAUDE.md §6;
-  /// the Home design needs it.
-  title         String   @default("")
-  role          Role     @default(staff)
-  monthlySalary Int      @default(0)
-  active        Boolean  @default(true)
-  createdAt     DateTime @default(now())
+  id             String       @id @default(cuid())
+  /// The short name every row and chip shows ("Anjali").
+  name           String
+  /// "Anjali Rao", on their own settings page.
+  fullName       String       @default("")
+  initials       String
+  /// What they do, shown under their name ("Designer").
+  title          String       @default("")
+  role           Role         @default(staff)
+  status         PersonStatus @default(active)
+  /// The Google address they sign in with, always lowercase
+  /// (Person_email_lowercase, a check in the migrations). Empty until invited.
+  email          String?      @unique
+  /// Google's id for their account, set on first sign-in. Cleared when an
+  /// owner changes their address, so only the new account gets in.
+  googleSub      String?      @unique
+  phone          String       @default("")
+  avatarMode     AvatarMode   @default(initials)
+  /// Their Google photo, refreshed on each sign-in.
+  googleImage    String?
+  /// The day they start (or started) at the agency.
+  joinedOn       DateTime     @default(now()) @db.Date
+  invitedAt      DateTime?
+  invitedById    String?
+  firstSignInAt  DateTime?
+  closedAt       DateTime?
+  closedById     String?
+  /// Their pay counts days up to here; after it they leave the pay run.
+  lastWorkingDay DateTime?    @db.Date
+  /// Joining order on Home.
+  createdAt      DateTime     @default(now())
+  /// For "someone else changed this since you opened it".
+  updatedAt      DateTime     @default(now()) @updatedAt
+  updatedById    String?
+
+  invitedBy Person?  @relation("InvitedBy", fields: [invitedById], references: [id])
+  invited   Person[] @relation("InvitedBy")
+  closedBy  Person?  @relation("ClosedBy", fields: [closedById], references: [id])
+  closed    Person[] @relation("ClosedBy")
+  updatedBy Person?  @relation("UpdatedBy", fields: [updatedById], references: [id])
+  updated   Person[] @relation("UpdatedBy")
 
   leads       Job[]          @relation("JobLead")
   helping     JobHelper[]
@@ -72,6 +163,135 @@ model Person {
   attendance  Attendance[]
   leave       LeaveRequest[]
   payLines    PayLine[]
+  sessions    Session[]
+
+  changes           PersonChange[]    @relation("ChangeOf")
+  changesMade       PersonChange[]    @relation("ChangeBy")
+  salaryChanges     SalaryChange[]    @relation("SalaryOf")
+  salaryChangesMade SalaryChange[]    @relation("SalarySetBy")
+  leaveAdjustments  LeaveAdjustment[] @relation("LeaveOf")
+  leaveAdjustedMade LeaveAdjustment[] @relation("LeaveAdjustedBy")
+  settingChanges    SettingChange[]
+  holidaysAdded     Holiday[]
+  agencyUpdates     AgencySettings[]
+}
+
+/// A person's history, like JobChange for a job: every change an owner (or
+/// they themselves) made to who they are on the list. Pay and leave have their
+/// own logs (SalaryChange, LeaveAdjustment). `from` and `to` are text: role
+/// and status as their values, joinedOn as YYYY-MM-DD, names and title as
+/// written. Never change a person without writing one of these.
+model PersonChange {
+  id       String      @id @default(cuid())
+  personId String
+  field    PersonField
+  from     String?
+  to       String?
+  at       DateTime    @default(now())
+  /// Empty when the app did it (the setup script).
+  byId     String?
+  person   Person      @relation("ChangeOf", fields: [personId], references: [id])
+  by       Person?     @relation("ChangeBy", fields: [byId], references: [id])
+
+  @@index([personId, at])
+}
+
+/// A signed-in browser. Written by Auth.js after Google, or by the dev picker;
+/// read by requireUser() on every request (src/lib/viewer.ts).
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  personId     String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  person       Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+
+  @@index([personId])
+}
+
+/// Pay history. A month's salary is the latest change whose effectiveMonth is
+/// on or before it. No row means not on the pay run (the default for owners);
+/// 0 takes someone off it from that month.
+model SalaryChange {
+  id             String   @id @default(cuid())
+  personId       String
+  /// Whole rupees a month.
+  monthlyAmount  Int
+  /// The first day of the month it starts.
+  effectiveMonth DateTime @db.Date
+  note           String   @default("")
+  /// Empty for the first entries, copied in when the app started.
+  createdById    String?
+  createdAt      DateTime @default(now())
+  person         Person   @relation("SalaryOf", fields: [personId], references: [id])
+  createdBy      Person?  @relation("SalarySetBy", fields: [createdById], references: [id])
+
+  @@index([personId, effectiveMonth])
+}
+
+/// Days of paid leave added (or taken away, negative) for one year. Halves allowed.
+model LeaveAdjustment {
+  id          String   @id @default(cuid())
+  personId    String
+  days        Decimal  @db.Decimal(4, 1)
+  year        Int
+  reason      String
+  createdById String?
+  createdAt   DateTime @default(now())
+  person      Person   @relation("LeaveOf", fields: [personId], references: [id])
+  createdBy   Person?  @relation("LeaveAdjustedBy", fields: [createdById], references: [id])
+
+  @@index([personId, year])
+}
+
+/// How the studio runs, as the Agency page shows it: the rules as they stand
+/// after the last change. One row (id 1, a check in the migrations). A month's
+/// rules are read from SettingChange, never from here (src/lib/history.ts).
+model AgencySettings {
+  id                   Int         @id @default(1)
+  /// The wordmark, with a full stop after it.
+  name                 String      @default("agency")
+  /// Working weekdays, 0 = Sunday … 6 = Saturday.
+  workingDays          Int[]       @default([1, 2, 3, 4, 5, 6])
+  /// The day of the next month pay goes out; 0 means the last day of the month worked.
+  payDay               Int         @default(1)
+  paidLeaveDaysPerYear Int         @default(12)
+  lopRule              LopRule     @default(calendar_days)
+  /// Unused leave carried into the next year, at most this many days. 0: it lapses.
+  carryOverCap         Int         @default(0)
+  halfDayRule          HalfDayRule @default(half)
+  updatedAt            DateTime    @default(now()) @updatedAt
+  updatedById          String?
+  updatedBy            Person?     @relation(fields: [updatedById], references: [id])
+}
+
+/// The agency rules' history, append-only. `oldValue` and `newValue` are text:
+/// name as written; workingDays as weekday numbers joined by commas ("1,2,3,4,5,6");
+/// payDay, paidLeaveDaysPerYear and carryOverCap as numbers; lopRule and
+/// halfDayRule as their enum values; holidayAdded and holidayRemoved as
+/// "YYYY-MM-DD Name". Empty (null) oldValue: the first value, set when the app started.
+model SettingChange {
+  id             String     @id @default(cuid())
+  key            SettingKey
+  oldValue       String?
+  newValue       String?
+  /// The first month the new value applies to. Empty for the name, which applies at once.
+  effectiveMonth DateTime?  @db.Date
+  createdById    String?
+  createdAt      DateTime   @default(now())
+  createdBy      Person?    @relation(fields: [createdById], references: [id])
+
+  @@index([key, effectiveMonth])
+}
+
+/// A day off for everyone. Removing one is logged in SettingChange.
+model Holiday {
+  id          String   @id @default(cuid())
+  date        DateTime @unique @db.Date
+  name        String
+  createdById String?
+  createdAt   DateTime @default(now())
+  createdBy   Person?  @relation(fields: [createdById], references: [id])
 }
 
 /// Names are unique ignoring case: Client_name_lower_key, hand-written in the
@@ -240,6 +460,9 @@ model PayRun {
   confirmedAt DateTime?
   /// Everyone on the run was paid (step 3, "Mark paid").
   paidAt      DateTime?
+  /// The rules the confirmed numbers used (working days, holidays, loss-of-pay
+  /// and half-day rules), so a later change never moves a confirmed month.
+  rules       Json?
   lines       PayLine[]
 }
 

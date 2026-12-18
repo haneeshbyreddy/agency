@@ -4,7 +4,7 @@ import { PageHead } from "@/components/PageHead";
 import { FileSearch } from "@/components/files/FileSearch";
 import styles from "@/components/files/files.module.css";
 import { kindsOnOffer, readFilters, tagWords } from "@/lib/fileSearch";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 import { findClient, loadFiles } from "./loadFiles";
 
 export const metadata = { title: "Files" };
@@ -17,7 +17,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
  * search box and a link from WhatsApp both open straight onto the results.
  */
 export default async function FilesPage({ searchParams }: Props) {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const [params, files] = await Promise.all([searchParams, loadFiles(viewer)]);
   const kinds = kindsOnOffer(files);
   const asked = readFilters(params, kinds);

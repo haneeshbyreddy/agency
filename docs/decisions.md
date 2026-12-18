@@ -152,3 +152,31 @@ An independent read-only pass over every screen, as owner and staff, at laptop a
 | "Today.", "Clients.", "Files.", "Office." repeated the nav and took about 250px | On pages the nav names, the sentence becomes the headline (`PageHead`, 64px display, 40px on a phone), with the tag bubble and sticker riding on it and the button on the same row; the page name stays as a screen-reader-only `h1` | The nav's filled pill already says where you are. The sentence is the part that says what needs you, so it gets the loud type. The top of the page drops to about 110px. |
 | Job and client pages | Keep their big names (`PageTitle`, 104px) | The nav can't say which job or client you're on, so there the name isn't redundant. |
 | Wording that leaned on the old titles | Clients for staff: "You have work on with 3 clients." / "No client has work on with you right now."; Files: "Every file on every job, in one search." | "of them" needed "Clients." above it; the Files sentence was a description, and as a headline it should fit one line on a laptop. |
+
+## Identity, Wave 0 (19 December 2026)
+
+The brief is `docs/MASTER-PROMPT-identity.md`; these are the calls made while laying the ground for it.
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| Who is the owner | One real owner, Haneesh, added by `npm run setup:owners` from `OWNER_EMAILS` in the server's settings. His address is never in the repo; the seed's people use `@example.com` | A real address in a commit lives forever in its history. |
+| Auth.js's own user and account tables | Not used: a small adapter makes Person the user and `Person.googleSub` the linked Google account; only Session is a table | One person, one row. Auth.js can never create someone the owner didn't add (`createUser` refuses). |
+| Linking Google on first sign-in | The sign-in check sets `googleSub` itself, after the address matched the list | Auth.js's own linking would ask for an Account table and could link a second account to a closed person. |
+| Signing in while signed in as someone else | "Continue with Google" ends this browser's session first | Auth.js would otherwise refuse to link a new account to the session it found. |
+| Short name and full name | `name` stays the short name every row and chip already uses; `fullName` is new | Nothing on Home or Job changes; the full name shows where a person is the subject. |
+| Who counts as "on the team" (Home, pickers) | Not closed, and joined on or before today | Someone invited to start next month isn't on today's rows yet; a closed login never is. |
+| Who counts toward "never zero owners" | Active owners only | An invited owner may never sign in; counting them could leave nobody able to get in. |
+| Racing owners | Role changes and closing a login take one Postgres advisory lock, then count | Two owners demoting each other at the same moment would otherwise both pass the count. A test runs exactly that. |
+| A closed login with an open browser | Its sessions are expired at once, not deleted; the next click lands on `/signin/end`, which removes it and says "This login is closed." | Deleting them would only say "Sign in"; the person deserves to know why. |
+| The address on "Not on the list yet." | Sealed (AES-GCM, keyed from `AUTH_SECRET`) in `?note=`, ten minutes | The page must show the address it tried, and an address shouldn't sit in plain text in logs and history. |
+| Where salaries live | Only in SalaryChange, from a month; the Person column was moved there by the migration with the note "When the app started" | Pay must be read as it stood that month, and every change must say when and who. |
+| Where pay and leave rules live | AgencySettings holds today's values; SettingChange is the dated log any month reads; Holiday is its own table. The migration wrote a starting entry per rule | Confirmed months never change, and a rule change applies from a month. |
+| The month a change applies from, by default | The first month that isn't confirmed (never later than this month) | Earlier months are frozen; this is the earliest a change can still touch. |
+| A confirmed pay run | Keeps a snapshot of the month's rules (`PayRun.rules`) | It must read the same forever, whatever changes later. |
+| The development picker | Moved to `/signin/dev`, "Lost." unless `AUTH_DEV_LOGIN=1` outside production; the app refuses to start in production with it set (checked in `next.config.ts` and `instrumentation.ts`) | `/signin` becomes the real door. Two checks, because a picker in production would let anyone in as anyone. |
+| A local production build | `AUTH_DEV_LOGIN= npm run build` | The guard reads `.env`, which has the picker on for development. |
+| The seed on a live database | Refused if anyone has signed in with Google, or in production, unless `SEED_FORCE=1` | The seed empties every table first. |
+| Tests that need a database | One file, `src/lib/identity.db.test.ts`, on a throwaway `agency_test` database migrated with the real migrations; tests run with `--conditions=react-server` | Access rules are only worth testing against Postgres itself: constraints, locks, the real migrations. |
+| Errors in settings forms | Ink and bold; "Stuck." in the UI face, not the display face | Never red. Bacasime stays at the edges of a page; a form's line isn't one. |
+| A tick on the chosen choice card | A 1.5px ink edge, with the padding giving the half pixel back | An inset shadow would be a shadow on something that isn't lifted. |
+| A sheet's backdrop | New token `--backdrop` (`rgba(20,20,20,.18)`) | The one colour the boards add; the sheet is the one modal. |

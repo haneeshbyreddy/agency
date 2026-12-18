@@ -1,31 +1,44 @@
 import "server-only";
 import { cache } from "react";
-import { redirect } from "next/navigation";
-import { auth } from "@/auth";
-import { db } from "./db";
+import { notFound, redirect } from "next/navigation";
+import { lookUpToken, type Look, type Viewer } from "./auth/look";
+import { currentToken } from "./auth/session";
 
-export type Viewer = {
-  id: string;
-  name: string;
-  initials: string;
-  role: "owner" | "staff";
-};
+// Who is looking, read fresh from the database on every request. Role and
+// status come from Person, never from the cookie: a change an owner makes
+// (a new role, a closed login) works on that person's next click.
+//
+// requireUser() for every page and action; requireOwner() for owner-only ones.
 
-/** The signed-in person, read fresh from the database, or null. */
-export const findViewer = cache(async (): Promise<Viewer | null> => {
-  const session = await auth();
-  const id = session?.user?.id;
-  if (!id) return null;
-  return db.person.findFirst({
-    where: { id, active: true },
-    select: { id: true, name: true, initials: true, role: true },
-  });
-});
+export type { Look, Viewer };
 
-/** The signed-in person. Redirects to sign-in if there isn't one. */
-export async function getViewer(): Promise<Viewer> {
-  const viewer = await findViewer();
-  if (!viewer) redirect("/signin");
+/** This request's session, looked up once per render. */
+export const lookUp = cache(async (): Promise<Look> => lookUpToken(await currentToken()));
+
+/** The signed-in person, or null. For pages that work either way (sign-in). */
+export async function findViewer(): Promise<Viewer | null> {
+  const look = await lookUp();
+  return look.kind === "in" ? look.viewer : null;
+}
+
+/**
+ * The signed-in person. Anyone else goes to the door: with no session, to
+ * sign-in; with one that has ended (closed, expired), through /signin/end,
+ * which clears it and says why.
+ */
+export async function requireUser(): Promise<Viewer> {
+  const look = await lookUp();
+  if (look.kind === "in") return look.viewer;
+  redirect(look.kind === "ended" ? "/signin/end" : "/signin");
+}
+
+/**
+ * The signed-in owner. For staff, owner pages are "Lost." (a 404, the same as
+ * any wrong address, so they aren't even hinted at), and owner actions throw.
+ */
+export async function requireOwner(): Promise<Viewer> {
+  const viewer = await requireUser();
+  if (viewer.role !== "owner") notFound();
   return viewer;
 }
 

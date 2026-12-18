@@ -1,36 +1,37 @@
 import NextAuth from "next-auth";
-import Credentials from "next-auth/providers/credentials";
-import { db } from "@/lib/db";
+import Google from "next-auth/providers/google";
+import { personAdapter } from "@/lib/auth/adapter";
+import { checkGoogleSignIn } from "@/lib/auth/door";
+import { SESSION_COOKIE, SESSION_SECONDS, newSessionToken, sessionCookieOptions } from "@/lib/auth/session";
 
-// Roles live on Person in the database and are read fresh on every request
-// (see lib/viewer.ts), so a session only carries who you are.
-//
-// The only provider for now is a development "sign in as" picker. Add the
-// agency's real provider (Google, email link) before this goes live.
+// Sign in with Google, invite-only. Auth.js does the round trip to Google and
+// writes a Session row; who may come in is decided in checkGoogleSignIn, and
+// what they may see is decided on every request by requireUser() and
+// requireOwner() (src/lib/viewer.ts), from the database, never from the cookie.
 
+/**
+ * The development "sign in as" picker: only outside production, and only with
+ * AUTH_DEV_LOGIN=1. With AUTH_DEV_LOGIN set in production the app refuses to
+ * start (src/instrumentation.ts, next.config.ts).
+ */
 export const devLoginEnabled = process.env.AUTH_DEV_LOGIN === "1" && process.env.NODE_ENV !== "production";
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
-  session: { strategy: "jwt" },
-  pages: { signIn: "/signin" },
+export const { handlers, signIn } = NextAuth({
+  adapter: personAdapter(),
+  session: { strategy: "database", maxAge: SESSION_SECONDS, generateSessionToken: newSessionToken },
+  cookies: { sessionToken: { name: SESSION_COOKIE, options: sessionCookieOptions } },
+  // Any trouble with Google lands on the sign-in page as "Stuck." (it reads ?error=).
+  pages: { signIn: "/signin", error: "/signin" },
   providers: [
-    Credentials({
-      id: "dev",
-      name: "Sign in as (development only)",
-      credentials: { personId: {} },
-      async authorize(credentials) {
-        if (!devLoginEnabled) return null;
-        const personId = typeof credentials?.personId === "string" ? credentials.personId : "";
-        if (!personId) return null;
-        const person = await db.person.findFirst({ where: { id: personId, active: true } });
-        return person ? { id: person.id, name: person.name } : null;
-      },
+    Google({
+      // Only who they are: no calendar, no drive, no tokens kept.
+      authorization: { params: { scope: "openid email profile", prompt: "select_account" } },
     }),
   ],
   callbacks: {
-    session({ session, token }) {
-      if (token.sub) session.user.id = token.sub;
-      return session;
+    async signIn({ account, profile }) {
+      if (account?.provider !== "google" || !profile) return "/signin?state=stuck";
+      return checkGoogleSignIn(profile);
     },
   },
 });

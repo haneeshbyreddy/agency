@@ -8,7 +8,12 @@
 // alone and only make Clients, Files and Office look lived in.
 //
 // Ids are stable ("person-ravi", "client-apex", "job-store-launch-video"), so
-// links and signed-in sessions survive a re-seed.
+// links and screenshots survive a re-seed.
+//
+// For local work and tests only. It starts by emptying the database, so it
+// refuses to run in production or once anyone has really signed in with
+// Google (SEED_FORCE=1 overrides that, for a database you mean to throw away).
+// Every address is @example.com: real people are added in People.
 
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -16,6 +21,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import type { AttendanceStatus, FileKind, JobField, PaymentMethod, Stage } from "../src/generated/prisma/enums";
 import { addDays, agencyToday, isoDay } from "../src/lib/dates";
 import { lossOfPay } from "../src/lib/derive";
+import { STARTING_RULES, writeRule, type PayRunRules, type RuleKey } from "../src/lib/history";
 
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
 
@@ -31,18 +37,31 @@ const day = (offset: number) => addDays(today, offset);
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const PEOPLE = [
-  { key: "ravi", name: "Ravi", initials: "RV", title: "Owner", role: "owner", salary: 0 },
-  { key: "anjali", name: "Anjali", initials: "AN", title: "Designer", salary: 45000 },
-  { key: "karthik", name: "Karthik", initials: "KA", title: "Video editor", salary: 50000 },
-  { key: "sneha", name: "Sneha", initials: "SN", title: "Copywriter", salary: 40000 },
-  { key: "imran", name: "Imran", initials: "IM", title: "Motion designer", salary: 48000 },
-  { key: "divya", name: "Divya", initials: "DV", title: "Social media", salary: 35000 },
-  { key: "arjun", name: "Arjun", initials: "AR", title: "Photographer", salary: 42000 },
-  { key: "meera", name: "Meera", initials: "ME", title: "Designer", salary: 38000 },
-  { key: "suresh", name: "Suresh", initials: "SU", title: "Client servicing", salary: 36000 },
-  { key: "pooja", name: "Pooja", initials: "PO", title: "Design intern", salary: 15000 },
+  { key: "ravi", name: "Ravi", fullName: "Ravi Varma", initials: "RV", title: "Owner", role: "owner", salary: 0, joined: "2015-06-01", phone: "+91 98480 00001" },
+  { key: "anjali", name: "Anjali", fullName: "Anjali Rao", initials: "AN", title: "Designer", salary: 45000, joined: "2024-03-04", phone: "+91 98480 12345" },
+  { key: "karthik", name: "Karthik", fullName: "Karthik Subramanian", initials: "KA", title: "Video editor", salary: 50000, joined: "2022-08-01", phone: "" },
+  { key: "sneha", name: "Sneha", fullName: "Sneha Reddy", initials: "SN", title: "Copywriter", salary: 40000, joined: "2025-01-06", phone: "" },
+  { key: "imran", name: "Imran", fullName: "Imran Khan", initials: "IM", title: "Motion designer", salary: 48000, joined: "2023-05-02", phone: "" },
+  { key: "divya", name: "Divya", fullName: "Divya Menon", initials: "DV", title: "Social media", salary: 35000, joined: "2024-02-01", phone: "" },
+  { key: "arjun", name: "Arjun", fullName: "Arjun Das", initials: "AR", title: "Photographer", salary: 42000, joined: "2021-10-04", phone: "" },
+  { key: "meera", name: "Meera", fullName: "Meera Iyer", initials: "ME", title: "Designer", salary: 38000, joined: "2025-07-01", phone: "" },
+  { key: "suresh", name: "Suresh", fullName: "Suresh Babu", initials: "SU", title: "Client servicing", salary: 36000, joined: "2019-04-01", phone: "" },
+  { key: "pooja", name: "Pooja", fullName: "Pooja Sharma", initials: "PO", title: "Design intern", salary: 15000, joined: "2026-11-02", phone: "" },
 ] as const;
 type PersonKey = (typeof PEOPLE)[number]["key"];
+
+/** "Anjali Rao" → "anjali.rao@example.com". example.com is reserved: it belongs to nobody. */
+const exampleAddress = (fullName: string) => `${fullName.toLowerCase().replace(/[^a-z]+/g, ".")}@example.com`;
+const date = (iso: string) => new Date(`${iso}T00:00:00Z`);
+
+/** Fixed days off. Real dates, so they don't move with today. */
+const HOLIDAYS: [string, string][] = [
+  ["2026-12-25", "Christmas"],
+  ["2027-01-14", "Sankranti"],
+  ["2027-01-26", "Republic Day"],
+  ["2027-08-15", "Independence Day"],
+  ["2027-10-02", "Gandhi Jayanti"],
+];
 
 const CLIENTS = [
   { key: "apex", name: "Apex Motors", kind: "Car showroom", contact: "Nikhil, marketing", since: "2021-06-01" },
@@ -259,12 +278,26 @@ const CHANGES: { job: string; field: JobField; from: (ids: Record<PersonKey, str
   { job: "Admissions brochure", field: "helpers", from: () => null, to: (p) => p.sneha, by: "anjali", daysAgo: 11 },
 ];
 
+async function refuseLiveData() {
+  if (process.env.SEED_FORCE === "1") return;
+  if (process.env.NODE_ENV === "production") throw new Error("The seed empties the database. It never runs in production.");
+  const real = await db.person.count({ where: { googleSub: { not: null } } });
+  if (real > 0) {
+    throw new Error(`${real} ${real === 1 ? "person has" : "people have"} signed in with Google here: this is live data. The seed empties the database, so it stops. (SEED_FORCE=1 if you mean it.)`);
+  }
+}
+
 async function main() {
+  await refuseLiveData();
   // Start from empty so the seed can be re-run.
   await db.$transaction([
+    db.session.deleteMany(), db.personChange.deleteMany(), db.salaryChange.deleteMany(), db.leaveAdjustment.deleteMany(),
+    db.settingChange.deleteMany(), db.holiday.deleteMany(), db.agencySettings.deleteMany(),
     db.payLine.deleteMany(), db.payRun.deleteMany(), db.attendance.deleteMany(), db.leaveRequest.deleteMany(),
     db.payment.deleteMany(), db.file.deleteMany(), db.stageEvent.deleteMany(), db.jobChange.deleteMany(), db.jobHelper.deleteMany(),
-    db.job.deleteMany(), db.client.deleteMany(), db.person.deleteMany(),
+    db.job.deleteMany(), db.client.deleteMany(),
+    db.person.updateMany({ data: { invitedById: null, closedById: null, updatedById: null } }),
+    db.person.deleteMany(),
   ]);
 
   const person = {} as Record<PersonKey, string>;
@@ -272,8 +305,13 @@ async function main() {
     const row = await db.person.create({
       data: {
         id: `person-${p.key}`,
-        name: p.name, initials: p.initials, title: p.title, monthlySalary: p.salary,
+        name: p.name, fullName: p.fullName, initials: p.initials, title: p.title,
         role: "role" in p ? p.role : "staff",
+        email: exampleAddress(p.fullName),
+        phone: p.phone,
+        joinedOn: date(p.joined),
+        status: "active",
+        firstSignInAt: at(40, 9, 30),
         createdAt: new Date(Date.UTC(2018, 0, 1 + i)), // joining order = row order on Home
       },
     });
@@ -348,6 +386,58 @@ async function main() {
   const thisMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
   const lastMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
   const inLastMonth = (n: number) => addDays(lastMonth, n - 1); // the nth day of last month
+  const lastDayOfLastMonth = addDays(thisMonth, -1);
+
+  // ── How the studio runs: the starting rules, from when the app started ──
+  const ravi = person.ravi;
+  await db.agencySettings.create({ data: { ...STARTING_RULES, id: 1, updatedAt: at(40, 10) } });
+  await db.settingChange.createMany({
+    data: (Object.keys(STARTING_RULES) as RuleKey[]).map((key) => ({
+      key, oldValue: null, newValue: writeRule(key, STARTING_RULES[key]),
+      effectiveMonth: key === "name" ? null : lastMonth, createdById: null, createdAt: at(40, 10),
+    })),
+  });
+  await db.holiday.createMany({ data: HOLIDAYS.map(([d, name]) => ({ date: date(d), name, createdById: ravi, createdAt: at(30, 12) })) });
+  await db.settingChange.createMany({
+    data: HOLIDAYS.map(([d, name]) => ({ key: "holidayAdded" as const, newValue: `${d} ${name}`, effectiveMonth: date(`${d.slice(0, 7)}-01`), createdById: ravi, createdAt: at(30, 12) })),
+  });
+  const holidays = new Set(HOLIDAYS.map(([d]) => d));
+
+  // ── Pay history: each salary from the month they joined (or when records start). Anjali had a raise in April. ──
+  const firstMonth = (joined: string) => date(`${joined.slice(0, 7)}-01`);
+  await db.salaryChange.createMany({
+    data: PEOPLE.filter((p) => p.salary > 0).flatMap((p) =>
+      p.key === "anjali"
+        ? [
+            { personId: person[p.key], monthlyAmount: 40000, effectiveMonth: firstMonth(p.joined), note: "When they joined", createdById: ravi, createdAt: date(p.joined) },
+            { personId: person[p.key], monthlyAmount: p.salary, effectiveMonth: date("2026-04-01"), note: "Yearly raise", createdById: ravi, createdAt: date("2026-03-28") },
+          ]
+        : [{ personId: person[p.key], monthlyAmount: p.salary, effectiveMonth: firstMonth(p.joined), note: "When they joined", createdById: ravi, createdAt: date(p.joined) }],
+    ),
+  });
+  await db.leaveAdjustment.create({
+    data: { personId: person.pooja, days: 1, year: today.getUTCFullYear(), reason: "Worked the Diwali weekend shoot", createdById: ravi, createdAt: at(20, 15) },
+  });
+
+  // ── Someone invited who starts next month, and a login closed at the end of last month ──
+  const neha = await db.person.create({
+    data: {
+      id: "person-neha", name: "Neha", fullName: "Neha P", initials: "NP", title: "Video editor", role: "staff", status: "invited",
+      email: "neha.p@example.com", joinedOn: day(14), invitedAt: at(3, 16), invitedById: ravi, updatedById: ravi, createdAt: new Date(Date.UTC(2018, 0, 20)),
+    },
+  });
+  await db.salaryChange.create({ data: { personId: neha.id, monthlyAmount: 30000, effectiveMonth: firstMonth(isoDay(day(14))), note: "When they joined", createdById: ravi, createdAt: at(3, 16) } });
+  await db.personChange.create({ data: { personId: neha.id, field: "invited", to: "neha.p@example.com", at: at(3, 16), byId: ravi } });
+  const rahul = await db.person.create({
+    data: {
+      id: "person-rahul", name: "Rahul", fullName: "Rahul Kumar", initials: "RK", title: "Designer", role: "staff", status: "closed",
+      email: "rahul.kumar@example.com", joinedOn: date("2023-06-01"), firstSignInAt: at(40, 9, 30),
+      closedAt: at(today.getUTCDate(), 18, 30), closedById: ravi, lastWorkingDay: lastDayOfLastMonth, updatedById: ravi,
+      createdAt: new Date(Date.UTC(2018, 0, 21)),
+    },
+  });
+  await db.salaryChange.create({ data: { personId: rahul.id, monthlyAmount: 40000, effectiveMonth: date("2023-06-01"), note: "When they joined", createdById: ravi, createdAt: date("2023-06-01") } });
+  await db.personChange.create({ data: { personId: rahul.id, field: "status", from: "active", to: "closed", at: at(today.getUTCDate(), 18, 30), byId: ravi } });
 
   // Leave: Pooja is away today and tomorrow; Anjali is off after Christmas;
   // Karthik is asking for two days in January. Last month Anjali took two days
@@ -375,10 +465,12 @@ async function main() {
   ]);
   const attendance: { personId: string; date: Date; status: AttendanceStatus; markedAt: Date | null }[] = [];
   for (let d = lastMonth; d <= today; d = addDays(d, 1)) {
-    if (d.getUTCDay() === 0) continue;
+    if (d.getUTCDay() === 0 || holidays.has(isoDay(d))) continue;
     const offset = Math.round((d.getTime() - today.getTime()) / 86_400_000);
+    if (d <= lastDayOfLastMonth) attendance.push({ personId: rahul.id, date: d, status: "in", markedAt: at(-offset, 9, 40) });
     for (const [i, p] of PEOPLE.entries()) {
       if (offset === 0 && p.key === "ravi") continue;
+      if (d < date(p.joined)) continue;
       const status: AttendanceStatus = special.get(`${p.key}:${isoDay(d)}`) ?? "in";
       attendance.push({
         personId: person[p.key], date: d, status,
@@ -391,20 +483,32 @@ async function main() {
   // Last month's pay run: confirmed on its last evening, paid the next morning.
   // Unpaid days are absent days plus half of each half day, as on Office.
   const daysInLastMonth = Math.round((thisMonth.getTime() - lastMonth.getTime()) / 86_400_000);
-  const unpaidLastMonth = (key: PersonKey) =>
+  const unpaidLastMonth = (id: string) =>
     attendance
-      .filter((a) => a.personId === person[key] && a.date < thisMonth)
+      .filter((a) => a.personId === id && a.date < thisMonth)
       .reduce((n, a) => n + (a.status === "absent" ? 1 : a.status === "half" ? 0.5 : 0), 0);
+  const onLastRun = [
+    ...PEOPLE.filter((p) => p.salary > 0 && date(p.joined) < thisMonth).map((p) => ({ id: person[p.key], salary: p.salary })),
+    { id: rahul.id, salary: 40000 },
+  ];
+  const rules: PayRunRules = {
+    lopRule: STARTING_RULES.lopRule,
+    halfDayRule: STARTING_RULES.halfDayRule,
+    workingDays: STARTING_RULES.workingDays,
+    holidays: [...holidays].filter((d) => d.startsWith(isoDay(lastMonth).slice(0, 7))),
+    divisor: daysInLastMonth,
+  };
   await db.payRun.create({
     data: {
       month: lastMonth,
       confirmedAt: at(today.getUTCDate(), 18),
       paidAt: at(today.getUTCDate() - 1, 11),
+      rules,
       lines: {
-        create: PEOPLE.filter((p) => p.salary > 0).map((p) => {
-          const unpaid = unpaidLastMonth(p.key);
-          const lop = lossOfPay(p.salary, daysInLastMonth, unpaid);
-          return { personId: person[p.key], salary: p.salary, unpaidDays: unpaid, lop, toPay: p.salary - lop };
+        create: onLastRun.map(({ id, salary }) => {
+          const unpaid = unpaidLastMonth(id);
+          const lop = lossOfPay(salary, daysInLastMonth, unpaid);
+          return { personId: id, salary, unpaidDays: unpaid, lop, toPay: salary - lop };
         }),
       },
     },

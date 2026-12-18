@@ -7,10 +7,11 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test 'src/**/*.test.ts'",
+    "test": "node --conditions=react-server --import tsx --test 'src/**/*.test.ts'",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
+    "setup:owners": "tsx scripts/setup-owners.ts",
     "postinstall": "prisma generate",
     "shots": "node scripts/screenshot.mjs"
   },

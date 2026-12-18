@@ -118,7 +118,7 @@ async function contextFor(who, viewport) {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
-  await page.goto(`${APP_URL}/signin`);
+  await page.goto(`${APP_URL}/signin/dev`);
   await page.getByRole("button", { name: new RegExp(`^${who}\\b`) }).click();
   await page.waitForURL(`${APP_URL}/`);
   await page.close();

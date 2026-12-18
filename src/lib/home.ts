@@ -6,6 +6,7 @@ import { agencyDateOf, agencyToday, dueWords, formatClock, formatDayMonth, forma
 import { balance, daysWithClient, isOverdue, revisionRound } from "./derive";
 import { STAGE_LABEL } from "./stages";
 import type { Viewer } from "./viewer";
+import { onTheList, onTheTeam } from "./team";
 
 export type YouToday =
   | { status: "not_marked" }
@@ -59,7 +60,7 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
 
   const [people, jobs, marks, approvedLeave, clients, myLeave, owners] = await Promise.all([
     db.person.findMany({
-      where: { active: true },
+      where: onTheTeam(today),
       orderBy: { createdAt: "asc" },
       select: { id: true, name: true, initials: true, title: true },
     }),
@@ -95,7 +96,7 @@ export async function loadHome(viewer: Viewer): Promise<HomeData> {
       orderBy: { from: "asc" },
       select: { id: true, from: true, to: true, status: true },
     }),
-    db.person.findMany({ where: { role: "owner", active: true }, orderBy: { createdAt: "asc" }, select: { name: true } }),
+    db.person.findMany({ where: { role: "owner", status: "active" }, orderBy: { createdAt: "asc" }, select: { name: true } }),
   ]);
 
   const ownerName = owners[0]?.name ?? "the owner";
@@ -266,7 +267,7 @@ async function loadOwnerSummary(today: Date, waitingJobs: number, longestWaitDay
 /** What the New job form needs, for a page other than Home (a client's page). */
 export async function loadNewJobChoices(viewer: Viewer): Promise<NewJobChoices> {
   const [people, clients] = await Promise.all([
-    db.person.findMany({ where: { active: true }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true } }),
+    db.person.findMany({ where: onTheList, orderBy: { createdAt: "asc" }, select: { id: true, name: true, title: true } }),
     db.client.findMany({ orderBy: { name: "asc" }, select: { name: true } }),
   ]);
   const ordered = [...people.filter((p) => p.id === viewer.id), ...people.filter((p) => p.id !== viewer.id)];

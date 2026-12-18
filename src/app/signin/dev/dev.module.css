@@ -1,0 +1,59 @@
+.main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 64px var(--page-gutter) 72px;
+}
+
+.note {
+  margin: 24px 0 0;
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+.people {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.person {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-quick) var(--ease-settle),
+    box-shadow var(--dur-quick) var(--ease-settle);
+}
+
+.person:hover,
+.person:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lifted);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+}
+
+.role {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}

@@ -6,7 +6,7 @@ import { CONTACT_MAX, KIND_MAX } from "@/lib/clients";
 import { agencyToday } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { CLIENT_MAX, tidy } from "@/lib/jobFields";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 
 /** Refused: why, and, when the name is taken, the client who has it (so the form can link to them). */
 export type NewClientResult = { ok: false; reason: string; existing?: { id: string; name: string } } | null;
@@ -35,7 +35,7 @@ const taken = (existing: { id: string; name: string }): NewClientResult => ({
  * takes you to the client's own page, where its first job can start.
  */
 export async function createClient(_: NewClientResult, form: FormData): Promise<NewClientResult> {
-  await getViewer();
+  await requireUser();
   const name = field(form, "name");
   const kind = field(form, "kind");
   const contact = field(form, "contact");

@@ -41,12 +41,16 @@
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const tag = node.tagName.toLowerCase();
 
-    if (tag === "sc-for") {
+    // Inside a table the loops arrive as <template data-sc="for|if"> (see below).
+    const sc = tag === "template" ? node.dataset.sc : tag.startsWith("sc-") ? tag.slice(3) : null;
+    const kidsOf = (n) => (n.tagName.toLowerCase() === "template" ? [...n.content.childNodes].map((k) => document.importNode(k, true)) : [...n.childNodes]);
+
+    if (sc === "for") {
       const list = evaluate(strip(node.getAttribute("list") || ""), ctx) || [];
       const as = node.getAttribute("as") || "item";
       const out = document.createDocumentFragment();
       list.forEach((item, index) => {
-        for (const child of node.childNodes) {
+        for (const child of kidsOf(node)) {
           const copy = child.cloneNode(true);
           out.appendChild(copy);
           render(copy, { ...ctx, [as]: item, index });
@@ -56,12 +60,12 @@
       return;
     }
 
-    if (tag === "sc-if") {
+    if (sc === "if") {
       if (!evaluate(strip(node.getAttribute("value") || ""), ctx)) {
         node.remove();
         return;
       }
-      const kids = [...node.childNodes];
+      const kids = kidsOf(node);
       node.replaceWith(...kids);
       kids.forEach((k) => render(k, ctx));
       return;
@@ -74,12 +78,25 @@
     [...node.childNodes].forEach((c) => render(c, ctx));
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     const script = document.querySelector("script[data-dc-script]");
     const root = document.querySelector("x-dc");
     if (!script || !root) return;
+    // The HTML parser moves an unknown <sc-for> out of a <tbody>, leaving its
+    // rows behind. Where a board has a table, read the board again with each
+    // loop as a <template>, which a table may hold.
+    if (root.querySelector("table")) {
+      const source = await (await fetch(location.href)).text();
+      const inner = /<x-dc>([\s\S]*)<\/x-dc>/.exec(source)?.[1];
+      if (inner)
+        root.innerHTML = inner
+          .replace(/<sc-(for|if)\b/g, '<template data-sc="$1"')
+          .replace(/<\/sc-(for|if)>/g, "</template>");
+    }
     const Component = new Function("DCLogic", `${script.textContent}; return Component;`)(DCLogic);
-    const instance = new Component({});
+    // Props a board offers (Signin's "screen") can be set from the address: ?screen=Login%20closed
+    const props = Object.fromEntries(new URLSearchParams(location.search));
+    const instance = new Component(props);
     const vals = instance.renderVals();
 
     const helmet = root.querySelector("helmet");

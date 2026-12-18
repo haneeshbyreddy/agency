@@ -4,14 +4,14 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { agencyToday, formatClock, formatDayRange } from "@/lib/dates";
 import { overlaps, parseLeaveDates, REASON_MAX } from "@/lib/leave";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 import type { ActionResult } from "./jobs/[id]/actions";
 
 export type MarkInResult = { ok: true; at: string } | { ok: false; reason: string };
 
 /** Mark the signed-in person in for today. Safe to press twice. */
 export async function markIn(): Promise<MarkInResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const today = agencyToday();
   const key = { personId_date: { personId: viewer.id, date: today } };
 
@@ -40,7 +40,7 @@ export async function markIn(): Promise<MarkInResult> {
  * grid. Only the dates and a short reason: nothing a report needs.
  */
 export async function askForLeave(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   if (viewer.role === "owner") return { ok: false, reason: "You're the owner: just take the days." };
   const dates = parseLeaveDates(String(form.get("from") ?? ""), String(form.get("to") ?? ""), agencyToday());
   if (!dates.ok) return { ok: false, reason: dates.reason };

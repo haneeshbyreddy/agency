@@ -6,7 +6,7 @@ import { OfficeHero } from "@/components/office/OfficeHero";
 import { PayRunSection } from "@/components/office/PayRunSection";
 import styles from "@/components/office/office.module.css";
 import { loadOffice, type OfficeData } from "@/lib/office";
-import { getViewer } from "@/lib/viewer";
+import { requireOwner } from "@/lib/viewer";
 
 export const metadata = { title: "Office" };
 
@@ -27,8 +27,7 @@ function payNote({ month, pay }: OfficeData): string {
  * anything is read.
  */
 export default async function OfficePage({ searchParams }: Props) {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") notFound();
+  const viewer = await requireOwner();
   const { month } = await searchParams;
   const office = await loadOffice(viewer, typeof month === "string" ? month : undefined);
   if (!office) notFound();

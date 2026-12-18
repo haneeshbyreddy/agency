@@ -9,7 +9,8 @@ import { db } from "@/lib/db";
 import { guessKind, parseLink } from "@/lib/files";
 import { deadlineText, parseDeadline, parseRupees, parseTitle } from "@/lib/jobFields";
 import { canMove } from "@/lib/stages";
-import { getViewer } from "@/lib/viewer";
+import { requireOwner, requireUser } from "@/lib/viewer";
+import { onTheList } from "@/lib/team";
 
 // Every action checks who is asking on the server, whatever the page showed.
 // Every change to a job writes its history in the same transaction: a
@@ -106,7 +107,7 @@ async function editJob<K extends keyof Editable>(
 
 /** The one next action. Never changes the stage without writing a StageEvent. */
 export async function moveStage(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const jobId = field(form, "jobId");
   const from = oneOf(Stage, field(form, "from"));
   const to = oneOf(Stage, field(form, "to"));
@@ -131,7 +132,7 @@ export async function moveStage(_: ActionResult, form: FormData): Promise<Action
 }
 
 export async function renameJob(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const title = parseTitle(field(form, "title"));
   if (!title.ok) return fail(title.reason);
   return editJob(field(form, "jobId"), viewer.id, "title", title.value, wasIn(form));
@@ -139,7 +140,7 @@ export async function renameJob(_: ActionResult, form: FormData): Promise<Action
 
 /** A new date, or none ("No deadline"). */
 export async function changeDeadline(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const deadline = field(form, "clear") === "1" ? ({ ok: true, value: null } as const) : parseDeadline(field(form, "deadline"));
   if (!deadline.ok) return fail(deadline.reason);
   return editJob(field(form, "jobId"), viewer.id, "deadline", deadline.value, wasIn(form));
@@ -147,15 +148,14 @@ export async function changeDeadline(_: ActionResult, form: FormData): Promise<A
 
 /** Owner only, checked here and not just hidden. */
 export async function changeAgreedAmount(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") return fail("Only the owner changes the agreed amount.");
+  const viewer = await requireOwner();
   const amount = parseRupees(field(form, "amount"));
   if (!amount.ok) return fail(amount.reason);
   return editJob(field(form, "jobId"), viewer.id, "agreedAmount", amount.value, wasIn(form));
 }
 
 export async function saveBrief(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const brief = field(form, "brief");
   if (brief.length > 4000) return fail("Keep the brief under 4,000 characters. Long documents go in Files.");
   return editJob(field(form, "jobId"), viewer.id, "brief", brief, wasIn(form));
@@ -163,7 +163,7 @@ export async function saveBrief(_: ActionResult, form: FormData): Promise<Action
 
 /** Only one Final per job: the database refuses a second, so swap in one transaction. */
 export async function makeFinal(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const jobId = field(form, "jobId");
   const fileId = field(form, "fileId");
   const file = await db.file.findFirst({ where: { id: fileId, jobId }, select: { id: true } });
@@ -185,7 +185,7 @@ export async function makeFinal(_: ActionResult, form: FormData): Promise<Action
 
 /** A pasted Drive, Figma or other link. Uploads come later. */
 export async function addFileLink(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const jobId = field(form, "jobId");
   const url = parseLink(field(form, "link"));
   const name = field(form, "name").replace(/\s+/g, " ");
@@ -205,12 +205,12 @@ export async function addFileLink(_: ActionResult, form: FormData): Promise<Acti
 
 /** One lead, any number of helpers. The lead is never also a helper. */
 export async function savePeople(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const jobId = field(form, "jobId");
   const leadId = field(form, "leadId");
   const helperIds = [...new Set(form.getAll("helpers").map(String))].filter((id) => id !== leadId);
 
-  const people = await db.person.findMany({ where: { id: { in: [leadId, ...helperIds] }, active: true }, select: { id: true } });
+  const people = await db.person.findMany({ where: { id: { in: [leadId, ...helperIds] }, ...onTheList }, select: { id: true } });
   const known = new Set(people.map((p) => p.id));
   if (!known.has(leadId)) return fail("Pick someone to lead it.");
   if (helperIds.some((id) => !known.has(id))) return fail("Someone on that list has left. Refresh and try again.");
@@ -236,7 +236,7 @@ export async function savePeople(_: ActionResult, form: FormData): Promise<Actio
 
 /** Parking takes a job out of everyone's rows without changing its stage. */
 export async function setParked(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const jobId = field(form, "jobId");
   const park = field(form, "park") === "1";
   const outcome = await db.$transaction(async (tx): Promise<Outcome | "done-job"> => {
@@ -260,8 +260,7 @@ export async function setParked(_: ActionResult, form: FormData): Promise<Action
 
 /** Owner only, checked here and not just hidden: amount, date and mode. */
 export async function recordPayment(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") return fail("Only the owner records payments.");
+  const viewer = await requireOwner();
 
   const jobId = field(form, "jobId");
   const amount = parseRupees(field(form, "amount"));

@@ -10,7 +10,7 @@ import { loadClientMoney } from "@/lib/clientMoney";
 import { buildClientsPage, type ClientRow, type ClientsSentence } from "@/lib/clients";
 import { agencyToday } from "@/lib/dates";
 import { db } from "@/lib/db";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 
 export const metadata: Metadata = { title: "Clients" };
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Clients" };
  * shaping and sorting is in src/lib/clients.ts, where it is tested.
  */
 export default async function ClientsPage() {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const [rows, money] = await Promise.all([
     db.client.findMany({
       select: {

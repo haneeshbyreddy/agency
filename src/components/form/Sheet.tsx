@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import styles from "./form.module.css";
+
+type Props = {
+  open: boolean;
+  /** Escape, the backdrop, or a Cancel inside it. */
+  onClose: () => void;
+  /** Read out when it opens: "Before Anjali's login closes." */
+  label: string;
+  children: ReactNode;
+};
+
+/**
+ * A sheet for the one decision that needs the rest of the page held back:
+ * closing a login. A real modal <dialog>: focus moves in and stays in, Escape
+ * closes it, and focus goes back to whatever opened it. It is lifted, so it
+ * has the peek card's shadow.
+ */
+export function Sheet({ open, onClose, label, children }: Props) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const opener = useRef<Element | null>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      opener.current = document.activeElement;
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+      if (opener.current instanceof HTMLElement) opener.current.focus();
+    }
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label={label}
+      className={styles.sheet}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        // A click on the backdrop lands on the dialog itself.
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className={styles.sheetBody}>{children}</div>
+    </dialog>
+  );
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in: come on in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#F0EFEB;background-image:linear-gradient(rgba(20,20,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.035) 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.n{font-family:'Public Sans',system-ui,sans-serif;font-weight:600;font-size:.8em;letter-spacing:-0.02em}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .42s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn.big{height:56px;padding:0 28px;font-size:16px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.topbar{background:#FFFFFF;border-bottom:1px solid #E2E0DC}
+.topin{max-width:1280px;margin:0 auto;padding:14px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 16px;border-radius:999px;border:1px solid #D6D3CE;font-size:14px;font-weight:500;text-decoration:none;color:#141414;background:#FFFFFF}
+.nav a.on{background:#141414;border-color:#141414;color:#FFFFFF;font-weight:600}
+.av{flex:none;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:700;box-sizing:border-box}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span:first-child{font-size:12.5px;font-weight:600}
+.hint{font-size:12.5px;color:#57534E;line-height:1.45}
+.in{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #D6D3CE;border-radius:12px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414}
+.in[readonly]{background:#F7F6F3;color:#57534E}
+.in:focus{outline:2px solid #141414;outline-offset:1px;border-color:#141414}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid #D6D3CE;background:#FFFFFF;font:600 13px 'Public Sans',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.seg.on{background:#141414;border-color:#141414;color:#FFFFFF}
+.seg:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #D6D3CE;border-radius:14px;cursor:pointer;background:#FFFFFF}
+.choice.on{border:1.5px solid #141414}
+.choice input{margin:3px 0 0;accent-color:#141414;width:18px;height:18px;flex:none}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.sheet{background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;box-shadow:0 18px 40px rgba(20,20,20,.16);box-sizing:border-box}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+.tag{position:relative;width:400px;max-width:100%;transform:rotate(-5deg)}
+.tag-top{background:#141414;color:#FFFFFF;border:1.5px solid #141414;border-radius:22px 22px 0 0;padding:20px 28px 16px}
+.tag-body{position:relative;background:#FFFFFF;border:1.5px solid #141414;border-top:0;border-radius:0 0 22px 22px;height:156px;display:flex;align-items:center;padding:0 30px;box-sizing:border-box;overflow:hidden}
+.tag-body::after{content:'';position:absolute;right:-1px;bottom:-1px;width:34px;height:34px;background:linear-gradient(135deg,#FFFFFF 50%,#E2E0DC 50%);border-top:1.5px solid #141414;border-left:1.5px solid #141414;border-radius:10px 0 20px 0}
+.blank{width:100%;border-bottom:2px dashed #A8A29E;height:64px}
+.tagdrop{animation:tagdrop .9s cubic-bezier(.2,.7,.2,1) backwards}
+.write{display:inline-block;animation:write .42s .55s cubic-bezier(.4,0,.2,1) backwards}
+.later{animation:rise .24s 1.25s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes tagdrop{0%{opacity:0;transform:translateY(-36px) rotate(-16deg)}60%{opacity:1}100%{transform:rotate(-5deg)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion: reduce){.tagdrop,.write,.later{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;overflow:hidden;box-sizing:border-box;padding:28px 40px 0">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div class="serif" style="font-size:30px;line-height:1">agency.</div>
+<span style="font-size:13px;color:#57534E">The studio's own workspace · only people the owner adds</span>
+</div>
+
+<main style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:88px 0 300px;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:56px;align-items:center">
+
+<sc-if value="{{isIdle}}" hint-placeholder-val="{{true}}">
+<section aria-label="Sign in" style="position:relative;padding-top:30px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">{{signedOutNote}}</span>
+<h1 class="serif title-in" style="margin:0;font-size:120px;line-height:.88;letter-spacing:-0.03em">Come on in.</h1>
+<p style="margin:26px 0 0;max-width:460px;font-size:17px;line-height:1.55;color:#57534E">Use the Google account the owner added for you. There's no password to remember here.</p>
+<div style="margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px">
+<button type="button" class="btn primary big" onClick="{{goGoogle}}"><span aria-hidden="true" style="width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#141414;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px">G</span>Continue with Google</button>
+<span style="font-size:13px;color:#57534E">First time? Use the address in the owner's WhatsApp message.</span>
+</div>
+</section>
+<div style="display:flex;justify-content:center">
+<div class="tag" aria-label="A blank name tag">
+<div class="tag-top"><div style="font-size:42px;font-weight:800;letter-spacing:.14em;line-height:1">HELLO</div><div style="margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.12em">I'M</div></div>
+<div class="tag-body"><div class="blank"></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{false}}">
+<section aria-label="Signed in" aria-live="polite" style="position:relative;padding-top:30px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">Friday, 18 December</span>
+<h1 class="serif title-in" style="margin:0;font-size:120px;line-height:.88;letter-spacing:-0.03em">Morning, Anjali.</h1>
+<p style="margin:26px 0 0;max-width:460px;font-size:17px;line-height:1.55;color:#57534E">You're on the list. Opening your day…</p>
+<div class="later" style="margin-top:30px"><a href="Main.dc.html" class="btn primary big">Open Home</a></div>
+<p class="hint" style="margin:14px 0 0">In the app this moment lasts about 1.5 seconds, then Home opens by itself. It only plays on a fresh sign-in.</p>
+</section>
+<div style="display:flex;justify-content:center">
+<div class="tag tagdrop">
+<div class="tag-top"><div style="font-size:42px;font-weight:800;letter-spacing:.14em;line-height:1">HELLO</div><div style="margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.12em">I'M</div></div>
+<div class="tag-body"><span class="serif write" style="font-size:84px;line-height:1;letter-spacing:-0.02em">Anjali</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isNotInvited}}" hint-placeholder-val="{{false}}">
+<section aria-label="Not on the list" style="position:relative;padding-top:30px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">neha.p@gmail.com</span>
+<h1 class="serif title-in" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-0.03em">Not on the list yet.</h1>
+<p style="margin:26px 0 0;max-width:470px;font-size:17px;line-height:1.55;color:#57534E">This Google account isn't one the owner has added. Ask them to add this exact address in People, or try the account they added.</p>
+<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
+<button type="button" class="btn primary big" onClick="{{goIdle}}">Try another Google account</button>
+<button type="button" class="btn big">Copy a note for the owner</button>
+</div>
+<p class="hint" style="margin:14px 0 0">The note reads: "Hi, can you add neha.p@gmail.com to agency.?"</p>
+</section>
+<div style="display:flex;justify-content:center">
+<div class="tag">
+<div class="tag-top"><div style="font-size:42px;font-weight:800;letter-spacing:.14em;line-height:1">HELLO</div><div style="margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.12em">I'M</div></div>
+<div class="tag-body"><span class="serif" style="font-size:96px;line-height:1;color:#A8A29E">?</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isClosed}}" hint-placeholder-val="{{false}}">
+<section aria-label="Login closed" style="position:relative;padding-top:30px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">Closed on 30 November</span>
+<h1 class="serif title-in" style="margin:0;font-size:104px;line-height:.9;letter-spacing:-0.03em">This login is closed.</h1>
+<p style="margin:26px 0 0;max-width:470px;font-size:17px;line-height:1.55;color:#57534E">The owner closed this login. Everything you made stays safe with the agency. If this is a mistake, ask them to reopen it.</p>
+<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
+<button type="button" class="btn big" onClick="{{goIdle}}">Use another Google account</button>
+</div>
+</section>
+<div style="display:flex;justify-content:center">
+<div class="tag" style="opacity:.55">
+<div class="tag-top"><div style="font-size:42px;font-weight:800;letter-spacing:.14em;line-height:1">HELLO</div><div style="margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.12em">I'M</div></div>
+<div class="tag-body"><span class="serif" style="font-size:84px;line-height:1;text-decoration:line-through;text-decoration-thickness:3px">Rahul</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStuck}}" hint-placeholder-val="{{false}}">
+<section aria-label="Google didn't answer" style="position:relative;padding-top:30px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">Nothing was changed</span>
+<h1 class="serif title-in" style="margin:0;font-size:120px;line-height:.88;letter-spacing:-0.03em">Stuck.</h1>
+<p style="margin:26px 0 0;max-width:460px;font-size:17px;line-height:1.55;color:#57534E">Google didn't answer, or the sign-in was cancelled. Try once more.</p>
+<div style="margin-top:30px"><button type="button" class="btn primary big" onClick="{{goGoogle}}">Try again</button></div>
+</section>
+<div style="display:flex;justify-content:center">
+<div class="tag">
+<div class="tag-top"><div style="font-size:42px;font-weight:800;letter-spacing:.14em;line-height:1">HELLO</div><div style="margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.12em">I'M</div></div>
+<div class="tag-body"><div class="blank"></div></div>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<div aria-hidden="true" class="serif" style="position:absolute;left:24px;bottom:-150px;font-size:420px;line-height:1;letter-spacing:-0.04em;white-space:nowrap;color:#141414;pointer-events:none">agency.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["Come on in","Welcome moment","Not on the list","Login closed","Google did not answer"],"default":"Come on in"},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { screen: null }; }
+  renderVals() {
+    const s = this.state.screen || this.props.screen || 'Come on in';
+    return {
+      isIdle: s === 'Come on in' || s === 'Signed out',
+      isWelcome: s === 'Welcome moment',
+      isNotInvited: s === 'Not on the list',
+      isClosed: s === 'Login closed',
+      isStuck: s === 'Google did not answer',
+      signedOutNote: s === 'Signed out' ? 'Signed out. See you soon.' : 'Friday, 18 December',
+      goGoogle: () => this.setState({ screen: 'Welcome moment' }),
+      goIdle: () => this.setState({ screen: 'Come on in' })
+    };
+  }
+}
+</script>
+</body>
+</html>

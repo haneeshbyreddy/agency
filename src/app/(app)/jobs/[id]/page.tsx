@@ -10,7 +10,7 @@ import { PeoplePanel } from "@/components/job/PeoplePanel";
 import { StagePanel } from "@/components/job/StagePanel";
 import styles from "@/components/job/job.module.css";
 import { findJobTitle, loadJob } from "@/lib/job";
-import { findViewer, getViewer } from "@/lib/viewer";
+import { findViewer, requireUser } from "@/lib/viewer";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function JobPage({ params }: Props) {
   const { id } = await params;
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const job = await loadJob(viewer, id);
   if (!job) notFound();
 

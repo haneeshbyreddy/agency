@@ -10,7 +10,7 @@ import { MoneyStrip } from "@/components/client/MoneyStrip";
 import { PaymentsPanel } from "@/components/client/PaymentsPanel";
 import styles from "@/components/client/client.module.css";
 import { loadNewJobChoices } from "@/lib/home";
-import { findViewer, getViewer } from "@/lib/viewer";
+import { findViewer, requireUser } from "@/lib/viewer";
 import { findClientName, loadClient } from "./load";
 
 type Props = { params: Promise<{ id: string }> };
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function ClientPage({ params }: Props) {
   const { id } = await params;
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const [client, newJob] = await Promise.all([loadClient(viewer, id), loadNewJobChoices(viewer)]);
   if (!client) notFound();
   const { money } = client;

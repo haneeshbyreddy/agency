@@ -6,8 +6,9 @@ import type { Prisma } from "@/generated/prisma/client";
 import { agencyToday } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { parseClientName, parseDeadline, parseTitle } from "@/lib/jobFields";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 import type { ActionResult } from "./[id]/actions";
+import { onTheList } from "@/lib/team";
 
 const field = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 const fail = (reason: string): ActionResult => ({ ok: false, reason });
@@ -28,7 +29,7 @@ async function clientNamed(tx: Prisma.TransactionClient, name: string): Promise<
  * make a second client under the old name.
  */
 export async function createJob(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const title = parseTitle(field(form, "title"));
   const fixedClientId = field(form, "clientId");
   const client = fixedClientId ? ({ ok: true, value: "" } as const) : parseClientName(field(form, "client"));
@@ -38,7 +39,7 @@ export async function createJob(_: ActionResult, form: FormData): Promise<Action
   if (!title.ok) return fail(title.reason);
   if (!client.ok) return fail(client.reason);
   if (!deadline.ok) return fail(deadline.reason);
-  const lead = await db.person.findFirst({ where: { id: leadId, active: true }, select: { id: true } });
+  const lead = await db.person.findFirst({ where: { id: leadId, ...onTheList }, select: { id: true } });
   if (!lead) return fail("Pick someone to lead it.");
   if (fixedClientId && !(await db.client.findUnique({ where: { id: fixedClientId }, select: { id: true } }))) {
     return fail("That client isn't here any more. Go back to Clients.");

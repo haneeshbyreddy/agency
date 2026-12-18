@@ -42,6 +42,9 @@
   --bubble-edge: rgba(20, 20, 20, 0.18);
   --fade-away: 0.7;
 
+  /* + Behind an open sheet (closing a login): the page held back, not hidden. */
+  --backdrop: rgba(20, 20, 20, 0.18);
+
   /* ── Type ───────────────────────────────────────────── */
   /* Digits and ₹ come first, from Public Sans (src/app/layout.tsx): Bacasime's own figures are old-style. */
   --font-display: var(--font-display-digits), var(--font-display-rupee), var(--font-bacasime), Georgia, serif;

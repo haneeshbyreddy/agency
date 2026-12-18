@@ -18,7 +18,7 @@ The design is in `design/`. `design/source/` holds the exact HTML and CSS of eve
 
 ## 2. Stack (a default, change it if you have a reason)
 
-Next.js (App Router) + TypeScript, Postgres with Prisma, Auth.js with two roles: `owner` and `staff`. Files are uploads to object storage or pasted Google Drive links (heavy video stays in Drive). Laptop first, light theme only. No dark mode. A screen opened on a phone (a link from WhatsApp) must still fit with no sideways scroll.
+Next.js (App Router) + TypeScript, Postgres with Prisma, Auth.js with Google sign-in only and two roles: `owner` and `staff` (§6, Who gets in). Files are uploads to object storage or pasted Google Drive links (heavy video stays in Drive). Laptop first, light theme only. No dark mode. A screen opened on a phone (a link from WhatsApp) must still fit with no sideways scroll.
 
 ## 3. Design tokens (the only values allowed)
 
@@ -84,6 +84,7 @@ They live in one file, `src/styles/tokens.css`. No raw hex, px font size or dura
 - **AttendanceGrid**: in, leave, half day, absent unpaid, Sunday, future, and no mark yet. It is also the leave calendar: approved leave shows on its days, past and future.
 - **PayRunTable**: salary, unpaid days, loss of pay, to pay, total.
 - **OwnerOnly**: wrapper that renders nothing for staff, enforced on the server too.
+- **Settings form pieces** (`src/components/form`): ChoiceCards (a question whose answers each need a line: Staff or Owner), Segmented (short answers as pills: Initials or Google photo, the working week), Sheet (a modal for the one decision that holds the page back: closing a login; lifted, so it has the peek shadow), SaveButton + useSave (“Saving…”, then a “Saved” bubble for 2 seconds where the button was; “Stuck. That didn’t save. Your change is still here.” with Try again; a refusal in words beside it), ConflictNote (“Haneesh changed Anjali’s salary a minute ago. Yours wasn’t saved, so nothing was overwritten.” + Show the latest). Errors are ink and bold, never red. **SettingsTabs**: Me · People · Agency for owners, drawn like the nav pills; staff have only Me, so no tabs.
 - **Crumbs** (“Clients / Sri Lakshmi Jewellers”), **EmptyState** (a calm sentence and, where there is one, the next step), **PageLoading** (a still bar for the headline on a nav page, the page’s own title elsewhere, and still placeholder panels, shown only if the page takes longer than `--dur-slow`; nothing loops or shimmers).
 - **ChangingFigure**: when a figure changes while you watch, the old value slides out and the new one in.
 - **RiseOnce** + **useFlip**: rows rise once per tab visit (`riseClass`, `riseStyle` from `rise.ts`); anything that changes place slides from where it was (base, move curve) and anything new fades in where it lands.
@@ -121,7 +122,12 @@ On every screen:
 
 ## 6. Data model
 
-- Person (name, initials, job title such as “Designer”, role owner|staff, monthly salary, active)
+- Person (name: the short name on chips; fullName; initials; title such as “Designer”; role owner|staff; status invited|active|closed; email, lowercase and unique: the Google address on the list; googleSub, the Google account it is linked to on first sign-in; phone; avatarMode initials|google and googleImage; joinedOn; invitedAt/By, firstSignInAt, closedAt/By, lastWorkingDay; updatedAt/By). No salary on Person and no delete: a login is closed and can be reopened
+- PersonChange (person, field, from, to, at, by): the history of a person: invited, role, address, status, names, title, joined on, phone
+- Session (token, person, expires): database sessions, 30 days. Closing a login expires them at once
+- SalaryChange (person, monthly amount, effective month, note, by, at): a salary is never edited, a new change starts from a month. 0 takes someone off the pay run
+- LeaveAdjustment (person, days in halves, year, reason, by, at)
+- AgencySettings (one row: name, working days, pay day, paid leave a year, loss-of-pay rule calendar_days|working_days, carry-over cap, half-day rule half|full|none) and SettingChange (key, old, new, effective month, by, at): the settings row is today's values; the log is what any month used. Holiday (date, name, by)
 - Client (name, since, kind such as “Jewellery shop”, contact such as “Venkatesh, owner”): names unique ignoring case, enforced by the database
 - Job (title, client, lead Person, deadline, stage, agreed amount, brief text, parked date: empty unless the job is parked; Home shows “parked 3 Nov”)
 - JobHelper (job, person)
@@ -131,7 +137,9 @@ On every screen:
 - Payment (job, client, amount, method, date, note)
 - Attendance (person, date, status in|leave|half|absent, markedAt): one per person per day
 - LeaveRequest (person, from, to, reason, status pending|approved|declined)
-- PayRun (month, confirmedAt, paidAt) and PayLine (payRun, person, salary, unpaidDays, lop, toPay): confirming locks the amounts and that month’s attendance
+- PayRun (month, confirmedAt, paidAt, rules: the month’s rules as they were confirmed) and PayLine (payRun, person, salary, unpaidDays, lop, toPay): confirming locks the amounts and that month’s attendance; a confirmed month is never recomputed from today’s settings
+
+**Who gets in.** One agency. Google sign-in only (scopes `openid email profile`), invite-only by address: an owner adds a Gmail or Workspace address on People, and the app sends nothing (the owner shares a WhatsApp note). At the door the address is lowercased and must be verified by Google; invited or active goes in (the first sign-in links the Google account and marks them active), closed is turned away with “This login is closed.”, an address not on the list sees “Not on the list yet.” with the address it tried, carried in a sealed note that expires in ten minutes, never in plain text in the address bar. Every request reads the person fresh from the database (`requireUser()`); a role or status change works on their next click. Owner pages answer staff with a real 404 (“Lost.”, `requireOwner()` in the area’s layout) and owner actions refuse on the server. `proxy.ts` only sends a request with no session cookie to `/signin`. There is always at least one active owner: role changes and closing a login take a database lock and count. Closing a login needs a new lead for every moving job they lead, takes them off jobs they help on (each in that job’s history), and ends their sessions; reopening makes them active, or invited if they never signed in. A changed Google address unlinks the old account and ends every session. `OWNER_EMAILS` and `npm run setup:owners` make the first owners (idempotent). The development picker is `/signin/dev`, only with `AUTH_DEV_LOGIN=1` outside production, and the app refuses to start in production with it set.
 
 **Never change a job without writing its history**: a StageEvent for a stage move, a JobChange for anything else, in the same transaction as the change. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief since the form was opened, the edit is refused and the page shows theirs, instead of writing over it: every edit form sends the value it opened with (`was`), and saving again after a refusal starts from theirs. A client’s details work the same way.
 
@@ -144,7 +152,9 @@ The two database rules Prisma’s schema can’t say (one Final per job, client 
 - Overdue = a balance on a job marked Done more than 30 days ago (counted from the last time it was marked Done).
 - Days with client = time since the last move into With client.
 - Revision round = number of times the job entered With client.
-- Loss of pay = salary ÷ days in month × unpaid days. An absent day is 1, a half day 0.5. Approved leave is paid. A weekday with no mark is not unpaid: it shows as “no mark” for the owner to correct.
+- A month’s salary = the latest SalaryChange on or before that month. A month’s rules = for each setting, the latest SettingChange on or before it (the agency’s name changes at once); its holidays come from Holiday.
+- Loss of pay = salary ÷ (the days in the month, or its working days, by the month’s rule) × unpaid days. An absent day is 1; a half day costs half, a full day or nothing, by the month’s rule. Approved leave is paid. A working day with no mark is not unpaid: it shows as “no mark” for the owner to correct. Days off in the working week and holidays never count as absent.
+- Paid leave left = the year’s days (a share by whole months for someone who joined that year, counting the month they joined, in half days) + carried over from last year (up to the cap, if the rule carries) + the owner’s adjustments − days taken − days booked.
 - Approved leave is read from LeaveRequest, never copied into Attendance; the owner can still mark a single day as Paid leave on the grid.
 - For a client, over its jobs that aren’t parked: billed = the agreed amounts, received = their payments, balance = the sum of positive balances.
 
@@ -163,15 +173,20 @@ Timesheets and timers. Budgets, profitability and utilisation reports. Hour-base
 7. Owner-only data is filtered on the server, not just hidden.
 8. Every motion explains a change; with Reduce Motion on, nothing moves but every state still changes.
 9. Compare each screen with its design side by side (`npm run shots`) and list any differences before moving on. A difference this file calls for is fine; say which rule it follows.
+10. The server decides who sees what. Salary and money never reach a staff browser: filtered in the query, proven by a test.
+11. Nothing is deleted: a login is closed and can be reopened. Every change to pay or rules is dated and says who made it; a confirmed month never changes. Never zero owners.
+12. Plain words where a person reads: never “user”, “tenant”, “permission” or “role-based”. No he/she about a person: their name, or “they”.
 
 Build one screen at a time, end to end with real data, and show me a screenshot before doing the next screen.
 
 Before every commit, fold that session’s decisions into the main rules. Status only holds what’s built, what’s not, and what’s next.
 
-## 9. Status (19 December 2026)
+## 9. Status (19 December 2026, identity in progress)
 
 **Built.** Every screen in §5, end to end on seeded data, checked as owner and as staff, at laptop and phone widths: Home (`/`) with New job and Ask for leave, Job (`/jobs/[id]`) with every edit, Clients, Client with Record payment and Edit details, Files, and Office with leave answers, attendance corrections and the pay run. The whole data model with its history, and a seed for a 10-person agency with two months of attendance, a confirmed November pay run and leave in every state (`npm run db:reset`). Every component in §4. A development-only sign-in picker (`/signin`), “Lost.”, “Stuck.” and a loading state for every page. `npm test`: derived values, dates, stage moves, file links, history lines, form input, client and file search rules, leave, attendance, the pay run, and the two hand-written indexes. `npm run shots <screen>` compares a screen with its design (`--as=Name`, `--phone`); `node scripts/final-shots.mjs` fills `review/final/`.
 
-**Not built.** Moving a job to another client. Unlocking a confirmed pay month. Real sign-in: only the dev picker exists, behind `AUTH_DEV_LOGIN=1`. Hosting. File uploads to storage: files are links only.
+**Identity, Wave 0 built** (plan: `docs/plan-identity.md`, brief: `docs/MASTER-PROMPT-identity.md`, boards: `design/source/identity/`): the schema and its data migration (salaries into SalaryChange, rules into AgencySettings and SettingChange), Google sign-in with our own Person adapter and database sessions, the door and its states’ data, `requireUser()` / `requireOwner()`, closing and reopening logins, roles with never zero owners, `npm run setup:owners`, salary, rules and leave balance from history (`src/lib/history.ts`, `leaveBalance.ts`, `rules.ts`), the settings form pieces, and tests for all of it against a real throwaway database (`agency_test`). `npm run shots` knows the identity boards: signin, welcome, not-listed, closed, stuck, me, people, invite, person, agency.
 
-**Next.** Real sign-in (Auth.js with email or Google, the same two roles), then hosting.
+**Not built.** The identity screens: the sign-in door and welcome, Me, People, Invite, a person’s page, Agency, the avatar menu, and the pay run and Office reading salary and rules from history (Wave 1–2). Moving a job to another client. Unlocking a confirmed pay month. Hosting. File uploads to storage: files are links only.
+
+**Next.** The identity screens in parallel (Wave 1), then the avatar menu, checks and screenshots (Wave 2), then hosting prepared (Wave 3) and the polish pass.

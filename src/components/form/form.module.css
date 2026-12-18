@@ -1,0 +1,219 @@
+/* Shared settings form pieces (Settings boards: .choice, .seg, .sheet, saving states). */
+
+.hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+
+/* ── Choice cards ─────────────────────────────────────── */
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color var(--dur-instant) var(--ease-settle);
+}
+
+.choice:hover {
+  border-color: var(--ink);
+}
+
+/* The chosen card: a heavier ink edge, with the padding giving back the half pixel so nothing shifts. */
+.choice:has(input:checked) {
+  padding: 13.5px 15.5px;
+  border: 1.5px solid var(--ink);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.choice[data-disabled] {
+  cursor: default;
+  color: var(--text-soft);
+}
+
+.choice[data-disabled]:hover {
+  border-color: var(--control-line);
+}
+
+.choice input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--ink);
+}
+
+.choiceLabel {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Segmented pills ─────────────────────────────────── */
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The real input stays for keyboards and screen readers, under the pill. */
+.segmentInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmentFace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  min-width: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  pointer-events: none;
+  transition:
+    background-color var(--dur-instant) var(--ease-settle),
+    border-color var(--dur-instant) var(--ease-settle),
+    color var(--dur-instant) var(--ease-settle),
+    transform var(--dur-instant) var(--ease-settle);
+}
+
+.segment:hover .segmentFace {
+  border-color: var(--ink);
+  background: var(--line-faint);
+}
+
+.segment:active .segmentFace {
+  transform: translateY(1px);
+}
+
+.segmentInput:checked + .segmentFace {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.segmentInput:focus-visible + .segmentFace {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ── Sheet ───────────────────────────────────────────── */
+
+.sheet {
+  width: min(640px, calc(100vw - 2 * var(--page-gutter)));
+  max-height: calc(100dvh - 2 * var(--page-gutter));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-peek);
+}
+
+.sheet[open] {
+  animation: sheetIn var(--dur-base) var(--ease-settle);
+}
+
+.sheet::backdrop {
+  background: var(--backdrop);
+}
+
+.sheet[open]::backdrop {
+  animation: fadeIn var(--dur-base) var(--ease-settle);
+}
+
+.sheetBody {
+  padding: 28px;
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Saving ──────────────────────────────────────────── */
+
+.saveColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saveRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  /* As tall as a button, so "Saved" takes its place without the panel jumping. */
+  min-height: 44px;
+}
+
+.saved {
+  transform: rotate(-2deg);
+  animation: fadeIn var(--dur-quick) var(--ease-settle);
+}
+
+/* Errors are ink and bold, never red. */
+.stuck {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+}
+
+/* ── Someone else changed it ─────────────────────────── */
+
+.conflict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+}
+
+.conflictText {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+}

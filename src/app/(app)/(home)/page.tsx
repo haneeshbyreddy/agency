@@ -12,12 +12,12 @@ import { WhoLegend } from "@/components/home/WhoLegend";
 import styles from "@/components/home/home.module.css";
 import { plural } from "@/lib/dates";
 import { loadHome } from "@/lib/home";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 
 export const metadata = { title: "Today" };
 
 export default async function HomePage() {
-  const viewer = await getViewer();
+  const viewer = await requireUser();
   const home = await loadHome(viewer);
   // Nothing is moving at all: one calm sentence instead of ten rows that each say so.
   const anyoneBusy = home.rows.some((person) => person.chips.length > 0);

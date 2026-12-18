@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import type { ActionResult } from "@/app/(app)/jobs/[id]/actions";
 import { parseClientDetails, sameDetails } from "@/lib/client";
 import { db } from "@/lib/db";
-import { getViewer } from "@/lib/viewer";
+import { requireUser } from "@/lib/viewer";
 
 const field = (form: FormData, key: string) => String(form.get(key) ?? "");
 const fail = (reason: string): ActionResult => ({ ok: false, reason });
@@ -18,7 +18,7 @@ const taken = (name: string) => fail(`There's already a client called ${name}. P
  * history, so no JobChange is written.
  */
 export async function saveClientDetails(_: ActionResult, form: FormData): Promise<ActionResult> {
-  await getViewer();
+  await requireUser();
   const id = field(form, "clientId");
   const next = parseClientDetails({ name: field(form, "name"), kind: field(form, "kind"), contact: field(form, "contact") });
   if (!next.ok) return fail(next.reason);

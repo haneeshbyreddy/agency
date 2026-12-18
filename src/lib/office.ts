@@ -23,6 +23,7 @@ import { loadClientMoney } from "./clientMoney";
 import { addDays, agencyDateOf, agencyToday, formatDayMonth, formatDayRange, plural } from "./dates";
 import { db } from "./db";
 import { payLine, payStep, payTotals, unpaidDays, type PayLineView, type PayStep, type PayTotals } from "./payrun";
+import { loadSalaries } from "./rules";
 import type { Viewer } from "./viewer";
 
 // Office: the owner's own page. Everything here is owner-only: for anyone else
@@ -139,9 +140,9 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
 
   const [people, marks, approved, pending, run, clientMoney, clients] = await Promise.all([
     db.person.findMany({
-      where: { active: true },
+      where: { status: { not: "closed" } },
       orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, initials: true, role: true, monthlySalary: true },
+      select: { id: true, name: true, initials: true, role: true },
     }),
     db.attendance.findMany({
       where: { date: { gte: month, lt: monthAfter } },
@@ -151,10 +152,10 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
     db.leaveRequest.findMany({
       where: { status: "approved", to: { gte: month < yearStart ? month : yearStart } },
       orderBy: { from: "asc" },
-      select: { id: true, personId: true, from: true, to: true, reason: true, person: { select: { name: true, active: true } } },
+      select: { id: true, personId: true, from: true, to: true, reason: true, person: { select: { name: true, status: true } } },
     }),
     db.leaveRequest.findMany({
-      where: { status: "pending", person: { active: true } },
+      where: { status: "pending", person: { status: { not: "closed" } } },
       orderBy: { createdAt: "asc" },
       select: { id: true, personId: true, from: true, to: true, reason: true, person: { select: { name: true, initials: true } } },
     }),
@@ -201,7 +202,7 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
       .filter((j) => j.leadId === r.personId || j.helpers.some((h) => h.personId === r.personId))
       .map((j) => ({ title: j.title, deadline: j.deadline!, leads: j.leadId === r.personId }));
     const othersOff = [
-      ...new Set(approved.filter((l) => l.personId !== r.personId && l.person.active && l.from <= r.to && r.from <= l.to).map((l) => l.person.name)),
+      ...new Set(approved.filter((l) => l.personId !== r.personId && l.person.status !== "closed" && l.from <= r.to && r.from <= l.to).map((l) => l.person.name)),
     ];
     const taken = leaveTaken(
       theirMarks.filter((m) => m.personId === r.personId),
@@ -220,7 +221,7 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
   });
 
   const comingUp: LeaveAhead[] = approved
-    .filter((l) => l.to >= today && l.person.active)
+    .filter((l) => l.to >= today && l.person.status !== "closed")
     .map((l) => ({
       id: l.id,
       name: l.person.name,
@@ -259,7 +260,8 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
     .map((p) => gridRow(p, month, marksOf(p.id), approvedOf(p.id), today, locked));
 
   // ── Pay: stored lines once confirmed, worked out from attendance before ──
-  const onRun = people.filter((p) => p.monthlySalary > 0);
+  const salaries = await loadSalaries(people.map((p) => p.id), month);
+  const onRun = people.filter((p) => salaries.has(p.id)).map((p) => ({ ...p, monthlySalary: salaries.get(p.id)! }));
   const lines: PayLineView[] = run?.confirmedAt
     ? run.lines.map((l) => ({
         personId: l.personId,
@@ -307,14 +309,16 @@ export async function loadOffice(viewer: Viewer, monthText?: string): Promise<Of
  */
 export async function draftPayLines(month: Date): Promise<PayLineView[]> {
   const monthAfter = addMonths(month, 1);
-  const [people, marks] = await Promise.all([
+  const [team, marks] = await Promise.all([
     db.person.findMany({
-      where: { active: true, monthlySalary: { gt: 0 } },
+      where: { status: { not: "closed" } },
       orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, monthlySalary: true },
+      select: { id: true, name: true },
     }),
     db.attendance.findMany({ where: { date: { gte: month, lt: monthAfter } }, select: { personId: true, status: true } }),
   ]);
+  const salaries = await loadSalaries(team.map((p) => p.id), month);
+  const people = team.filter((p) => salaries.has(p.id)).map((p) => ({ ...p, monthlySalary: salaries.get(p.id)! }));
   const days = daysInMonth(month);
   return people.map((p) =>
     payLine({ personId: p.id, name: p.name, salary: p.monthlySalary }, unpaidDays(marks.filter((m) => m.personId === p.id)), days),

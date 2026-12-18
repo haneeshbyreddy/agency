@@ -4,6 +4,9 @@
 //   node scripts/screenshot.mjs                      # home, against http://localhost:3000
 //   node scripts/screenshot.mjs job                  # the Job page (Store launch video)
 //   node scripts/screenshot.mjs clients | client | files | office
+//   node scripts/screenshot.mjs signin | welcome | not-listed | closed | stuck
+//   node scripts/screenshot.mjs me | people | invite | person | agency
+//   node scripts/screenshot.mjs flows | states       # boards only
 //   node scripts/screenshot.mjs --design-only
 //   node scripts/screenshot.mjs files --as=Anjali    # signed in as someone else (staff)
 //   node scripts/screenshot.mjs files --phone        # 390 px wide, app only
@@ -29,19 +32,44 @@ const SCREENS = {
   client: { design: "04-client.html", path: "/clients/client-lakshmi", signInAs: "Ravi" },
   files: { design: "05-files.html", path: "/files", signInAs: "Ravi" },
   office: { design: "06-office.html", path: "/office", signInAs: "Ravi" },
+
+  // Identity (design/source/identity). signInAs: null is signed out. `note`
+  // is an address the sign-in page shows, sealed the way the app seals it.
+  signin: { design: "identity/Signin.dc.html?screen=Come on in", path: "/signin", signInAs: null },
+  // The welcome moment plays with motion on, and is caught before it moves on to Home.
+  welcome: { design: "identity/Signin.dc.html?screen=Welcome moment", path: "/signin/welcome", signInAs: "Anjali", motion: true, catchAt: 1100 },
+  "not-listed": { design: "identity/Signin.dc.html?screen=Not on the list", path: "/signin?state=not-listed", note: "someone.new@example.com", signInAs: null },
+  closed: { design: "identity/Signin.dc.html?screen=Login closed", path: "/signin?state=closed", note: "rahul.kumar@example.com", signInAs: null },
+  stuck: { design: "identity/Signin.dc.html?screen=Google did not answer", path: "/signin?state=stuck", signInAs: null },
+  me: { design: "identity/SettingsMe.dc.html", path: "/settings/me", signInAs: "Anjali" },
+  people: { design: "identity/SettingsPeople.dc.html", path: "/settings/people", signInAs: "Ravi" },
+  invite: { design: "identity/SettingsInvite.dc.html", path: "/settings/people/new", signInAs: "Ravi" },
+  person: { design: "identity/SettingsPerson.dc.html", path: "/settings/people/person-anjali", signInAs: "Ravi" },
+  agency: { design: "identity/SettingsAgency.dc.html", path: "/settings/agency", signInAs: "Ravi" },
+  // Boards with no one screen of their own, kept for reference: design only.
+  flows: { design: "identity/Flows.dc.html", designOnly: true },
+  states: { design: "identity/SettingsStates.dc.html", designOnly: true },
 };
+
+// The sign-in page's sealed note, made by the app's own code (src/lib/auth/note.ts).
+async function sealed(email) {
+  const { execFileSync } = await import("node:child_process");
+  const code = `import "dotenv/config"; import { sealNote } from "./src/lib/auth/note.ts"; process.stdout.write(sealNote(${JSON.stringify(email)}));`;
+  return execFileSync("npx", ["tsx", "--eval", code], { cwd: ROOT, encoding: "utf8" }).trim();
+}
 
 const args = process.argv.slice(2);
 const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
 const screenName = args.find((a) => !a.startsWith("--")) ?? "home";
-const designOnly = args.includes("--design-only");
+const designOnly = args.includes("--design-only") || SCREENS[screenName]?.designOnly;
 const phone = args.includes("--phone");
 const appOnly = args.includes("--app-only") || phone;
 const screen = SCREENS[screenName];
 if (!screen) throw new Error(`Unknown screen "${screenName}". Known: ${Object.keys(SCREENS).join(", ")}`);
 const signInAs = flag("as") ?? screen.signInAs;
+const appPath = screen.note ? `${screen.path}&note=${await sealed(screen.note)}` : screen.path;
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
-const OUT = join(ROOT, flag("out") ?? "review");
+const OUT = resolve(ROOT, flag("out") ?? "review");
 const WIDTH = phone ? 390 : 1280;
 // review/files-app.png; with --as or --phone, review/files-anjali-phone-app.png
 const stem = [screenName, flag("as")?.toLowerCase(), phone && "phone"].filter(Boolean).join("-");
@@ -52,7 +80,7 @@ function serveDesign() {
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     const file =
-      url.pathname === "/support.js"
+      url.pathname.endsWith("/support.js")
         ? join(ROOT, "scripts/design-preview/support.js")
         : join(ROOT, "design/source", url.pathname.replace(/^\/+/, ""));
     try {
@@ -99,6 +127,7 @@ async function launch() {
 
 const browser = await launch();
 const context = await browser.newContext({ viewport: { width: WIDTH, height: 900 }, reducedMotion: "reduce", deviceScaleFactor: phone ? 2 : 1 });
+const motionContext = screen.motion ? await browser.newContext({ viewport: { width: WIDTH, height: 900 }, deviceScaleFactor: phone ? 2 : 1 }) : null;
 const page = await context.newPage();
 await mkdir(OUT, { recursive: true });
 
@@ -115,19 +144,23 @@ if (!appOnly) {
 }
 
 if (!designOnly) {
-  await page.goto(`${APP_URL}/signin`);
-  await page.getByRole("button", { name: new RegExp(`^${signInAs}\\b`) }).click();
-  await page.waitForURL(`${APP_URL}/`);
-  if (screen.path !== "/") await page.goto(`${APP_URL}${screen.path}`);
-  if (screen.open) {
-    await page.getByRole("link", { name: screen.open }).first().click();
-    await page.waitForURL(/\/jobs\//);
+  const app = motionContext ? await motionContext.newPage() : page;
+  if (signInAs) {
+    await app.goto(`${APP_URL}/signin/dev`);
+    await app.getByRole("button", { name: new RegExp(`^${signInAs}\\b`) }).click();
+    await app.waitForURL(`${APP_URL}/`);
   }
-  await settle(page);
+  if (appPath !== "/") await app.goto(`${APP_URL}${appPath}`);
+  if (screen.open) {
+    await app.getByRole("link", { name: screen.open }).first().click();
+    await app.waitForURL(/\/jobs\//);
+  }
+  if (screen.catchAt) await app.waitForTimeout(screen.catchAt);
+  else await settle(app);
   const appPng = join(OUT, `${stem}-app.png`);
-  await page.screenshot({ path: appPng, fullPage: true });
+  await app.screenshot({ path: appPng, fullPage: true });
   console.log("app:", appPng);
-  const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const sideways = await app.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (sideways > 0) console.log(`WARNING: the page scrolls sideways by ${sideways}px`);
 }
 
@@ -140,7 +173,7 @@ if (!designOnly && !appOnly) {
   await sbs.setViewportSize({ width: WIDTH * 2 + 72, height: 900 });
   await sbs.setContent(`<!doctype html><html><body style="margin:0;padding:24px;background:#e7e5e1;font:600 18px system-ui;display:flex;gap:24px;align-items:flex-start">
     <figure style="margin:0"><figcaption style="margin-bottom:10px">Design · design/source/${screen.design}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${d}"></figure>
-    <figure style="margin:0"><figcaption style="margin-bottom:10px">App · ${page.url()}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${a}"></figure>
+    <figure style="margin:0"><figcaption style="margin-bottom:10px">App · ${APP_URL}${screen.path}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${a}"></figure>
   </body></html>`);
   const sbsPng = join(OUT, `${stem}-side-by-side.png`);
   await sbs.screenshot({ path: sbsPng, fullPage: true });

@@ -36,3 +36,16 @@ describe("day ranges", () => {
   it("names both months across a month end", () => assert.equal(formatDayRange(day(13), day(15)), "31 Dec to 2 Jan"));
   it("is just the day for one day", () => assert.equal(formatDayRange(day(1), day(1)), "19 Dec"));
 });
+
+describe("when something happened", () => {
+  const now = new Date("2026-12-19T10:00:00Z"); // 3:30 pm in India
+  it("reads like a person says it", async () => {
+    const { agoWords } = await import("./dates");
+    assert.equal(agoWords(new Date("2026-12-19T09:59:40Z"), now), "just now");
+    assert.equal(agoWords(new Date("2026-12-19T09:58:50Z"), now), "a minute ago");
+    assert.equal(agoWords(new Date("2026-12-19T09:48:00Z"), now), "12 minutes ago");
+    assert.equal(agoWords(new Date("2026-12-19T04:12:00Z"), now), "at 9:42");
+    assert.equal(agoWords(new Date("2026-12-18T12:00:00Z"), now), "yesterday");
+    assert.equal(agoWords(new Date("2026-11-03T12:00:00Z"), now), "on 3 Nov");
+  });
+});

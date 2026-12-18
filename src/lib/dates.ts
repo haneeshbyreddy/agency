@@ -96,3 +96,18 @@ export function formatDayRange(from: Date, to: Date): string {
   const sameMonth = from.getUTCMonth() === to.getUTCMonth() && from.getUTCFullYear() === to.getUTCFullYear();
   return `${sameMonth ? dayOfMonth.format(from) : dayMonth.format(from)} to ${dayMonth.format(to)}`;
 }
+
+/**
+ * When something happened, said the way a person would: "just now", "a minute
+ * ago", "12 minutes ago", "at 9:42" earlier today, "yesterday", "on 3 Nov".
+ */
+export function agoWords(moment: Date, now: Date = new Date()): string {
+  const minutes = Math.floor((now.getTime() - moment.getTime()) / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 2) return "a minute ago";
+  if (minutes < 60) return `${minutes} minutes ago`;
+  const days = daysBetween(agencyDateOf(moment), agencyToday(now));
+  if (days === 0) return `at ${formatClock(moment)}`;
+  if (days === 1) return "yesterday";
+  return `on ${formatDayMonth(agencyDateOf(moment))}`;
+}

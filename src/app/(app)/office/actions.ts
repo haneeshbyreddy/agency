@@ -6,7 +6,7 @@ import { isSunday, monthName, monthStart, parseMonthKey, type Mark } from "@/lib
 import { agencyToday, parseIsoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { draftPayLines } from "@/lib/office";
-import { getViewer } from "@/lib/viewer";
+import { requireOwner, requireUser } from "@/lib/viewer";
 import type { ActionResult } from "../jobs/[id]/actions";
 
 // Office is the owner's alone. Every action here checks that on the server,
@@ -14,7 +14,6 @@ import type { ActionResult } from "../jobs/[id]/actions";
 
 const field = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 const fail = (reason: string): ActionResult => ({ ok: false, reason });
-const NOT_YOURS = "Only the owner can do that.";
 
 /** Leave shows on Home, attendance feeds the pay run, pay is on Office: refresh them all. */
 function changed(): ActionResult {
@@ -26,8 +25,7 @@ const locked = (month: Date) => `${monthName(month)} pay is confirmed, so ${mont
 
 /** Approve or decline a leave request. Status only: approved leave fills the grid without copying marks. */
 export async function answerLeave(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") return fail(NOT_YOURS);
+  const viewer = await requireOwner();
   const id = field(form, "id");
   const answer = field(form, "answer");
   if (answer !== "approved" && answer !== "declined") return fail("Approve it or decline it.");
@@ -46,8 +44,7 @@ const MARKS: Mark[] = ["in", "half", "leave", "absent"];
 
 /** Correct one day on the grid: In, Half day, Paid leave, Absent (unpaid), or clear it. */
 export async function setAttendance(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") return fail(NOT_YOURS);
+  const viewer = await requireOwner();
   const personId = field(form, "personId");
   const date = parseIsoDay(field(form, "date"));
   const raw = field(form, "status");
@@ -60,7 +57,7 @@ export async function setAttendance(_: ActionResult, form: FormData): Promise<Ac
 
   const month = monthStart(date);
   const [person, run] = await Promise.all([
-    db.person.findFirst({ where: { id: personId, active: true }, select: { id: true } }),
+    db.person.findFirst({ where: { id: personId, status: { not: "closed" } }, select: { id: true } }),
     db.payRun.findUnique({ where: { month }, select: { confirmedAt: true } }),
   ]);
   if (!person) return fail("That person isn't on the team any more.");
@@ -92,8 +89,7 @@ export async function setAttendance(_: ActionResult, form: FormData): Promise<Ac
  * one step for the whole run.
  */
 export async function advancePayRun(_: ActionResult, form: FormData): Promise<ActionResult> {
-  const viewer = await getViewer();
-  if (viewer.role !== "owner") return fail(NOT_YOURS);
+  const viewer = await requireOwner();
   const month = parseMonthKey(field(form, "month"));
   const step = field(form, "step");
   if (!month) return fail("That month isn't one Office knows.");

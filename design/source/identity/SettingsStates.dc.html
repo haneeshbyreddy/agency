@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: every other state</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#F0EFEB;background-image:linear-gradient(rgba(20,20,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.035) 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.n{font-family:'Public Sans',system-ui,sans-serif;font-weight:600;font-size:.8em;letter-spacing:-0.02em}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .42s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn.big{height:56px;padding:0 28px;font-size:16px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.topbar{background:#FFFFFF;border-bottom:1px solid #E2E0DC}
+.topin{max-width:1280px;margin:0 auto;padding:14px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 16px;border-radius:999px;border:1px solid #D6D3CE;font-size:14px;font-weight:500;text-decoration:none;color:#141414;background:#FFFFFF}
+.nav a.on{background:#141414;border-color:#141414;color:#FFFFFF;font-weight:600}
+.av{flex:none;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:700;box-sizing:border-box}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span:first-child{font-size:12.5px;font-weight:600}
+.hint{font-size:12.5px;color:#57534E;line-height:1.45}
+.in{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #D6D3CE;border-radius:12px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414}
+.in[readonly]{background:#F7F6F3;color:#57534E}
+.in:focus{outline:2px solid #141414;outline-offset:1px;border-color:#141414}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid #D6D3CE;background:#FFFFFF;font:600 13px 'Public Sans',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.seg.on{background:#141414;border-color:#141414;color:#FFFFFF}
+.seg:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #D6D3CE;border-radius:14px;cursor:pointer;background:#FFFFFF}
+.choice.on{border:1.5px solid #141414}
+.choice input{margin:3px 0 0;accent-color:#141414;width:18px;height:18px;flex:none}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.sheet{background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;box-shadow:0 18px 40px rgba(20,20,20,.16);box-sizing:border-box}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+.lab{position:absolute;left:22px;top:-14px;transform:rotate(-3deg)}
+.bar{height:12px;border-radius:999px;background:#EFEDE9}
+.err{border-color:#141414 !important;border-width:1.5px !important}
+</style>
+</helmet>
+<div style="width:1280px;box-sizing:border-box;padding:56px 64px 64px">
+<span class="bubble" style="transform:rotate(-3deg);font-size:13px">Owner view unless marked</span>
+<h1 class="serif" style="margin:16px 0 0;font-size:72px;line-height:.95;letter-spacing:-0.02em">The other moments.</h1>
+<p style="margin:14px 0 0;max-width:760px;font-size:16px;line-height:1.55;color:#57534E">Closing a login, first use, mistakes and waiting. Same words and voice as "Lost." and "Stuck." elsewhere in the app.</p>
+
+<div style="margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;align-items:start">
+
+<section class="sheet" aria-label="Close a login" style="position:relative;padding:24px 26px;grid-row:span 2">
+<span class="bubble lab">Close Anjali's login…</span>
+<h2 class="serif" style="margin:8px 0 0;font-size:40px;line-height:1.05">Before Anjali's login closes.</h2>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:#57534E">She leads 2 jobs that are still moving. Pick who takes each one. She also helps on 1 job; she'll come off it.</p>
+<div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:12px;align-items:center;padding:12px 14px;border:1px solid #E2E0DC;border-radius:14px">
+<span><b style="font-size:14px">Admissions brochure</b><span class="hint" style="display:block">Little Oaks · Making · due Sat 19</span></span>
+<label><span style="position:absolute;left:-9999px">New lead</span><select class="in"><option>Meera</option></select></label>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:12px;align-items:center;padding:12px 14px;border:1px solid #E2E0DC;border-radius:14px">
+<span><b style="font-size:14px">Menu redesign</b><span class="hint" style="display:block">Spice Route · Making · due Wed 23</span></span>
+<label><span style="position:absolute;left:-9999px">New lead</span><select class="in"><option>Pick someone</option></select></label>
+</div>
+</div>
+<label class="f" style="margin-top:16px"><span>Last working day</span><input class="in" value="31 Dec 2026"><span class="hint">Her December pay counts days up to here. After it she leaves the pay run.</span></label>
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button type="button" class="btn primary" disabled>Close her login</button>
+<button type="button" class="btn ghost">Keep it open</button>
+<span class="hint">Pick a lead for Menu redesign first.</span>
+</div>
+</section>
+
+<section class="panel" aria-label="People with only you" style="position:relative">
+<span class="bubble lab">People · first day</span>
+<h2 class="serif" style="margin:8px 0 0;font-size:40px;line-height:1.05">Just you so far.</h2>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:#57534E">Add the team, one Google address each. They'll sign in with Google, no passwords.</p>
+<div style="margin-top:16px"><a href="SettingsInvite.dc.html" class="btn primary">Invite someone</a></div>
+</section>
+
+<section class="panel" aria-label="Address already used" style="position:relative">
+<span class="bubble lab">Invite · same address twice</span>
+<label class="f" style="margin-top:8px"><span>Google address they'll sign in with</span><input class="in err" value="karthik.edits@gmail.com" aria-invalid="true" aria-describedby="dup"><span id="dup" style="font-size:13px;font-weight:600">Karthik already signs in with this address.</span></label>
+<p class="hint" style="margin:10px 0 0">Errors are ink, bold and say what to do. Never red, never pink.</p>
+</section>
+
+<section class="panel" aria-label="Last owner" style="position:relative">
+<span class="bubble lab">Role · last owner</span>
+<div role="radiogroup" aria-label="Role" style="margin-top:8px;display:flex;flex-direction:column;gap:10px">
+<label class="choice" style="opacity:.5"><input type="radio" name="lo" disabled><span style="font-size:14px;font-weight:600">Staff</span></label>
+<label class="choice on"><input type="radio" name="lo" checked><span style="font-size:14px;font-weight:600">Owner</span></label>
+</div>
+<p style="margin:12px 0 0;font-size:13.5px;font-weight:600">You're the only owner. Make someone else an owner first.</p>
+</section>
+
+<section class="panel" aria-label="Saving" style="position:relative">
+<span class="bubble lab">Saving · saved · didn't save</span>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn primary" disabled>Saving…</button><span class="hint">Button holds its place; the page stays usable.</span></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="bubble" style="transform:rotate(-2deg)">Saved</span><span class="hint">Appears for 2 seconds where the button was.</span></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="serif" style="font-size:30px;line-height:1">Stuck.</span><span style="font-size:13.5px">Didn't save. Your change is still here.</span><button type="button" class="btn">Try again</button></div>
+</div>
+</section>
+
+<section class="panel" aria-label="Someone else changed it" style="position:relative">
+<span class="bubble lab">Two owners, same person</span>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.55"><b>Haneesh changed Anjali's salary a minute ago.</b> Yours wasn't saved, so nothing was overwritten.</p>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary">Show the latest</button></div>
+</section>
+
+<section class="panel" aria-label="Loading People" style="position:relative">
+<span class="bubble lab">People · loading</span>
+<div aria-hidden="true" style="margin-top:12px;display:flex;flex-direction:column;gap:0">
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0"><span style="width:38px;height:38px;border-radius:50%;background:#EFEDE9;flex:none"></span><span class="bar" style="width:40%"></span><span class="bar" style="width:14%;margin-left:auto"></span></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #EFEDE9"><span style="width:38px;height:38px;border-radius:50%;background:#EFEDE9;flex:none"></span><span class="bar" style="width:32%"></span><span class="bar" style="width:12%;margin-left:auto"></span></div>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #EFEDE9"><span style="width:38px;height:38px;border-radius:50%;background:#EFEDE9;flex:none"></span><span class="bar" style="width:45%"></span><span class="bar" style="width:16%;margin-left:auto"></span></div>
+</div>
+<p class="hint" style="margin:6px 0 0">Still shapes, no shimmer. With Reduce Motion nothing changes.</p>
+</section>
+
+<section class="panel" aria-label="Staff opens an owner page" style="position:relative">
+<span class="bubble lab">Staff · types /settings/people</span>
+<h2 class="serif" style="margin:8px 0 0;font-size:40px;line-height:1.05">Lost.</h2>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:#57534E">This page doesn't exist. The server answers 404, the same as any wrong address, so owner pages aren't even hinted at.</p>
+<div style="margin-top:14px"><a href="Main.dc.html" class="btn">Go to Home</a></div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

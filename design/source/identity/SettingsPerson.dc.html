@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: one person (owner only)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#F0EFEB;background-image:linear-gradient(rgba(20,20,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.035) 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.n{font-family:'Public Sans',system-ui,sans-serif;font-weight:600;font-size:.8em;letter-spacing:-0.02em}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .42s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn.big{height:56px;padding:0 28px;font-size:16px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.topbar{background:#FFFFFF;border-bottom:1px solid #E2E0DC}
+.topin{max-width:1280px;margin:0 auto;padding:14px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 16px;border-radius:999px;border:1px solid #D6D3CE;font-size:14px;font-weight:500;text-decoration:none;color:#141414;background:#FFFFFF}
+.nav a.on{background:#141414;border-color:#141414;color:#FFFFFF;font-weight:600}
+.av{flex:none;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:700;box-sizing:border-box}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span:first-child{font-size:12.5px;font-weight:600}
+.hint{font-size:12.5px;color:#57534E;line-height:1.45}
+.in{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #D6D3CE;border-radius:12px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414}
+.in[readonly]{background:#F7F6F3;color:#57534E}
+.in:focus{outline:2px solid #141414;outline-offset:1px;border-color:#141414}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid #D6D3CE;background:#FFFFFF;font:600 13px 'Public Sans',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.seg.on{background:#141414;border-color:#141414;color:#FFFFFF}
+.seg:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #D6D3CE;border-radius:14px;cursor:pointer;background:#FFFFFF}
+.choice.on{border:1.5px solid #141414}
+.choice input{margin:3px 0 0;accent-color:#141414;width:18px;height:18px;flex:none}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.sheet{background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;box-shadow:0 18px 40px rgba(20,20,20,.16);box-sizing:border-box}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header class="topbar"><div class="topin"><a href="Main.dc.html" class="serif" style="font-size:30px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a><nav class="nav" aria-label="Main"><a href="Main.dc.html">Home</a><a href="Clients.dc.html">Clients</a><a href="Files.dc.html">Files</a><a href="Office.dc.html">Office</a></nav><label style="flex:1 1 220px;max-width:360px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:42px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label><a href="SettingsMe.dc.html" aria-label="Your profile and settings" class="av" style="width:42px;height:42px;font-size:13px;text-decoration:none;background:#141414;color:#FFFFFF;outline:2px solid #141414;outline-offset:3px;">RV</a></div></header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<a href="SettingsPeople.dc.html" class="link" style="display:inline-block;margin-top:28px">← People</a>
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:18px">
+<div style="position:relative;padding-top:26px">
+<span class="bubble tag-in" style="position:absolute;left:4px;top:0;transform:rotate(-4deg);font-size:13px">Staff · Designer · since March 2024</span>
+<h1 class="serif title-in" style="margin:0;font-size:104px;line-height:.86;letter-spacing:-0.03em">Anjali Rao.</h1>
+</div>
+<span style="font-size:13px;color:#57534E;padding-bottom:6px">Leads 2 jobs · helps on 1 · last in today 9:42</span>
+</section>
+
+<div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:24px;align-items:start">
+
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section class="panel rise" aria-label="Profile">
+<h2 class="k">Profile</h2>
+<div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<label class="f"><span>Full name</span><input class="in" value="Anjali Rao"></label>
+<label class="f"><span>Title</span><input class="in" value="Designer"></label>
+<label class="f" style="grid-column:1 / -1"><span>Google address she signs in with</span><input class="in" value="anjali.rao@gmail.com"><span class="hint">Change it only if she moves to another Google account. Her old address stops working at once.</span></label>
+<label class="f"><span>Joined on</span><input class="in" value="4 Mar 2024"></label>
+<label class="f"><span>Phone</span><input class="in" value="+91 98480 12345"></label>
+</div>
+</section>
+
+<section class="panel rise" aria-label="Access" style="animation-delay:40ms">
+<h2 class="k">What she can see</h2>
+<div role="radiogroup" aria-label="Role" style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+<label class="choice on"><input type="radio" name="role" checked><span><span style="font-size:14.5px;font-weight:600">Staff</span><span class="hint" style="display:block;margin-top:2px">Home, jobs, clients' work and files. Never money, Office or settings.</span></span></label>
+<label class="choice"><input type="radio" name="role"><span><span style="font-size:14.5px;font-weight:600">Owner</span><span class="hint" style="display:block;margin-top:2px">Everything, including money, pay, Office and these settings. Same level as you.</span></span></label>
+</div>
+<p class="hint" style="margin:12px 0 0">A change works on her next click. There must always be at least one owner.</p>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+<section class="panel rise" aria-label="Pay" style="animation-delay:60ms">
+<svg class="sticker" aria-hidden="true" width="74" height="56" viewBox="0 0 74 56" style="position:absolute;right:-14px;top:-26px"><defs><linearGradient id="mnP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7E4A0"/><stop offset="1" stop-color="#6DBE5A"/></linearGradient><radialGradient id="cnP" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".6" stop-color="#F7C431"/><stop offset="1" stop-color="#C98E00"/></radialGradient></defs><rect x="6" y="16" width="52" height="30" rx="4" fill="#4F9B44" transform="rotate(-8 32 31)"/><rect x="8" y="12" width="52" height="30" rx="4" fill="url(#mnP)" stroke="#3E7E35" stroke-width="1" transform="rotate(-8 34 27)"/><circle cx="34" cy="27" r="7" fill="none" stroke="#3E7E35" stroke-width="1.5" transform="rotate(-8 34 27)"/><circle cx="56" cy="40" r="13" fill="url(#cnP)" stroke="#A87400" stroke-width="1"/><text x="56" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#8A5E00">₹</text></svg>
+<h2 class="k">Pay</h2>
+<div style="margin-top:14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="serif" style="font-size:42px;line-height:1">₹<span class="n">32,000</span></span><span class="soft" style="font-size:14px">a month, since April 2026</span></div>
+
+<div style="margin-top:18px;padding:16px;border:1.5px solid #141414;border-radius:14px">
+<p style="margin:0;font-size:14px;font-weight:600">Change her salary</p>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label class="f"><span>New monthly salary</span><input class="in" value="₹36,000"></label>
+<label class="f"><span>Starts from</span><select class="in"><option>December 2026</option><option>January 2027</option></select></label>
+</div>
+<p class="hint" style="margin:10px 0 0">December's pay run is still open, so it can start now. Confirmed months never change.</p>
+<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn primary">Save new salary</button><button type="button" class="btn ghost">Cancel</button></div>
+</div>
+
+<h3 class="k" style="margin-top:20px">History</h3>
+<ol style="list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;line-height:1.5">
+<li style="padding:10px 0;border-top:1px solid #EFEDE9"><b>₹32,000</b> from April 2026 <span class="soft">· set by Ravi on 28 Mar 2026</span></li>
+<li style="padding:10px 0;border-top:1px solid #EFEDE9"><b>₹28,000</b> from March 2024 <span class="soft">· when she joined</span></li>
+</ol>
+</section>
+
+<section class="panel rise" aria-label="Paid leave" style="animation-delay:80ms">
+<h2 class="k">Paid leave in 2026</h2>
+<div style="margin-top:14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="serif" style="font-size:42px;line-height:1"><span class="n">7</span> of <span class="n">12</span></span><span class="soft" style="font-size:14px">days left · 5 taken</span></div>
+<div aria-hidden="true" style="margin-top:12px;height:8px;border-radius:999px;background:#EFEDE9;overflow:hidden"><div style="width:58%;height:100%;background:#141414;border-radius:999px"></div></div>
+<p class="hint" style="margin:12px 0 0">12 a year comes from Agency settings. Someone who joins mid-year gets a share.</p>
+<div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap"><button type="button" class="link">Add or take away days</button><a href="Office.dc.html" class="link">See her attendance</a></div>
+</section>
+</div>
+</div>
+
+<section class="panel" aria-label="Close her login" style="margin-top:24px;border-style:dashed;border-color:#A8A29E;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+<div style="flex:1 1 520px">
+<h2 class="k">Close her login</h2>
+<p style="margin:10px 0 0;font-size:14px;line-height:1.55">For when someone leaves. She can't sign in, and she leaves Home and the next pay run. Her jobs, files, attendance and past pay stay, with her name on them. You can reopen it any time.</p>
+</div>
+<a href="SettingsStates.dc.html" class="btn">Close Anjali's login…</a>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

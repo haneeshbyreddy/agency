@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings: People (owner only)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Public Sans',system-ui,sans-serif;color:#141414;background-color:#F0EFEB;background-image:linear-gradient(rgba(20,20,20,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,20,.035) 1px,transparent 1px);background-size:28px 28px}
+a{color:#141414}a:hover{color:#57534E}
+.serif{font-family:'Bacasime Antique',Georgia,serif;font-weight:400}
+.n{font-family:'Public Sans',system-ui,sans-serif;font-weight:600;font-size:.8em;letter-spacing:-0.02em}
+.hl{background-image:linear-gradient(transparent 14%,#FFC2D6 14%,#FFC2D6 90%,transparent 90%);background-repeat:no-repeat;background-size:100% 100%;padding:0 .12em;position:relative}
+.hl.dot::before{content:'';position:absolute;left:-7px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FF9DBE}
+.hl.draw{animation:swipe .42s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.bubble{position:relative;display:inline-block;padding:4px 10px;border-radius:8px;border:1px solid rgba(20,20,20,.18);background:#FFFFFF;font-size:12px;font-weight:600;line-height:1.25;color:#141414;white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:14px;bottom:-5px;width:8px;height:8px;background:inherit;border-right:1px solid rgba(20,20,20,.18);border-bottom:1px solid rgba(20,20,20,.18);transform:rotate(45deg)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.4;color:#141414;white-space:nowrap}
+.panel{position:relative;background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;padding:22px 24px;box-sizing:border-box;min-width:0}
+.k{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#57534E}
+.soft{color:#57534E}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #141414;background:#FFFFFF;color:#141414;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn.primary{background:#141414;color:#FFFFFF}
+.btn.ghost{border-color:#D6D3CE}
+.btn.big{height:56px;padding:0 28px;font-size:16px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,.link:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+.topbar{background:#FFFFFF;border-bottom:1px solid #E2E0DC}
+.topin{max-width:1280px;margin:0 auto;padding:14px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{padding:8px 16px;border-radius:999px;border:1px solid #D6D3CE;font-size:14px;font-weight:500;text-decoration:none;color:#141414;background:#FFFFFF}
+.nav a.on{background:#141414;border-color:#141414;color:#FFFFFF;font-weight:600}
+.av{flex:none;border-radius:50%;border:1.5px solid #141414;background:#FFFFFF;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:700;box-sizing:border-box}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>span:first-child{font-size:12.5px;font-weight:600}
+.hint{font-size:12.5px;color:#57534E;line-height:1.45}
+.in{box-sizing:border-box;width:100%;height:44px;padding:0 14px;border:1px solid #D6D3CE;border-radius:12px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414}
+.in[readonly]{background:#F7F6F3;color:#57534E}
+.in:focus{outline:2px solid #141414;outline-offset:1px;border-color:#141414}
+.seg{all:unset;box-sizing:border-box;cursor:pointer;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid #D6D3CE;background:#FFFFFF;font:600 13px 'Public Sans',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.seg.on{background:#141414;border-color:#141414;color:#FFFFFF}
+.seg:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.choice{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #D6D3CE;border-radius:14px;cursor:pointer;background:#FFFFFF}
+.choice.on{border:1.5px solid #141414}
+.choice input{margin:3px 0 0;accent-color:#141414;width:18px;height:18px;flex:none}
+table.q{width:100%;border-collapse:collapse;font-size:14px}
+table.q th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#57534E;padding:0 12px 10px;border-bottom:1px solid #E2E0DC;white-space:nowrap}
+table.q td,table.q tbody th{padding:12px;text-align:left;font-weight:400;vertical-align:middle}
+table.q tbody tr+tr td,table.q tbody tr+tr th{border-top:1px solid #EFEDE9}
+table.q .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#FF9DBE;margin-right:7px;vertical-align:1px}
+.sheet{background:#FFFFFF;border:1px solid #E2E0DC;border-radius:18px;box-shadow:0 18px 40px rgba(20,20,20,.16);box-sizing:border-box}
+.title-in{animation:titleIn .42s cubic-bezier(.2,.7,.2,1) backwards}
+.tag-in{animation:tagIn .36s .12s cubic-bezier(.2,.7,.2,1) backwards}
+.sticker{animation:drop .9s .2s ease-out backwards}
+.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes titleIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes tagIn{from{opacity:0;transform:translateY(-8px) rotate(-12deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) rotate(-18deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes swipe{from{background-size:0% 100%}}
+@media (prefers-reduced-motion: reduce){.title-in,.tag-in,.sticker,.rise,.hl.draw{animation:none}}
+.who{display:flex;align-items:center;gap:12px;text-decoration:none}
+.who:hover .nm{text-decoration:underline;text-decoration-color:#D6D3CE;text-underline-offset:3px}
+</style>
+</helmet>
+<div style="min-height:100%;padding-bottom:72px">
+<header class="topbar"><div class="topin"><a href="Main.dc.html" class="serif" style="font-size:30px;line-height:1;letter-spacing:-0.01em;text-decoration:none">agency.</a><nav class="nav" aria-label="Main"><a href="Main.dc.html">Home</a><a href="Clients.dc.html">Clients</a><a href="Files.dc.html">Files</a><a href="Office.dc.html">Office</a></nav><label style="flex:1 1 220px;max-width:360px;margin-left:auto;position:relative"><span style="position:absolute;left:-9999px">Search</span><input type="search" placeholder="Find a file, job or client" style="width:100%;box-sizing:border-box;height:42px;padding:0 16px;border:1px solid #D6D3CE;border-radius:999px;font:14px 'Public Sans',system-ui,sans-serif;background:#FFFFFF;color:#141414"></label><a href="SettingsMe.dc.html" aria-label="Your profile and settings" class="av" style="width:42px;height:42px;font-size:13px;text-decoration:none;background:#141414;color:#FFFFFF;outline:2px solid #141414;outline-offset:3px;">RV</a></div></header>
+<main style="max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box">
+<section style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:44px">
+<div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px">
+<span class="bubble tag-in" style="transform:rotate(-4deg);font-size:13px">Settings · only owners</span>
+<h1 class="serif title-in" style="margin:0;font-size:56px;line-height:1.04;letter-spacing:-0.02em"><span class="n">11</span> people. Neha hasn't <span class="hl dot draw">signed in yet</span>.</h1>
+</div>
+<a href="SettingsInvite.dc.html" class="btn primary big">Invite someone</a>
+</section>
+<nav class="nav" aria-label="Settings" style="margin-top:28px"><a href="SettingsMe.dc.html">Me</a><a href="SettingsPeople.dc.html" class="on" aria-current="page">People</a><a href="SettingsAgency.dc.html">Agency</a></nav>
+
+<section class="panel rise" aria-label="Everyone on the list" style="margin-top:24px;padding:20px 20px 10px">
+<div style="overflow-x:auto">
+<table class="q" style="min-width:980px">
+<thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Joined</th><th scope="col" class="num">Monthly salary</th><th scope="col" class="num">Paid leave left</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="12">
+<tr>
+<th scope="row"><a href="SettingsPerson.dc.html" class="who"><span class="av" style="width:38px;height:38px;font-size:12.5px;background:{{p.tint}};color:{{p.ink}}">{{p.ini}}</span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="nm" style="font-size:14.5px;font-weight:600">{{p.name}}</span><span class="hint">{{p.title}} · {{p.email}}</span></span></a></th>
+<td><span class="pill" style="background:{{p.roleBg}};color:{{p.roleFg}};border:1px solid {{p.roleLine}}">{{p.role}}</span></td>
+<td>{{p.joined}}</td>
+<td class="num" style="color:{{p.salFg}}">{{p.salary}}</td>
+<td class="num">{{p.leave}}</td>
+<td style="font-size:13.5px"><sc-if value="{{p.invited}}" hint-placeholder-val="{{false}}"><span class="due-dot"></span></sc-if>{{p.status}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<p class="hint" style="margin:12px 4px 0">Owners are not on the pay run unless you give them a salary. Click anyone to change their role, pay or leave.</p>
+
+<details style="margin-top:20px;background:#FFFFFF;border:1.5px dashed #A8A29E;border-radius:16px;padding:14px 20px">
+<summary style="cursor:pointer;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600">Closed logins (1)<span style="font-weight:400;color:#57534E">their work and pay history stay</span></summary>
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:14px">
+<span class="av" style="width:38px;height:38px;font-size:12.5px;border-style:dashed;color:#57534E">RK</span>
+<span><b>Rahul Kumar</b> <span class="soft">· Designer · closed 30 Nov 2026 · led 14 jobs</span></span>
+<button type="button" class="btn ghost" style="margin-left:auto">Reopen login</button>
+</div>
+</details>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (ini, name, title, email, role, joined, salary, leave, status) => ({ ini, name, title, email, role, joined, salary, leave, status });
+    const people = [
+      R('RV', 'Ravi (you)', 'Founder', 'ravi.agency@gmail.com', 'Owner', 'Jun 2019', 'Not on pay run', '—', 'Active'),
+      R('HB', 'Haneesh', 'Systems', 'haneesh@…', 'Owner', 'Dec 2026', 'Not on pay run', '—', 'Active'),
+      R('AN', 'Anjali Rao', 'Designer', 'anjali.rao@gmail.com', 'Staff', 'Mar 2024', '₹32,000', '7 of 12', 'Active'),
+      R('KA', 'Karthik', 'Video editor', 'karthik.edits@gmail.com', 'Staff', 'Aug 2022', '₹35,000', '4 of 12', 'Active'),
+      R('SN', 'Sneha', 'Copywriter', 'sneha.writes@gmail.com', 'Staff', 'Jan 2025', '₹28,000', '5 of 12', 'Active'),
+      R('IM', 'Imran', 'Motion designer', 'imran.motion@gmail.com', 'Staff', 'May 2023', '₹34,000', '9 of 12', 'Active'),
+      R('DV', 'Divya', 'Social media', 'divya.social@gmail.com', 'Staff', 'Feb 2024', '₹26,000', '6 of 12', 'Active'),
+      R('AR', 'Arjun', 'Photographer', 'arjun.frames@gmail.com', 'Staff', 'Oct 2021', '₹30,000', '10 of 12', 'Active'),
+      R('ME', 'Meera', 'Designer', 'meera.d@gmail.com', 'Staff', 'Jul 2025', '₹30,000', '8 of 12', 'Active'),
+      R('SU', 'Suresh', 'Client servicing', 'suresh.cs@gmail.com', 'Staff', 'Apr 2020', '₹25,000', '3 of 12', 'Active'),
+      R('PO', 'Pooja', 'Design intern', 'pooja.intern@gmail.com', 'Staff', 'Nov 2026', '₹12,000', '1 of 2', 'Active'),
+      R('NP', 'Neha P', 'Video editor', 'neha.p@gmail.com', 'Staff', 'starts 2 Jan', '₹30,000', '—', 'Invited 16 Dec · not signed in')
+    ];
+    people.forEach((p) => {
+      const owner = p.role === 'Owner';
+      p.tint = p.name.indexOf('(you)') > -1 ? '#141414' : '#FFFFFF';
+      p.ink = p.name.indexOf('(you)') > -1 ? '#FFFFFF' : '#141414';
+      p.roleBg = owner ? '#141414' : '#FFFFFF';
+      p.roleFg = owner ? '#FFFFFF' : '#141414';
+      p.roleLine = owner ? '#141414' : '#D6D3CE';
+      p.salFg = p.salary.indexOf('₹') === 0 ? '#141414' : '#57534E';
+      p.invited = p.status.indexOf('Invited') === 0;
+    });
+    return { people };
+  }
+}
+</script>
+</body>
+</html>
