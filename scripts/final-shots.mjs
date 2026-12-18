@@ -3,9 +3,9 @@
 // the review folder; `scripts/screenshot.mjs` is the one that compares with the
 // design.
 //
-//   APP_URL=http://localhost:3100 node scripts/final-shots.mjs [filter]
+//   APP_URL=http://localhost:3100 node scripts/final-shots.mjs [filter] [--out=review/polish/before]
 //
-// Writes review/final/<shot>.png. Reduce Motion is on, so every animation is
+// Writes review/final/<shot>.png (or into --out). Reduce Motion is on, so every animation is
 // already in its final state. Warns if any page scrolls sideways.
 
 import { mkdir } from "node:fs/promises";
@@ -14,8 +14,9 @@ import { chromium } from "playwright";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
-const OUT = join(ROOT, "review/final");
-const filter = process.argv[2] ?? "";
+const outArg = process.argv.find((a) => a.startsWith("--out="));
+const OUT = resolve(ROOT, outArg ? outArg.slice("--out=".length) : "review/final");
+const filter = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "";
 
 const LAPTOP = { width: 1280, height: 900, deviceScaleFactor: 1 };
 const PHONE = { width: 390, height: 844, deviceScaleFactor: 2 };
@@ -77,6 +78,24 @@ const SHOTS = [
   ["07-lost", "/no-such-page", "Ravi", LAPTOP],
   ["07-lost-job", "/jobs/no-such-job", "Ravi", LAPTOP],
   ["07-lost-phone", "/no-such-page", "Ravi", PHONE],
+
+  ["08-signin", "/signin", null, LAPTOP],
+  ["08-signin-phone", "/signin", null, PHONE],
+  ["08-signin-not-listed", "/signin?state=not-listed", null, LAPTOP],
+  ["08-signin-closed", "/signin?state=closed", null, LAPTOP],
+
+  ["09-me-owner", "/settings/me", "Ravi", LAPTOP],
+  ["09-me-staff", "/settings/me", "Anjali", LAPTOP],
+  ["09-me-staff-phone", "/settings/me", "Anjali", PHONE],
+  ["09-people", "/settings/people", "Ravi", LAPTOP],
+  ["09-people-phone", "/settings/people", "Ravi", PHONE],
+  ["09-invite", "/settings/people/new", "Ravi", LAPTOP],
+  ["09-person", "/settings/people/person-anjali", "Ravi", LAPTOP],
+  ["09-person-phone", "/settings/people/person-anjali", "Ravi", PHONE],
+  ["09-person-closed", "/settings/people/person-rahul", "Ravi", LAPTOP],
+  ["09-agency", "/settings/agency", "Ravi", LAPTOP],
+  ["09-agency-phone", "/settings/agency", "Ravi", PHONE],
+  ["09-avatar-menu", "/", "Ravi", LAPTOP, click(/^Your profile and settings$/)],
 ];
 
 async function launch() {
@@ -117,12 +136,13 @@ async function contextFor(who, viewport) {
     deviceScaleFactor: viewport.deviceScaleFactor,
     reducedMotion: "reduce",
   });
+  contexts.set(key, context);
+  if (!who) return context; // the door, signed out
   const page = await context.newPage();
   await page.goto(`${APP_URL}/signin/dev`);
   await page.getByRole("button", { name: new RegExp(`^${who}\\b`) }).click();
   await page.waitForURL(`${APP_URL}/`);
   await page.close();
-  contexts.set(key, context);
   return context;
 }
 

@@ -1,0 +1,2759 @@
+[
+  {
+    "name": "home-owner",
+    "form": "phone",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 92,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 3361,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 754,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.68,
+          "value": "3.4 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 440 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "items": [
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub",
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "home-owner",
+    "form": "laptop",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 740,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "items": [
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub",
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "home-staff",
+    "form": "phone",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 94,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 3065,
+    "cls": 0,
+    "tbt": 4,
+    "fcp": 755,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.76,
+          "value": "3.1 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "items": [
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub",
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "home-staff",
+    "form": "laptop",
+    "path": "/",
+    "url": "http://localhost:3200/",
+    "performance": 100,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 745,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0,
+          "items": [
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub",
+            "ul.ccnu5a_jobs > li > a.RG_Ncq_chip > span.RG_Ncq_sub"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip",
+            "li.ccnu5a_row > ul.ccnu5a_jobs > li > a.RG_Ncq_chip"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "job-owner",
+    "form": "phone",
+    "path": "/jobs/job-store-launch-video",
+    "url": "http://localhost:3200/jobs/job-store-launch-video",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3214,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 754,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.72,
+          "value": "3.2 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "job-owner",
+    "form": "laptop",
+    "path": "/jobs/job-store-launch-video",
+    "url": "http://localhost:3200/jobs/job-store-launch-video",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 623,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "job-staff",
+    "form": "phone",
+    "path": "/jobs/job-admissions-brochure",
+    "url": "http://localhost:3200/jobs/job-admissions-brochure",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3211,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 753,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.72,
+          "value": "3.2 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "job-staff",
+    "form": "laptop",
+    "path": "/jobs/job-admissions-brochure",
+    "url": "http://localhost:3200/jobs/job-admissions-brochure",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 663,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link",
+            "ul.psKtUa_fileList > li.EppKoa_row > form.psKtUa_rowAction > button.iYV4-q_link"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "clients-owner",
+    "form": "phone",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 91,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3515,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 755,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.63,
+          "value": "3.5 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "clients-owner",
+    "form": "laptop",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 704,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "clients-staff",
+    "form": "phone",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3212,
+    "cls": 0,
+    "tbt": 4,
+    "fcp": 754,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.72,
+          "value": "3.2 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "clients-staff",
+    "form": "laptop",
+    "path": "/clients",
+    "url": "http://localhost:3200/clients",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 701,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "client-owner",
+    "form": "phone",
+    "path": "/clients/client-lakshmi",
+    "url": "http://localhost:3200/clients/client-lakshmi",
+    "performance": 94,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 3138,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 904,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.74,
+          "value": "3.1 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "target-size",
+          "title": "Touch targets do not have sufficient size or spacing.",
+          "score": 0,
+          "items": [
+            "ul.-ydU6q_fileList > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.-ydU6q_fileList > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.-ydU6q_fileList > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "client-owner",
+    "form": "laptop",
+    "path": "/clients/client-lakshmi",
+    "url": "http://localhost:3200/clients/client-lakshmi",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 745,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 244,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "files",
+    "form": "phone",
+    "path": "/files",
+    "url": "http://localhost:3200/files",
+    "performance": 92,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "lcp": 3363,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 754,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.68,
+          "value": "3.4 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "target-size",
+          "title": "Touch targets do not have sufficient size or spacing.",
+          "score": 0,
+          "items": [
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name",
+            "ul.BIzt3a_list > li.EppKoa_row > span.EppKoa_text > a.EppKoa_name"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "files",
+    "form": "laptop",
+    "path": "/files",
+    "url": "http://localhost:3200/files",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 737,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 204,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "office",
+    "form": "phone",
+    "path": "/office",
+    "url": "http://localhost:3200/office",
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3360,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 903,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.68,
+          "value": "3.4 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 420 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "office",
+    "form": "laptop",
+    "path": "/office",
+    "url": "http://localhost:3200/office",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 682,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 244,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 70 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "signin",
+    "form": "phone",
+    "path": "/signin",
+    "url": "http://localhost:3200/signin",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 601,
+    "cls": 0,
+    "tbt": 1,
+    "fcp": 601,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 300 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 54 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js",
+            "http://localhost:3200/_next/static/chunks/1ib9wa53olj9k.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "signin",
+    "form": "laptop",
+    "path": "/signin",
+    "url": "http://localhost:3200/signin",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 164,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 164,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 54 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js",
+            "http://localhost:3200/_next/static/chunks/1ib9wa53olj9k.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "me-staff",
+    "form": "phone",
+    "path": "/settings/me",
+    "url": "http://localhost:3200/settings/me",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3207,
+    "cls": 0,
+    "tbt": 2,
+    "fcp": 752,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.72,
+          "value": "3.2 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/0impj7h98m_yc.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "me-staff",
+    "form": "laptop",
+    "path": "/settings/me",
+    "url": "http://localhost:3200/settings/me",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 699,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 203,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/0impj7h98m_yc.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "people",
+    "form": "phone",
+    "path": "/settings/people",
+    "url": "http://localhost:3200/settings/people",
+    "performance": 94,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3068,
+    "cls": 0,
+    "tbt": 4,
+    "fcp": 602,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.76,
+          "value": "3.1 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "people",
+    "form": "laptop",
+    "path": "/settings/people",
+    "url": "http://localhost:3200/settings/people",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 780,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 166,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "person",
+    "form": "phone",
+    "path": "/settings/people/person-anjali",
+    "url": "http://localhost:3200/settings/people/person-anjali",
+    "performance": 91,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3510,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 753,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.63,
+          "value": "3.5 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 430 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "person",
+    "form": "laptop",
+    "path": "/settings/people/person-anjali",
+    "url": "http://localhost:3200/settings/people/person-anjali",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 739,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 202,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "invite",
+    "form": "phone",
+    "path": "/settings/people/new",
+    "url": "http://localhost:3200/settings/people/new",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 3209,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 753,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.72,
+          "value": "3.2 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "invite",
+    "form": "laptop",
+    "path": "/settings/people/new",
+    "url": "http://localhost:3200/settings/people/new",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 699,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 203,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "agency",
+    "form": "phone",
+    "path": "/settings/agency",
+    "url": "http://localhost:3200/settings/agency",
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 2759,
+    "cls": 0,
+    "tbt": 3,
+    "fcp": 753,
+    "failing": {
+      "performance": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.84,
+          "value": "2.8 s",
+          "items": []
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 450 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        },
+        {
+          "id": "td-has-header",
+          "title": "`<td>` elements in a large `<table>` do not have table headers.",
+          "score": 0,
+          "items": [
+            "div._2pFFLa_columns > div._2pFFLa_column > section.HyRHfG_panel > table._2pFFLa_holidays"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "agency",
+    "form": "laptop",
+    "path": "/settings/agency",
+    "url": "http://localhost:3200/settings/agency",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 96,
+    "lcp": 660,
+    "cls": 0,
+    "tbt": 0,
+    "fcp": 203,
+    "failing": {
+      "performance": [
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 14 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "items": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "value": "Est savings of 80 ms",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/03qwr69mcqxs1.css",
+            "http://localhost:3200/_next/static/chunks/44z7_3-7j58tk.css",
+            "http://localhost:3200/_next/static/chunks/00gi3c4nuqebx.css",
+            "http://localhost:3200/_next/static/chunks/2f5xlxa52s2ep.css"
+          ]
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "value": "Est savings of 27 KiB",
+          "items": [
+            "http://localhost:3200/_next/static/chunks/1w998bag4a2ul.js"
+          ]
+        },
+        {
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "score": 0,
+          "value": "2 failure reasons",
+          "items": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "accessibility": [
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0,
+          "items": [
+            "header.XsQG7W_bar > div.XsQG7W_header > div.dq675W_box > button.dq675W_trigger"
+          ]
+        },
+        {
+          "id": "td-has-header",
+          "title": "`<td>` elements in a large `<table>` do not have table headers.",
+          "score": 0,
+          "items": [
+            "div._2pFFLa_columns > div._2pFFLa_column > section.HyRHfG_panel > table._2pFFLa_holidays"
+          ]
+        }
+      ],
+      "bestPractices": [
+        {
+          "id": "errors-in-console",
+          "title": "Browser errors were logged to the console",
+          "score": 0,
+          "items": [
+            ""
+          ]
+        }
+      ]
+    }
+  }
+]
