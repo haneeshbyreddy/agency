@@ -313,3 +313,24 @@ One pass over what every screen says when it is empty, loading, lost, stuck or s
 | Empty drawers (Parked, Closed logins), an empty salary or leave history | Stay away | A drawer that opens onto nothing is something to press that holds nothing; the figure above a history already says the state. |
 | A save button with nothing to save in an in-place form | Stays on | Saving it unchanged closes the form and writes nothing. Settings forms, which stay open, already go off. |
 | The door | Unchanged: every state, a damaged or old note, an unknown state and any Auth.js error read as §5 says, with no sideways scroll on a phone | — |
+
+## Polish, performance (19 December 2026)
+
+One pass over what every screen costs to load and to keep open, measured on the production build (Lighthouse, phone and laptop, as owner and as staff) and by counting the database queries behind each page. Nothing new is shown; the calls:
+
+| Question | Decision | Why |
+| --- | --- | --- |
+| What held the phone's Largest Contentful Paint at 2.8 to 3.5 s | The headline or title, which started invisible: the page faded in from nothing and the title rose from nothing, so Chrome counted it only once it showed, after the page's scripts had run, and Lighthouse's slow phone charged every script to it | Measured: with the title drawn from the first paint, it is painted with everything else, 0.6 to 0.8 s on every page, performance 100. |
+| A page's title on load | Rises 10px by its place only (`--anim-title-rise`), readable from the first paint. Rows, tags, stickers and the highlighter keep their entrances | The first thing read shouldn't wait for an animation to show it. It is the same rise, without the fade. |
+| The page fade | Only when moving from one page to another (a page the browser draws itself). The first page of a visit, a WhatsApp link or a reload, arrives as the server drew it, and only its opening moves | §3's opening for a page load doesn't include it, and §5 gives the fade to moving page to page: a first load has nothing to move from. |
+| The ₹ in the display face | Preloaded, like the digits | With titles visible from the first paint, Clients' "₹3,10,000 due" reflowed when the late ₹ arrived (CLS 0.11); the fade had hidden it. |
+| Queries per page | Nothing is read per row anywhere: each loader reads each kind once, and relations come in one batch per relation. Read twice in one request before, now cached for it (React `cache`): the rules log, the first rule's month, the first month with data, the confirmed months and a person's name (layout and tab title). A person's page reads only January's rules for the year's leave, not January's holidays | Office read the log and the first rule twice (29 queries → 27), a person's page its name, the log, the first rule and a month of holidays (33 → 29), Agency the confirmed months (12 → 11). Every other page was already one query per kind. |
+| Client components | Office's money table and the pay run table are server components | They hold no state; only RiseOnce, inside them, needs the browser. Every other client component holds state, an effect or a handler, or is a leaf of one. |
+| HeightTween | One ResizeObserver for every block on the page, reading the size it reports | A dozen observers each read computed style on every resize. |
+| A tab icon | `src/app/icon.svg`: an ink rounded square with the wordmark's full stop as a paper dot, let past the door's redirect. Not a feature; CLAUDE.md doesn't list one | /favicon.ico was a 404 on every page (best practices 96) and tabs showed a blank. The two token values are written into the file, as the stickers carry their own colours: an icon can't read tokens.css. |
+| The Google photo | Carries its width and height | Its circle was already a fixed size; now the image says so too. |
+| Render-blocking CSS (three small files) | Left as files, not inlined (`experimental.inlineCss`) | The team comes back many times a day: cached stylesheets serve them better than CSS repeated in every page, and performance is already 100. |
+| Legacy and unused JavaScript | Left | Both are Next's own: a 1.4 KB polyfill module it includes whatever the browser targets (its defaults already match phones and laptops of the last few years), and its router. Nothing server-only is in the browser's bundle. |
+| Two copies of Public Sans | Left: the digits and ₹ load the same bytes as the UI face from their own address, 46 KB once per device | Sharing one address means loading the UI face from local files too and dropping Google's Vietnamese subset, for a saving made once. |
+| Back/forward cache | Left off | Signed-in pages send no-store on purpose: a private page isn't kept for the back button. |
+| Home's refresh | Unchanged | Checked: only when its tab comes back into view, at most every 30 seconds; a hidden tab never fetches. |

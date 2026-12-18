@@ -11,6 +11,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything but the door itself, Auth.js, Next's own files and the public folder.
-  matcher: ["/((?!signin|api/auth|_next/|favicon\\.ico|stickers/|fonts/|robots\\.txt).*)"],
+  // Everything but the door itself, Auth.js, Next's own files, the tab's icon and the public folder.
+  matcher: ["/((?!signin|api/auth|_next/|favicon\\.ico|icon\\.svg|stickers/|fonts/|robots\\.txt).*)"],
 };

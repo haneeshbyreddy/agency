@@ -37,12 +37,13 @@ const digits = localFont({
   declarations: [{ prop: "unicode-range", value: "U+0030-0039" }],
 });
 
+// Preloaded like the digits: a headline that opens with "₹3,10,000" would
+// otherwise be drawn with Bacasime's ₹ first and reflow when this arrives.
 const rupee = localFont({
   src: "../fonts/public-sans-latin-ext.woff2",
   weight: "400",
   variable: "--font-display-rupee",
   display: "swap",
-  preload: false,
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });

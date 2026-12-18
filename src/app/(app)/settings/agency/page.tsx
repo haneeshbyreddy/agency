@@ -10,7 +10,7 @@ import { HALF_DAYS, holidayYear, logLines, LOP_RULES, lopExample, monthChoices, 
 import { addDays, agencyToday, formatDayMonth, isoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { monthOf, monthWords, nextMonth, RULE_KEYS, rulesFor, writeRule, type RuleKey } from "@/lib/history";
-import { loadFirstOpenMonth } from "@/lib/rules";
+import { loadConfirmedMonths, loadFirstOpenMonth } from "@/lib/rules";
 import { requireOwner } from "@/lib/viewer";
 
 export const metadata = { title: "Agency" };
@@ -29,16 +29,15 @@ export default async function AgencySettingsPage() {
   const today = agencyToday();
   const thisYear = today.getUTCFullYear();
 
-  const [settings, entries, firstOpen, confirmedRuns] = await Promise.all([
+  const [settings, entries, firstOpen, confirmed] = await Promise.all([
     db.agencySettings.findUnique({ where: { id: 1 }, select: { updatedAt: true } }),
     db.settingChange.findMany({
       orderBy: { createdAt: "asc" },
       select: { id: true, key: true, oldValue: true, newValue: true, effectiveMonth: true, createdAt: true, createdBy: { select: { id: true, name: true } } },
     }),
     loadFirstOpenMonth(today),
-    db.payRun.findMany({ where: { confirmedAt: { not: null } }, select: { month: true } }),
+    loadConfirmedMonths(),
   ]);
-  const confirmed = confirmedRuns.map((r) => r.month);
   const settled = new Set(confirmed.map((m) => monthOf(m).getTime()));
   const months = monthChoices(firstOpen, confirmed);
 

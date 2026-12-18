@@ -1,11 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import { DataTable, tableStyles } from "@/components/DataTable";
 import { EmptyState } from "@/components/EmptyState";
 import { DueDot } from "@/components/Highlight";
 import { PanelLabel, panelClass } from "@/components/Panel";
-import { RiseOnce, riseClass, riseStyle } from "@/components/RiseOnce";
+import { RiseOnce } from "@/components/RiseOnce";
+import { riseClass, riseStyle } from "@/components/rise";
 import { Sticker } from "@/components/Sticker";
 import { plural } from "@/lib/dates";
 import { formatRupees } from "@/lib/money";

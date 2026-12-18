@@ -68,7 +68,7 @@
   line-height: var(--leading-sentence);
   letter-spacing: var(--tracking-section);
   text-wrap: balance;
-  animation: var(--anim-rise) var(--dur-slow) var(--ease-settle) backwards;
+  animation: var(--anim-title-rise) var(--dur-slow) var(--ease-settle) backwards;
 }
 
 @media (max-width: 640px) {

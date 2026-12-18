@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { agencyToday, dueWords, formatDeadline, isoDay } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { defaultLastDay, loadHandover } from "@/lib/identity";
@@ -22,15 +23,16 @@ import {
   whoWords,
   workWords,
 } from "@/lib/person";
-import { loadFirstOpenMonth, loadLeaveBalances, loadMonthRules, loadSalaryHistory } from "@/lib/rules";
+import { rulesFor } from "@/lib/history";
+import { loadFirstOpenMonth, loadLeaveBalances, loadRulesLog, loadSalaryHistory } from "@/lib/rules";
 import { STAGE_LABEL } from "@/lib/stages";
 import type { Viewer } from "@/lib/viewer";
 
-/** The name in the browser tab. Owners only (the caller checks). */
-export async function findPersonName(id: string): Promise<string | null> {
+/** The name in the browser tab. Owners only (the caller checks). Cached: the layout's 404 check reads the same row. */
+export const findPersonName = cache(async (id: string): Promise<string | null> => {
   const p = await db.person.findUnique({ where: { id }, select: { name: true, fullName: true } });
   return p ? p.fullName || p.name : null;
-}
+});
 
 /**
  * Everything one person's page shows. Owner only: salaries are here, so the
@@ -63,7 +65,7 @@ export async function loadPersonPage(viewer: Viewer, id: string) {
   if (!person) return null;
 
   const moving = { stage: { in: MOVING_STAGES }, parkedAt: null };
-  const [leads, helps, lastMark, salaries, firstOpen, balances, adjustments, januaryRules, activeOwners, handover] = await Promise.all([
+  const [leads, helps, lastMark, salaries, firstOpen, balances, adjustments, log, activeOwners, handover] = await Promise.all([
     db.job.count({ where: { leadId: id, ...moving } }),
     db.jobHelper.count({ where: { personId: id, job: moving } }),
     db.attendance.findFirst({
@@ -79,7 +81,8 @@ export async function loadPersonPage(viewer: Viewer, id: string) {
       orderBy: { createdAt: "desc" },
       select: { id: true, days: true, reason: true, createdAt: true, createdBy: { select: { id: true, name: true } } },
     }),
-    loadMonthRules(new Date(Date.UTC(year, 0, 1))),
+    // Only January's rules are needed (the year's paid leave), not its holidays.
+    loadRulesLog(),
     db.person.count({ where: { role: "owner", status: "active" } }),
     loadHandover(id),
   ]);
@@ -91,6 +94,7 @@ export async function loadPersonPage(viewer: Viewer, id: string) {
   const leave = balances.get(id)!;
   const now = salaryNow(salaries, today);
   const adjustmentRows = adjustments.map((a) => ({ ...a, days: Number(a.days) }));
+  const perYear = rulesFor(log, new Date(Date.UTC(year, 0, 1))).paidLeaveDaysPerYear;
 
   // Problems known before anyone presses anything: shown instead of the choice.
   const staffProblem = roleProblem({ from: person.role, to: "staff", status, activeOwners, isYou });
@@ -170,8 +174,8 @@ export async function loadPersonPage(viewer: Viewer, id: string) {
       year,
       // Before the year they join there is nothing to count: one line says when it starts.
       ...(person.joinedOn.getUTCFullYear() > year
-        ? { figure: null, caption: leaveHint(leave, januaryRules.rules.paidLeaveDaysPerYear, { name, joinedOn: person.joinedOn }), hint: null }
-        : { ...leaveHeadline(leave), hint: leaveHint(leave, januaryRules.rules.paidLeaveDaysPerYear, { name, joinedOn: person.joinedOn }) }),
+        ? { figure: null, caption: leaveHint(leave, perYear, { name, joinedOn: person.joinedOn }), hint: null }
+        : { ...leaveHeadline(leave), hint: leaveHint(leave, perYear, { name, joinedOn: person.joinedOn }) }),
       percent: leftPercent(leave),
       hasBar: leave.total > 0,
       lines: adjustmentLines(adjustmentRows, viewer.id, today),

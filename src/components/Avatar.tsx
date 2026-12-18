@@ -13,6 +13,9 @@ type AvatarProps = {
   image?: string | null;
 };
 
+/** The circle inside its edge, in px, as Avatar.module.css draws it: the photo is that size too. */
+const PHOTO_SIZE = { sm: 29, md: 41, lg: 45, xl: 93 } as const;
+
 export function Avatar({ initials, you, helper, size = "md", label, image }: AvatarProps) {
   const cls = [styles.avatar, styles[size], helper && styles.helper, you && styles.you, image && styles.photo].filter(Boolean).join(" ");
   return (
@@ -20,7 +23,16 @@ export function Avatar({ initials, you, helper, size = "md", label, image }: Ava
       {image ? (
         // A plain img: Google's photo host needs no referrer, and next/image would proxy it for nothing.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className={styles.image} referrerPolicy="no-referrer" loading="lazy" decoding="async" />
+        <img
+          src={image}
+          alt=""
+          width={PHOTO_SIZE[size]}
+          height={PHOTO_SIZE[size]}
+          className={styles.image}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+        />
       ) : (
         initials
       )}

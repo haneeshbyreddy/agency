@@ -15,6 +15,7 @@
 :root {
   --anim-fade-in: fade-in;
   --anim-rise: rise;
+  --anim-title-rise: title-rise;
   --anim-drop-in: drop-in;
   --anim-tag-in: tag-in;
   --anim-land: land;
@@ -33,13 +34,24 @@
 }
 
 /*
- * Arriving from below: a page's title, rows (45ms apart, RiseOnce), a panel
- * that takes a form's place. A figure's new value rises a little less, by its
- * own size (--rise-from: 0.7em).
+ * Arriving from below: rows (45ms apart, RiseOnce), a panel that takes a
+ * form's place. A figure's new value rises a little less, by its own size
+ * (--rise-from: 0.7em).
  */
 @keyframes rise {
   from {
     opacity: 0;
+    transform: translateY(var(--rise-from, 10px));
+  }
+}
+
+/*
+ * A page's title or headline rises the same 10px, but only its place moves:
+ * it is the first thing read, so it is there from the first paint. Page to
+ * page, the page's own fade brings it in.
+ */
+@keyframes title-rise {
+  from {
     transform: translateY(var(--rise-from, 10px));
   }
 }

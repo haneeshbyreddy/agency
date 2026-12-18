@@ -20,7 +20,7 @@
   /* A long job or client name may wrap on a phone, in even lines; a single long word must too. */
   overflow-wrap: break-word;
   text-wrap: balance;
-  animation: var(--anim-rise) var(--dur-slow) var(--ease-settle) backwards;
+  animation: var(--anim-title-rise) var(--dur-slow) var(--ease-settle) backwards;
 }
 
 /* The title, editable in place: same type and size, on a dashed line that says "you can type here". */

@@ -1,21 +1,39 @@
 import "server-only";
-import { addDays, agencyToday, isoDay } from "./dates";
+import { cache } from "react";
+import { agencyToday, isoDay } from "./dates";
 import { db } from "./db";
-import { firstOpenMonth, isWorkingDay, monthOf, nextMonth, rulesFor, salaryFor, type Rules, type SalaryEntry, type SettingEntry } from "./history";
+import { firstOpenMonth, isWorkingDay, monthOf, rulesFor, salaryFor, type Rules, type SalaryEntry, type SettingEntry } from "./history";
 import { leaveBalance, paidLeaveDays, type LeaveYear } from "./leaveBalance";
 
 // The database side of src/lib/history.ts and src/lib/leaveBalance.ts: the
 // facts those pure rules read. Salaries and pay are owner-only: callers that
 // can be reached by staff must not call loadSalaries (law 2).
 
+// The loaders without arguments are cached for the request (React cache):
+// Office, Agency and a person's page reach the log, the first rule or the
+// confirmed months from two places each. Outside a render (actions, tests)
+// they read afresh every time. What they return is shared: never change it.
+
 /** Every rule change, oldest first. Holidays are read from Holiday. */
-export async function loadRulesLog(): Promise<SettingEntry[]> {
-  return db.settingChange.findMany({
+export const loadRulesLog = cache(async (): Promise<SettingEntry[]> =>
+  db.settingChange.findMany({
     where: { key: { notIn: ["holidayAdded", "holidayRemoved"] } },
     orderBy: { createdAt: "asc" },
     select: { key: true, newValue: true, effectiveMonth: true, createdAt: true },
-  });
-}
+  }),
+);
+
+/** The month the first dated rule applies from: where the rules, and so the data, begin. */
+const loadFirstRuleMonth = cache(async (): Promise<Date | null> => {
+  const rule = await db.settingChange.findFirst({ where: { effectiveMonth: { not: null } }, orderBy: { effectiveMonth: "asc" }, select: { effectiveMonth: true } });
+  return rule?.effectiveMonth ?? null;
+});
+
+/** Every month whose pay is confirmed. */
+export const loadConfirmedMonths = cache(async (): Promise<Date[]> => {
+  const runs = await db.payRun.findMany({ where: { confirmedAt: { not: null } }, select: { month: true } });
+  return runs.map((r) => r.month);
+});
 
 /** Holidays between two days, both included, as "YYYY-MM-DD". */
 export async function loadHolidays(from: Date, to: Date): Promise<Set<string>> {
@@ -23,35 +41,21 @@ export async function loadHolidays(from: Date, to: Date): Promise<Set<string>> {
   return new Set(rows.map((h) => isoDay(h.date)));
 }
 
-/** A month's rules and its holidays. */
-export async function loadMonthRules(month: Date): Promise<{ rules: Rules; holidays: Set<string> }> {
-  const start = monthOf(month);
-  const [log, holidays] = await Promise.all([loadRulesLog(), loadHolidays(start, addDays(nextMonth(start), -1))]);
-  return { rules: rulesFor(log, start), holidays };
-}
-
 /** The first month with any data: attendance, a pay run, or the first rule. */
-export async function loadDataStart(): Promise<Date | null> {
+export const loadDataStart = cache(async (): Promise<Date | null> => {
   const [mark, run, rule] = await Promise.all([
     db.attendance.findFirst({ orderBy: { date: "asc" }, select: { date: true } }),
     db.payRun.findFirst({ orderBy: { month: "asc" }, select: { month: true } }),
-    db.settingChange.findFirst({ where: { effectiveMonth: { not: null } }, orderBy: { effectiveMonth: "asc" }, select: { effectiveMonth: true } }),
+    loadFirstRuleMonth(),
   ]);
-  const dates = [mark?.date, run?.month, rule?.effectiveMonth].filter((d): d is Date => !!d);
+  const dates = [mark?.date, run?.month, rule].filter((d): d is Date => !!d);
   return dates.length ? monthOf(dates.reduce((a, b) => (a < b ? a : b))) : null;
-}
+});
 
 /** The first month a change to pay or rules may start from (default for every "starts from" picker). */
 export async function loadFirstOpenMonth(today = agencyToday()): Promise<Date> {
-  const [confirmed, start] = await Promise.all([
-    db.payRun.findMany({ where: { confirmedAt: { not: null } }, select: { month: true } }),
-    loadDataStart(),
-  ]);
-  return firstOpenMonth(
-    confirmed.map((r) => r.month),
-    start,
-    today,
-  );
+  const [confirmed, start] = await Promise.all([loadConfirmedMonths(), loadDataStart()]);
+  return firstOpenMonth(confirmed, start, today);
 }
 
 /** Owner only. Each person's salary history, latest first. */
@@ -96,9 +100,9 @@ export async function loadLeaveBalances(personIds: string[], year: number, today
   const [people, log, firstRule] = await Promise.all([
     db.person.findMany({ where: { id: { in: personIds } }, select: { id: true, joinedOn: true } }),
     loadRulesLog(),
-    db.settingChange.findFirst({ where: { effectiveMonth: { not: null } }, orderBy: { effectiveMonth: "asc" }, select: { effectiveMonth: true } }),
+    loadFirstRuleMonth(),
   ]);
-  const firstYear = Math.min(year, firstRule?.effectiveMonth?.getUTCFullYear() ?? year);
+  const firstYear = Math.min(year, firstRule?.getUTCFullYear() ?? year);
   const from = new Date(Date.UTC(firstYear, 0, 1));
   const to = new Date(Date.UTC(year, 11, 31));
   const [marks, approved, adjustments, holidays] = await Promise.all([

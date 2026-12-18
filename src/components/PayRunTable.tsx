@@ -1,10 +1,9 @@
-"use client";
-
 import { halves } from "@/lib/numbers";
 import { formatRupees } from "@/lib/money";
 import type { PayLineView, PayTotals } from "@/lib/payrun";
 import { DataTable, tableStyles } from "./DataTable";
-import { RiseOnce, riseClass, riseStyle } from "./RiseOnce";
+import { RiseOnce } from "./RiseOnce";
+import { riseClass, riseStyle } from "./rise";
 import type { RiseList } from "./Seen";
 import styles from "./PayRunTable.module.css";
 
