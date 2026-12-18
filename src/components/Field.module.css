@@ -1,0 +1,84 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grow {
+  flex: 1 1 220px;
+}
+
+.label {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+}
+
+.input,
+.select {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+}
+
+.select {
+  padding-right: 12px;
+}
+
+.textarea {
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-soft);
+}
+
+/* A row of fields that wraps on a phone. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+
+/* A form that opens in place: it fades in where the button was (Motion board: drawer opens). */
+.reveal {
+  animation: reveal var(--dur-base) var(--ease-settle);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

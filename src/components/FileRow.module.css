@@ -1,0 +1,73 @@
+/* A plain row: people scan these. No display type, no colour but the Final's black pill. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line-faint);
+}
+
+.icon {
+  flex: none;
+  color: var(--text-soft);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+a.name:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+}
+
+.opens {
+  margin-left: 5px;
+  vertical-align: 0;
+  color: var(--text-soft);
+}
+
+.meta {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* The Final: ink icon, heavier name, the black pill. */
+.final .icon {
+  color: var(--ink);
+}
+
+.final .name {
+  font-weight: var(--weight-semibold);
+}
+
+.finalPill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-tag-small);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+}

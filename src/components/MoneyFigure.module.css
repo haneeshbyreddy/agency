@@ -1,0 +1,55 @@
+.figure {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--display-figure);
+  line-height: 1;
+}
+
+.figure > span {
+  display: inline-block;
+}
+
+/* The new number slides up into place, so you see that it changed and which way. */
+.arrive {
+  animation: arrive var(--dur-base) var(--ease-settle);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+.caption {
+  margin-top: 6px;
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+.bar {
+  margin-top: 16px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line-faint);
+}
+
+/* The bar catches up after the number has moved. Its first width is simply there. */
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition: width var(--dur-slow) var(--ease-settle) var(--dur-base);
+}
+
+.foot {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}

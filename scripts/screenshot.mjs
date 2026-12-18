@@ -2,6 +2,7 @@
 // by side.
 //
 //   node scripts/screenshot.mjs                      # home, against http://localhost:3000
+//   node scripts/screenshot.mjs job                  # the Job page (Store launch video)
 //   node scripts/screenshot.mjs --design-only
 //   APP_URL=http://localhost:3001 node scripts/screenshot.mjs
 //
@@ -17,6 +18,8 @@ import { chromium } from "playwright";
 const ROOT = resolve(import.meta.dirname, "..");
 const SCREENS = {
   home: { design: "01-home.html", path: "/", signInAs: "Ravi" },
+  // Job ids are generated, so open the job from its chip on Home.
+  job: { design: "02-job.html", path: "/", signInAs: "Ravi", open: /^Store launch video,/ },
 };
 
 const args = process.argv.slice(2);
@@ -96,6 +99,10 @@ if (!designOnly) {
   await page.getByRole("button", { name: new RegExp(`^${screen.signInAs}\\b`) }).click();
   await page.waitForURL(`${APP_URL}/`);
   if (screen.path !== "/") await page.goto(`${APP_URL}${screen.path}`);
+  if (screen.open) {
+    await page.getByRole("link", { name: screen.open }).first().click();
+    await page.waitForURL(/\/jobs\//);
+  }
   await settle(page);
   const appPng = join(OUT, `${screenName}-app.png`);
   await page.screenshot({ path: appPng, fullPage: true });
@@ -107,7 +114,7 @@ if (!designOnly) {
   await sbs.setViewportSize({ width: WIDTH * 2 + 72, height: 900 });
   await sbs.setContent(`<!doctype html><html><body style="margin:0;padding:24px;background:#e7e5e1;font:600 18px system-ui;display:flex;gap:24px;align-items:flex-start">
     <figure style="margin:0"><figcaption style="margin-bottom:10px">Design · design/source/${screen.design}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${d}"></figure>
-    <figure style="margin:0"><figcaption style="margin-bottom:10px">App · ${APP_URL}${screen.path}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${a}"></figure>
+    <figure style="margin:0"><figcaption style="margin-bottom:10px">App · ${page.url()}</figcaption><img style="display:block;width:${WIDTH}px;outline:1px solid #bbb" src="data:image/png;base64,${a}"></figure>
   </body></html>`);
   const sbsPng = join(OUT, `${screenName}-side-by-side.png`);
   await sbs.screenshot({ path: sbsPng, fullPage: true });

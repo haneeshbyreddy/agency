@@ -3,3 +3,24 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
 }
+
+/* A panel that holds a section of a page; stickers and tags hang off its corners. */
+.padded {
+  position: relative;
+  padding: 22px 24px;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+@media (max-width: 640px) {
+  .padded {
+    padding: 20px 18px;
+  }
+}

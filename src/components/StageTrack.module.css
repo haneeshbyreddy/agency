@@ -1,0 +1,170 @@
+.track {
+  position: relative;
+  margin-top: 26px;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+/* The rail the stages sit on, from the middle of the first to the middle of the last. */
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 22px;
+  border-top: 1.5px solid var(--control-line);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  min-width: 0;
+}
+
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tag-small);
+  background-color: var(--tone);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  line-height: 1.4;
+  white-space: nowrap;
+  /* A stage change crossfades the colours (Motion board: base, settle). */
+  transition:
+    background-color var(--dur-base) var(--ease-settle),
+    border-color var(--dur-base) var(--ease-settle),
+    color var(--dur-base) var(--ease-settle);
+}
+
+.note {
+  font-size: var(--text-tag);
+  color: var(--text-soft);
+}
+
+/* Not reached yet: an empty dashed outline. */
+.ahead .tag {
+  padding: 2.5px 9.5px;
+  border: 1.5px dashed var(--control-line);
+  background-color: var(--paper);
+  color: var(--text-soft);
+}
+
+/* Where it is now: the full speech bubble, outlined in ink. */
+.current {
+  gap: 12px;
+  padding-top: 0;
+}
+
+.current .tag {
+  padding: 9px 16px;
+  border-color: var(--ink);
+  border-radius: var(--radius-tag);
+  font-size: var(--text-body);
+  line-height: 1.25;
+}
+
+.current .tag::after {
+  box-sizing: content-box;
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.current .note {
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* The loop back from With client to Making. */
+.loop {
+  position: relative;
+  margin-top: 8px;
+  padding-top: 34px;
+  color: var(--ink);
+}
+
+.arc {
+  position: absolute;
+  top: 0;
+  left: 37.5%;
+  width: 25%;
+  height: 30px;
+  overflow: visible;
+}
+
+.head {
+  position: absolute;
+  top: -2px;
+  left: 37.5%;
+  transform: translateX(-50%);
+}
+
+.caption {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* On a phone the four steps stack, one per line, so nothing has to shrink to fit. */
+@media (max-width: 640px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    text-align: left;
+  }
+
+  .steps::before,
+  .arc,
+  .head,
+  .current .tag::after {
+    display: none;
+  }
+
+  .step,
+  .current {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .current .tag {
+    padding: 6px 12px;
+  }
+
+  .loop {
+    margin-top: 14px;
+    padding-top: 0;
+  }
+
+  .caption {
+    text-align: left;
+  }
+}

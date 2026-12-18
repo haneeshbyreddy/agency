@@ -23,8 +23,15 @@
   height: 44px;
 }
 
+.helper {
+  border-style: dashed;
+  border-color: var(--helper-dash);
+}
+
 /* "You" is the one solid black avatar. */
 .you {
+  border-style: solid;
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }

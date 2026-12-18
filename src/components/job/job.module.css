@@ -1,0 +1,436 @@
+/* ── Where you are, and the title ─────────────────────── */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 20px;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 28px;
+}
+
+.heroTitle {
+  flex: 1 1 640px;
+}
+
+.heroSide {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.clientLink {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* ── Two columns: the work, then who and money ────────── */
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.main {
+  flex: 999 1 620px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.side {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 24px;
+}
+
+/* A sticker half off a panel's corner. */
+.corner {
+  position: absolute;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.quiet {
+  margin: 14px 0 0;
+  font-size: var(--text-body);
+  color: var(--text-soft);
+}
+
+.after {
+  margin-top: 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.inlineForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* ── Files ────────────────────────────────────────────── */
+
+/* The count sits next to the label: the corner on the right belongs to the sticker. */
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-right: 56px;
+}
+
+.count {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.fileList {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowAction {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.older {
+  border-top: 1px solid var(--line-faint);
+}
+
+.olderSummary {
+  padding: 12px 0 2px;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 3px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.olderSummary::-webkit-details-marker {
+  display: none;
+}
+
+.older[open] .olderSummary {
+  display: none;
+}
+
+/* Where a new file comes in: a dashed edge, like a place to drop something. */
+.addFile {
+  margin-top: 14px;
+  padding: 6px 16px;
+  border: 1.5px dashed var(--control-line);
+  border-radius: var(--radius-card);
+  color: var(--text-soft);
+  transition: border-color var(--dur-instant) var(--ease-settle);
+}
+
+.addFile:focus-within {
+  border-color: var(--ink);
+}
+
+.addFileLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.addFileLine svg {
+  flex: none;
+}
+
+.addFileInput {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-body);
+}
+
+.addFileInput::placeholder {
+  color: var(--text-soft);
+}
+
+/* The dashed edge turns ink to show where the typing goes. */
+.addFileInput:focus-visible {
+  outline: none;
+}
+
+.addFileMore {
+  padding: 8px 0 12px;
+  color: var(--ink);
+}
+
+.addFile > [role="alert"] {
+  padding-bottom: 10px;
+}
+
+/* ── Stage ────────────────────────────────────────────── */
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-faint);
+}
+
+.nextText {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.nextText b {
+  font-weight: var(--weight-bold);
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.moves > [role="alert"] {
+  flex-basis: 100%;
+}
+
+/* ── Brief and history ────────────────────────────────── */
+
+.briefText {
+  margin: 14px 0 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.history li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dot {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--bubble-edge);
+  background: var(--tone);
+}
+
+.on {
+  flex: none;
+  width: 52px;
+  color: var(--text-soft);
+}
+
+/* ── People ───────────────────────────────────────────── */
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.personText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.leadName,
+.helperName {
+  font-size: var(--text-name);
+  font-weight: var(--weight-semibold);
+}
+
+.helperName {
+  font-weight: var(--weight-medium);
+}
+
+.personRole {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.helperSet {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.helperSet legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-body);
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* ── Money (owner only) ───────────────────────────────── */
+
+.money {
+  margin-top: 12px;
+}
+
+.onlyYou {
+  position: absolute;
+  left: 20px;
+  top: -14px;
+}
+
+/* Room under the "Only you see this" bubble. */
+.money h2 {
+  margin-top: 8px;
+}
+
+.moneyBody {
+  margin-top: 14px;
+}
+
+.overdue {
+  margin: 14px 0 0;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+}
+
+.payments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-faint);
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.payments li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.paymentNote {
+  color: var(--text-soft);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wide {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.payForm {
+  margin-top: 18px;
+}
+
+/* On a phone the page tightens up, and the Park button lines up on the left under the title. */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 20px;
+  }
+
+  .columns {
+    margin-top: 32px;
+  }
+
+  .inlineForm {
+    align-items: flex-start;
+  }
+}

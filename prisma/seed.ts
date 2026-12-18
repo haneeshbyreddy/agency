@@ -136,7 +136,11 @@ const FILES: { job: string; name: string; kind: FileKind; url: string; final?: b
   { job: "Admissions brochure", name: "Admissions brochure v3.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-brochure-v3", by: "anjali", daysAgo: 1 },
   { job: "Admissions brochure", name: "Campus photos (selects)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-campus", by: "arjun", daysAgo: 10 },
   { job: "Logo refresh", name: "Logo round 3.pdf", kind: "design", url: "https://drive.google.com/file/d/sample-logo-r3", by: "anjali", daysAgo: 5 },
-  { job: "Store launch video", name: "Store launch v2.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-store-v2", by: "karthik", daysAgo: 3 },
+  // One job with a full set, so its page shows the Final among the latest files.
+  { job: "Store launch video", name: "Storyboard.pdf", kind: "design", url: "https://drive.google.com/file/d/sample-store-storyboard", by: "karthik", daysAgo: 18 },
+  { job: "Store launch video", name: "Shoot selects (bridal, store front)", kind: "photo", url: "https://drive.google.com/drive/folders/sample-store-selects", by: "arjun", daysAgo: 16 },
+  { job: "Store launch video", name: "Store launch v1.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-store-v1", by: "karthik", daysAgo: 9 },
+  { job: "Store launch video", name: "Store launch v2.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-store-v2", final: true, by: "karthik", daysAgo: 3 },
   { job: "Showroom hoarding", name: "Hoarding copy.docx", kind: "copy", url: "https://drive.google.com/file/d/sample-hoarding-copy", by: "sneha", daysAgo: 2 },
   { job: "Diwali print ads", name: "Diwali ad final.pdf", kind: "print", url: "https://drive.google.com/file/d/sample-diwali-final", final: true, by: "anjali", daysAgo: 49 },
   { job: "Founders' day film", name: "Founders day final.mp4", kind: "video", url: "https://drive.google.com/file/d/sample-founders-final", final: true, by: "karthik", daysAgo: 37 },

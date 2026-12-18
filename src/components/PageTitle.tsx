@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { StageTone } from "@/lib/stages";
 import { Bubble } from "./Bubble";
 import styles from "./PageTitle.module.css";
 
@@ -8,6 +9,8 @@ type PageTitleProps = {
   long?: boolean;
   /** The tilted white bubble: the date, or a count. */
   tag: string;
+  /** On a job's own page the tag is its current stage, in that stage's pastel. */
+  tagStage?: StageTone;
   /**
    * Where the bubble sits, as a fraction of the title's font size from the
    * left. Placed by hand per page, near the end of the title; scales with it.
@@ -20,12 +23,13 @@ type PageTitleProps = {
   /** The sentence changes while you watch (Home's "marked in"): announce it. */
   live?: boolean;
   sentenceClassName?: string;
+  className?: string;
 };
 
-export function PageTitle({ title, long, tag, tagAt, sticker, children, live, sentenceClassName }: PageTitleProps) {
+export function PageTitle({ title, long, tag, tagStage, tagAt, sticker, children, live, sentenceClassName, className }: PageTitleProps) {
   return (
-    <div className={[styles.wrap, long && styles.long].filter(Boolean).join(" ")}>
-      <Bubble size="small" className={styles.tag} style={titleOffset(tagAt)}>
+    <div className={[styles.wrap, long && styles.long, className].filter(Boolean).join(" ")}>
+      <Bubble size="small" stage={tagStage} className={styles.tag} style={titleOffset(tagAt)}>
         {tag}
       </Bubble>
       {sticker}
