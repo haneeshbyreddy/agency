@@ -84,7 +84,10 @@ On every screen:
 - An address that doesn’t exist, or isn’t built yet, shows the “Lost.” page with the header and a way back to Today, never a bare 404.
 
 - `/` **Home**: “Today.” + Mark in, “On leave today” (never who marked in: other people’s mark-ins are not even read on the server), the owner’s summary strip (due from clients with what is overdue, jobs waiting on clients with the longest wait, leave requests waiting for an answer), one PersonRow per person, a legend that explains only what the rows can hold (leads it, helping, with the client, and the Brief and Making pills; each swatch drawn like the chip it explains), Parked drawer closed by default.
-- `/jobs/[id]` **Job**: stage track and the one next action, files with one Final, brief, how it moved, people (one lead, helpers), Money panel (owner only). The next action is Start making in Brief and Send to client in Making. With the client it is one question with two answers: Client approved (to Done) and Client asked for changes (back to Making). A Done job has no button, only a quiet “Reopen it” link back to Making.
+  - **New job**: a quiet outlined button beside the legend (Mark in stays the one large button on Home) opens one form in place above the rows, done in under 30 seconds: the job’s name, the client, who leads it (you, unless you pick someone) and a deadline if there is one. The client field offers every client and takes a new name too, with a note that it will be added; names match ignoring case and spacing. Anyone can create a job. It starts in Brief (its first StageEvent reads “Brief came in”), and creating it opens its page, where the brief, helpers, files and amount are added.
+- `/jobs/[id]` **Job**: its first job is finding the files. Files come first, the Final pinned on top, then newest first, five before the rest fold away. Then the stage track and the one next action, the brief, how it moved, people (one lead, helpers) and the Money panel (owner only). The next action is Start making in Brief and Send to client in Making. With the client it is one question with two answers: Client approved (to Done) and Client asked for changes (back to Making). A Done job has no button, only a quiet “Reopen it” link back to Making. Pink on Job: the due words, only on a job you lead or help on, when it is due today or late and not with the client; the DueDot on an overdue balance.
+  - **Edited in place**, by anyone: “Rename” and “Change deadline” are quiet links above “Park this job”. Rename turns the title itself into a field in the same type and size (Enter saves, Escape cancels); the deadline opens a date beside the sentence that says when it’s due, with “No deadline” to clear it. A Done job offers no deadline change, since its sentence says when it was done. Anyone can also edit the brief, change the lead and helpers, add a file link, pick the Final, and park or unpark the job. Only the owner changes the agreed amount (under the Money figure) or records a payment.
+  - **How it moved**: stage moves and every other change, oldest first, the latest six with the rest folded behind “Show N earlier changes”. A stage move has its stage’s pastel dot; any other change has a plain white dot and names who made it: “Karthik moved the deadline from Sat 19 to Tue 22”, “You set the agreed amount at ₹85,000”. Lines about money are the owner’s alone.
 - `/clients` **Clients**: cards with leads, stages, balance (owner only).
 - `/clients/[id]` **Client**: billed / received / balance strip and payments (owner only), jobs, files.
 - `/files` **Files**: one big search, kind filter, Final-only toggle, newest first.
@@ -93,15 +96,20 @@ On every screen:
 ## 6. Data model
 
 - Person (name, initials, job title such as “Designer”, role owner|staff, monthly salary, active)
-- Client (name, since)
+- Client (name, since): names unique ignoring case, enforced by the database
 - Job (title, client, lead Person, deadline, stage, agreed amount, brief text, parked date: empty unless the job is parked; Home shows “parked 3 Nov”)
 - JobHelper (job, person)
-- StageEvent (job, from, to, at, by): the history; never change the stage without writing one
+- StageEvent (job, from, to, at, by): the history of stage moves
+- JobChange (job, field, from, to, at, by): the history of every other change to a job: name, deadline, agreed amount, brief, lead, helpers, parked, Final, a file added, a payment recorded. `from` and `to` hold the value before and after, as text (the schema says how each field is written). Amount and payment entries are owner only, left out by the query for staff
 - File (job, name, kind, url or storage key, isFinal, added by, at): only one Final per job, enforced by the database
 - Payment (job, client, amount, method, date, note)
 - Attendance (person, date, status in|leave|half|absent, markedAt): one per person per day
 - LeaveRequest (person, from, to, reason, status pending|approved|declined)
 - PayRun (month, confirmedAt) and PayLine (payRun, person, salary, unpaidDays, lop, toPay)
+
+**Never change a job without writing its history**: a StageEvent for a stage move, a JobChange for anything else, in the same transaction as the change. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief a moment earlier, the edit is refused and the page shows theirs, instead of writing over it.
+
+The two database rules Prisma’s schema can’t say (one Final per job, client names unique ignoring case) are hand-written indexes in the migrations, `File_one_final_per_job` and `Client_name_lower_key`. `npm test` fails if a migration drops either or the database lacks it.
 
 **Derived, never typed in**
 
@@ -130,18 +138,11 @@ Timesheets and timers. Budgets, profitability and utilisation reports. Hour-base
 
 Build one screen at a time, end to end with real data, and show me a screenshot before doing the next screen.
 
+Before every commit, fold that session’s decisions into the main rules. Status only holds what’s built, what’s not, and what’s next.
+
 ## 9. Status (18 December 2026)
 
-**Built.** Home (`/`) and Job (`/jobs/[id]`), each end to end on seeded data, checked as owner and as staff, at laptop and phone widths. The whole data model, with a seed for a 10-person agency (`npm run db:reset`); Store launch video carries a full set of files with a Final. Components: AppHeader, PageTitle, Bubble/StagePill, Highlight/DueDot, Sticker, Panel, SummaryCard, Button/Link button, JobChip/PeekCard, PersonRow, ParkedDrawer, OwnerOnly, StageTrack, FileRow, MoneyFigure. On a job anyone can move the stage (always writing a StageEvent), rename it, change or clear its deadline, make a file the Final, add a file by pasting a link, edit the brief, change the lead and helpers, and park or unpark it; only the owner sees money, changes the agreed amount or records a payment, all checked on the server. Anyone can create a job from Home (New job). Every change to a job writes one history entry in the same transaction as the change. A development-only sign-in picker (`/signin`), the “Lost.” page (also for a job that doesn’t exist), and unit tests for derived values, dates, stage moves, file links, history lines and form input (`npm test`). `npm run shots job` compares Job with its design; `review/` also holds the New job form and the Job edits (`home-new-job*.png`, `job-rename.png`, `job-deadline.png`, `job-amount.png`).
-
-**Decided on Job** (fold into §5 if they stand). The page’s first job is finding the files: Files come first, the Final pinned on top, then newest first, five before the rest fold away; Stage is second, then brief, how it moved, people and money. Pink on Job: the due words, only on a job you lead or help on, when it is due today or late and not with the client; the DueDot on an overdue balance.
-
-**Decided on creating and editing a job** (fold into §5 and §6 if they stand).
-
-- History: a second table, JobChange (job, field, from, to, at, by), holds every change that isn’t a stage move: name, deadline, agreed amount, brief, lead, helpers, parked, Final, a file added, a payment recorded. Never change a job without writing a StageEvent or a JobChange. Amount and payment entries are owner only, left out by the query for staff. An edit that changes nothing writes nothing. If someone else changed the name, deadline, amount or brief a moment earlier, the edit is refused and the page shows theirs, instead of writing over it.
-- “How it moved” shows both, oldest first, the latest six with the rest folded behind “Show N earlier changes”. A stage move keeps its pastel dot and its design wording; any other change has a plain white dot and names who made it: “Karthik moved the deadline from Sat 19 to Tue 22”, “You set the agreed amount at ₹85,000”.
-- New job: a quiet outlined button beside the legend under “Who’s doing what” (Mark in stays the one large button on Home). It opens one form in place above the rows: the job’s name, the client, who leads it (you, unless you pick someone) and a deadline if there is one. The client field offers every client and takes a new name too, with a note that it will be added; names match ignoring case and spacing, and the database holds client names unique ignoring case. A new job starts in Brief with its first StageEvent (“Brief came in”), and creating it opens its page, where the brief, helpers, files and amount are added.
-- Editing on Job: “Rename” and “Change deadline” sit as quiet links above “Park this job”. Rename turns the title itself into a field in the same type and size (Enter saves, Escape cancels); the deadline opens a date beside the sentence that says when it’s due, with “No deadline” to clear it. A Done job offers no deadline change, since its sentence says when it was done. The agreed amount is changed under the Money figure, owner only.
+**Built.** Home (`/`) with New job, and Job (`/jobs/[id]`) with every edit in §5, each end to end on seeded data, checked as owner and as staff, at laptop and phone widths. The whole data model with its history, and a seed for a 10-person agency (`npm run db:reset`); Store launch video carries a full set of files with a Final. Components: AppHeader, PageTitle, Bubble/StagePill, Highlight/DueDot, Sticker, Panel, SummaryCard, Button/Link button, JobChip/PeekCard, PersonRow, ParkedDrawer, OwnerOnly, StageTrack, FileRow, MoneyFigure. A development-only sign-in picker (`/signin`) and the “Lost.” page (also for a job that doesn’t exist). `npm test`: derived values, dates, stage moves, file links, history lines, form input, and the two hand-written indexes. `npm run shots` and `npm run shots job` compare Home and Job with their designs; `review/` also holds the New job form and the Job edits.
 
 **Not built.** The Clients, Client, Files and Office screens; their links land on “Lost.”. DataTable, AttendanceGrid, PayRunTable. Moving a job to another client. Real sign-in: only the dev picker exists, behind `AUTH_DEV_LOGIN=1`. File uploads to storage: Job takes links only.
 

@@ -74,6 +74,8 @@ model Person {
   payLines    PayLine[]
 }
 
+/// Names are unique ignoring case: Client_name_lower_key, hand-written in the
+/// migrations and guarded by src/lib/dbIndexes.test.ts.
 model Client {
   id       String    @id @default(cuid())
   name     String
@@ -167,7 +169,8 @@ model JobChange {
   @@index([jobId, at])
 }
 
-/// Only one Final per job: enforced by a partial unique index in the migration.
+/// Only one Final per job: File_one_final_per_job, a partial unique index
+/// hand-written in the migrations and guarded by src/lib/dbIndexes.test.ts.
 model File {
   id         String   @id @default(cuid())
   jobId      String
