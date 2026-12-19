@@ -11,7 +11,7 @@ backups, the studio's own domain) is in `docs/hosting.md`.
 
 | What | Where |
 | --- | --- |
-| Code | GitHub, private: `haneeshbyreddy/agency`, branch `main` |
+| Code | GitHub, public: `haneeshbyreddy/agency`, branch `main` (no secrets in it, nor in its history) |
 | App | Vercel, Hobby plan: project `agency-workspace` in team *haneeshbyreddy-7584's projects*, functions in Mumbai (`bom1`) |
 | Live address | https://agency-workspace-rho.vercel.app |
 | Database | Supabase, free plan: project `agency-workspace` (ref `kytczgyshlqnncrxscvt`), Mumbai (`ap-south-1`), Postgres 17 |
@@ -53,10 +53,15 @@ A changed variable works from the next deploy.
 
 ## Google sign-in
 
-Google Cloud OAuth client, type *Web application*:
+Google Cloud project `agency-workspace` (ID `agency-workspace-518206`, no organisation), Google Auth Platform:
 
-- Authorized JavaScript origin: `https://agency-workspace-rho.vercel.app`
-- Authorized redirect URI: `https://agency-workspace-rho.vercel.app/api/auth/callback/google`
+- **Branding:** app name `agency.`, Haneesh's Gmail as support and developer contact, home page the live address, privacy policy `/privacy` (Google wouldn't publish without one), authorised domain `agency-workspace-rho.vercel.app`. No logo: a logo would need Google's verification.
+- **Audience:** External, *In production* (any Google account can reach the door; the app's own list decides who gets in). Only `openid email profile`, so no verification and no user cap.
+- **Client:** `agency-workspace (Vercel)`, type *Web application*, ID `2784652888-bdj13vhgpqj022a43l1hoiksv6a4u0tt.apps.googleusercontent.com` (in Vercel as `AUTH_GOOGLE_ID`; not secret).
+  - Authorized JavaScript origin: `https://agency-workspace-rho.vercel.app`
+  - Authorized redirect URI: `https://agency-workspace-rho.vercel.app/api/auth/callback/google`
+- **Secret:** shown once, on creation; Haneesh put it in Vercel with the command above. To replace it: Clients → the client → Add secret, set the new one in Vercel, redeploy, then disable the old one.
+- A new address (the studio's domain) needs its origin and redirect URI added to the client, its domain under Branding, and `AUTH_URL` changed.
 
 ## Redeploy
 

@@ -1,0 +1,26 @@
+.privacy {
+  padding-top: 40px;
+}
+
+.panel {
+  margin-top: var(--space-part);
+  max-width: 720px;
+}
+
+/* A faint rule between parts, 20px from what's above and below. */
+.part + .part {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-faint);
+}
+
+.words {
+  margin: 8px 0 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 24px;
+}
