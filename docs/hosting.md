@@ -1,5 +1,8 @@
 # Hosting
 
+This is the plan for the real launch. The free trial copy with demo data, which
+deploys from GitHub, is in `DEPLOY.md`.
+
 The app runs on Vercel, pinned to Mumbai (`bom1`), with Postgres on Supabase in
 Mumbai (`ap-south-1`). The team is in India; the app and its database sit next
 to each other so pages stay fast; salary data stays in India; and neither needs
