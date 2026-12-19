@@ -1,9 +1,11 @@
 # Deploy: the demo
 
-A trial copy for the agency owner to try, on free plans, holding **demo data only**:
-made-up people, salaries and clients from `prisma/seed.ts`. Never put real names,
-salaries or client money in it: free Supabase keeps no backups. The real launch
-(Supabase Pro for backups, the studio's own domain) is in `docs/hosting.md`.
+A trial copy for the agency owner to try for a week, on free plans. It started
+empty (19 December 2026), the way a real install does: Haneesh is the first owner,
+fills in the agency so it looks like their own, and invites their owner from
+People → Invite someone → Owner. Use realistic figures, not real salaries or
+client money: free Supabase keeps no backups. The real launch (Supabase Pro for
+backups, the studio's own domain) is in `docs/hosting.md`.
 
 ## What lives where
 
@@ -59,20 +61,23 @@ Google Cloud OAuth client, type *Web application*:
 ## Redeploy
 
 - **New code:** push to `main`. Vercel builds it for Production: `npm run build:vercel` applies new migrations over `DIRECT_URL`, then `next build`.
+- **From the Mac, without GitHub** (how the first deploy went out): `npx vercel deploy --prod --yes --project agency-workspace --scope haneeshbyreddy-7584s-projects`. `.vercelignore` keeps every `.env*` file out of the upload.
 - **Same code, new settings:** Vercel → `agency-workspace` → Deployments → the latest → ⋯ → Redeploy.
 - **Undo a bad deploy:** Deployments → an earlier one → ⋯ → Instant Rollback. Migrations only go forward, so look first if one ran.
 
 ## The first owner
 
-Once, from the Mac (it's idempotent), with your Google address in `OWNER_EMAILS` on the command line, never in a file in the repo:
+Done once (19 December 2026) from the Mac, with `OWNER_EMAILS` from the local `.env`. It's idempotent; to run it again:
 
 ```bash
-set -a; . ./.env.supabase; set +a; DATABASE_URL="$DIRECT_URL&uselibpqcompat=true" OWNER_EMAILS="Your Name <your Gmail>" npm run setup:owners
+set -a; . ./.env.supabase; set +a; DATABASE_URL="$DIRECT_URL&uselibpqcompat=true" npm run setup:owners
 ```
 
-## Fresh demo data
+Everyone else, the agency's owner included, is added in the app: People → Invite someone.
 
-The seed puts everything relative to today, so the demo ages. To start it over (this empties the database, owners included, so run the first-owner step again after):
+## The sample agency instead
+
+To show the made-up 10-person agency from `prisma/seed.ts` instead. This **erases everything** in the database, owners included, so run the first-owner step again after:
 
 ```bash
 set -a; . ./.env.supabase; set +a; DATABASE_URL="$DIRECT_URL&uselibpqcompat=true" SEED_FORCE=1 npx prisma db seed
